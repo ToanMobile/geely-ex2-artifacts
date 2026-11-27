@@ -30,11 +30,11 @@
   },
   "carDev": {
     "type": "update_check",
-    "latestVersionName": "1.4.4",
-    "versionCode": 1404,
+    "latestVersionName": "1.4.6",
+    "versionCode": 1406,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect-dev.apk",
-    "sha256": "3c33d9b6be28d86bf81d4b492349633f5c140beb7b1d52b5bf487ae7774c25ea",
-    "releaseNotes": "- ✨ Mới: Log train wake + ASR — đoạn suýt nổ, mẫu số nổ/giờ, x_mode, đời model ASR\n- ✨ Mới: Floater — thẻ năng lượng dưới ô Mở cốp trước + icon frunk\n- 🐛 Sửa lỗi: Thẻ năng lượng — làm tròn SOC/km an toàn với NaN/vô cực/số âm",
+    "sha256": "2e7d08b40751e2f4c6fdc27a1fb965814a720ca71765a0d8adbdfedc63db6fff",
+    "releaseNotes": "- ✨ Mới: Xe chỉ gửi WAV giúp train 2 model + nguồn clip wake mới (CHƯA ĐO TRÊN XE)\n- ✨ Mới: Chạy MLP wake kws_v14a ở chế độ BÓNG cạnh kws_v12 (chỉ telemetry, CHƯA ĐO TRÊN XE)\n- ✨ Mới: Tầng 2 wake chạy bóng bằng model voice_v9\n- ✨ Mới: Đưa Đóng tất cả app xuống cuối và thêm nút Tính năng yêu thích\n- ✨ Mới: Floater — tiêu thụ trung bình kWh/100 km trong thẻ năng lượng\n- 🐛 Sửa lỗi: Floater: thêm cờ isDoorLockKnown cho ô khoá cửa trên widget nổi\n- 🐛 Sửa lỗi: Lọc chuông xi-nhan điện tử cho VAD và RNNoise",
     "channel": "develop",
     "minVersionCode": 0,
     "forceRules": []
