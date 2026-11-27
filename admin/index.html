@@ -1271,15 +1271,15 @@
         <div><label>Tên chủ mã</label><input id="edName"></div>
         <div><label>Số điện thoại (Zalo) *</label><input id="edPhone"></div>
         <div><label>Ghi chú</label><input id="edNote" placeholder="VD: biển số 30A-12345"></div><div><label for="edReseller">Đại lý</label><select id="edReseller"></select><div class="hint" id="edResellerInfo"></div></div>
-        <div><label>Quyền sử dụng (Role)</label>
-          <select id="edRole"><option value="car">🚗 Xe (kèm PCConnect — 1 Đầu xe + PC theo trần, Prod)</option><option value="sale">🤝 Nhân viên Sale (3 tháng Free 0đ — Không tính doanh thu)</option><option value="pc">💻 Chỉ PCConnect (PC theo trần, chặn Xe, Prod)</option><option value="admin">👑 Quản trị tối cao (Nhiều Xe + Nhiều PC, Prod & Dev)</option><option value="dev">🛠️ Lập trình viên Dev (Nhiều Xe + Nhiều PC, Prod & Dev)</option></select>
+        <div><label>Quyền sử dụng (Role)</label><select id="edRole" onchange="this.value === 'sale' ? edToSale() : edRestoreBeforeSale()"><option value="car">🚗 Xe (kèm PCConnect — 1 Đầu xe + PC theo trần, Prod)</option><option value="sale">🤝 Nhân viên Sale (3 tháng Free 0đ — Không tính doanh thu)</option><option value="pc">💻 Chỉ PCConnect (PC theo trần, chặn Xe, Prod)</option><option value="admin">👑 Quản trị tối cao (Nhiều Xe + Nhiều PC, Prod & Dev)</option><option value="dev">🛠️ Lập trình viên Dev (Nhiều Xe + Nhiều PC, Prod & Dev)</option></select>
+          <button type="button" class="ghost small" id="btnEdToSale" onclick="edToSale()" style="margin-top:6px" title="Điền sẵn role Sale, hạn đúng 3 tháng lịch từ hôm nay (0đ). Đổi lại role khác thì các ô trả về như trước khi bấm. Bấm “Lưu thay đổi” mới áp dụng.">🤝 Chuyển thành Sale (Free 3 tháng)</button>
         </div>
         <div><label>Số lần kích hoạt tối đa</label><input id="edMaxActivations" type="number" min="1" placeholder="Để trống = không giới hạn"><div class="hint" id="edActivationInfo"></div></div>
         <div><label>Số máy tính (PC) tối đa</label><input id="edMaxPcDevices" type="number" min="1" placeholder="Để trống = không giới hạn"><div class="hint" id="edPcInfo"></div></div>
         <div><label>Hạn dùng</label><div class="row"><input id="edExpires" type="date"><label class="chk"><input type="checkbox" id="edExpiresForever" onchange="syncEditExpiryUI()"> Vĩnh viễn</label></div></div></div>
       <div id="edTrialBox" style="display:none; margin-top:10px; background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3); border-radius:6px; padding:10px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div style="font-weight:600; color:#60a5fa; font-size:13px">⏱️ Mã Dùng thử (Trial)</div><label class="chk" style="font-size:12px; font-weight:600; color:#10b981; margin:0; cursor:pointer;">
+          <div style="font-weight:600; color:#60a5fa; font-size:13px">⏱️ Mã Dùng thử (Trial)</div><label class="chk" title="Mã role Sale giữ hạn 3 tháng: ô này tự bỏ tick, không bật Vĩnh viễn. Muốn Vĩnh viễn thì tự tick ô “Vĩnh viễn”." style="font-size:12px; font-weight:600; color:#10b981; margin:0; cursor:pointer;">
             <input type="checkbox" id="edConvertToOfficial" onchange="onToggleConvertToOfficial()"> ⭐ Nâng cấp thành Bản chính thức
           </label>
         </div>
@@ -2199,6 +2199,7 @@ $("role").addEventListener("change", setCreateRoleDefaults);
 function defaultExpiry() { const d = new Date(); d.setDate(d.getDate() + 14); return toDateInput(d); }
 function syncCreateExpiryUI() { $("expiresAt").disabled = $("expiresForever").checked; }
 function syncEditExpiryUI() { $("edExpires").disabled = $("edExpiresForever").checked; }
+const isAutoNote = (v, extra = []) => !v || ["Gói ", "Combo ", "Ưu đãi ", "Mua Connect ", "Tài khoản Sale", ...extra].some(p => v.startsWith(p)); // ghi chú gói do trang tự điền (form Tạo mã + modal Sửa), extra: tiền tố riêng nơi gọi
 let currentPackageSelected = "lifetime"; // 'lifetime', 'yearly', 'quarter', 'sale', 'trial'
 function selectLicensePackage(pkg) {
   currentPackageSelected = pkg;
@@ -2217,7 +2218,6 @@ function selectLicensePackage(pkg) {
   const pillMap = { lifetime: $("pillPkgLifetime"), yearly: $("pillPkgYearly"), quarter: $("pillPkgQuarter"), combo_icar: $("pillPkgComboIcar"), icar_discount: $("pillPkgDiscountIcar"), sale: $("pillPkgSale") };
   Object.keys(pillMap).forEach(k => { if (pillMap[k]) pillMap[k].classList.toggle("active", k === pkg); });
   const sIcon = $("pkgSummaryIcon"), sTitle = $("pkgSummaryTitle"), sBadge = $("pkgSummaryBadge"), sExp = $("pkgSummaryExpiry");
-  const isAutoNote = v => !v || v.startsWith("Gói ") || v.startsWith("Combo ") || v.startsWith("Ưu đãi ") || v.startsWith("Mua Connect ") || v.startsWith("Tài khoản Sale");
   if (pkg === "lifetime") {
     $("expiresForever").checked = true; $("expiresForever").disabled = false; $("expiresAt").disabled = true;
     if (sIcon) sIcon.textContent = "👑"; if (sTitle) sTitle.textContent = "Gói Vĩnh Viễn (Lifetime)";
@@ -2851,7 +2851,7 @@ function addMonthsClamp(d, n) { /* n tháng LỊCH (14/08 + 3 = 14/11, không +9
 function openEdit(key) {
   const r = window._editData[key];
   if (!r) { alert("Không tìm thấy dữ liệu mã này."); return; }
-  window._editKey = key;
+  window._editKey = key; window._edBeforeSale = null; // mở (lại) mã: bỏ ảnh chụp "Chuyển thành Sale" của lần trước
   $("edKeyLabel").textContent = key;
   $("edName").value = r.owner_name || "";
   $("edPhone").value = r.owner_phone || "";
@@ -2887,29 +2887,29 @@ function openEdit(key) {
   $("editMask").style.display = "flex";
 }
 function closeEdit() { $("editMask").style.display = "none"; window._editKey = null; }
-$("edRole").addEventListener("change", () => {
-  if ($("edRole").value === "sale") {
-    $("edExpiresForever").checked = false;
-    const d = addMonthsClamp(new Date(), 3); $("edExpires").value = toDateInput(d);
-    if ($("edMaxPcDevices").value === "0" || $("edMaxPcDevices").value === "") $("edMaxPcDevices").value = "2";
-    const curNote = ($("edNote").value || "").trim();
-    if (!curNote || curNote.startsWith("Đơn EX2-")) {
-      $("edNote").value = "Tài khoản Sale (3 tháng miễn phí - Không tính doanh thu)";
-    }
-    syncEditExpiryUI();
-  }
-});
+function edToSale() { // 1 chạm "🤝 Chuyển thành Sale (Free 3 tháng)" hoặc chọn Sale ở ô Role: chỉ điền form, "Lưu thay đổi" mới áp dụng
+  window._edBeforeSale = window._edBeforeSale || ["edExpires", "edExpiresForever", "edMaxPcDevices", "edMaxActivations", "edNote", "edConvertToOfficial"].map(id => [id, $(id).value, $(id).checked]);
+  $("edRole").value = "sale";
+  $("edConvertToOfficial").checked = false; // đã tick "Nâng cấp" thì bỏ, để không ghi đè hạn 3 tháng thành Vĩnh viễn
+  $("edExpiresForever").checked = false;
+  $("edExpires").value = toDateInput(addMonthsClamp(new Date(), 3)); // đúng 3 tháng lịch (#355)
+  if (["", "0"].includes($("edMaxPcDevices").value.trim())) $("edMaxPcDevices").value = "2";
+  if ($("edMaxActivations").value.trim() === "1") $("edMaxActivations").value = "";
+  if (isAutoNote($("edNote").value.trim(), ["Đơn EX2-", "Dùng thử"])) $("edNote").value = "Tài khoản Sale (3 tháng miễn phí - Không tính doanh thu)";
+  syncEditExpiryUI();
+}
+function edRestoreBeforeSale() { // đổi Sale sang role khác: trả các ô edToSale đã điền về như trước lần bấm đầu
+  for (const [id, value, checked] of window._edBeforeSale || []) Object.assign($(id), { value, checked });
+  window._edBeforeSale = null;
+  syncEditExpiryUI();
+}
 function onToggleConvertToOfficial() {
-  if ($("edConvertToOfficial") && $("edConvertToOfficial").checked) {
-    $("edExpiresForever").checked = true;
-    if ($("edMaxPcDevices").value === "0") {
-      $("edMaxPcDevices").value = "2";
-    }
-    if ($("edMaxActivations").value === "1") {
-      $("edMaxActivations").value = "";
-    }
-    syncEditExpiryUI();
-  }
+  if ($("edRole").value === "sale") $("edConvertToOfficial").checked = false; // mã Sale giữ hạn 3 tháng; muốn Vĩnh viễn thì admin tự tick ô "Vĩnh viễn"
+  if (!$("edConvertToOfficial").checked) return;
+  $("edExpiresForever").checked = true;
+  if ($("edMaxPcDevices").value === "0") $("edMaxPcDevices").value = "2";
+  if ($("edMaxActivations").value === "1") $("edMaxActivations").value = "";
+  syncEditExpiryUI();
 }
 function quickExtendModal(days) {
   const curVal = $("edExpires").value;
@@ -2922,52 +2922,52 @@ function quickExtendModal(days) {
 }
 async function saveEdit() {
   const key = window._editKey;
-  if (!key) return;
+  if (!key || $("btnSaveEdit").disabled) return; // đang lưu ⇒ bấm đúp không tạo request thứ 2
   const phone = $("edPhone").value.trim(), name = $("edName").value.trim();
   if (!name || !phone) { alert("Nhập tên chủ mã và số điện thoại."); return; }
-  const forever = $("edExpiresForever").checked;
-  const expDate = $("edExpires").value;
+  const forever = $("edExpiresForever").checked, expDate = $("edExpires").value;
   if (!forever && !expDate) { alert('Chọn hạn dùng hoặc tick "Vĩnh viễn".'); return; }
-  const convertToOfficial = $("edConvertToOfficial") && $("edConvertToOfficial").checked;
-  const maxActRaw = $("edMaxActivations").value.trim();
-  let maxAct = maxActRaw === "" ? null : parseInt(maxActRaw);
-  if (maxAct !== null && (!Number.isFinite(maxAct) || maxAct < 1)) {
-    alert("Số lần kích hoạt tối đa phải >= 1, hoặc để trống = không giới hạn."); return;
-  }
-  const maxPcRaw = $("edMaxPcDevices").value.trim();
-  let maxPc = maxPcRaw === "" ? null : parseInt(maxPcRaw);
-  if (convertToOfficial && (maxPc === 0 || maxPc === null)) {
-    maxPc = 2;
-    $("edMaxPcDevices").value = "2";
-  }
-  if (maxPc !== null && (!Number.isFinite(maxPc) || maxPc < 0)) {
-    alert("Số máy tính tối đa phải >= 0, hoặc để trống = không giới hạn."); return;
-  }
-  const btn = $("btnSaveEdit");
-  btn.disabled = true;
-  const selectedRole = $("edRole").value;
+  const convertToOfficial = $("edConvertToOfficial") && $("edConvertToOfficial").checked && $("edRole").value !== "sale";
+  const maxActRaw = $("edMaxActivations").value.trim(), maxAct = maxActRaw === "" ? null : parseInt(maxActRaw);
+  if (maxAct !== null && (!Number.isFinite(maxAct) || maxAct < 1)) { alert("Số lần kích hoạt tối đa phải >= 1, hoặc để trống = không giới hạn."); return; }
+  const maxPcRaw = $("edMaxPcDevices").value.trim(); let maxPc = maxPcRaw === "" ? null : parseInt(maxPcRaw);
+  if (convertToOfficial && (maxPc === 0 || maxPc === null)) { maxPc = 2; $("edMaxPcDevices").value = "2"; }
+  if (maxPc !== null && (!Number.isFinite(maxPc) || maxPc < 0)) { alert("Số máy tính tối đa phải >= 0, hoặc để trống = không giới hạn."); return; }
+  const btn = $("btnSaveEdit"), btnText = btn.textContent, selectedRole = $("edRole").value;
+  const audits = window._saleAudit || (window._saleAudit = {}); // Sale: giá trị cũ + hạn đã gửi RPC, giữ tới khi xong để Lưu lại vẫn ghi bù audit
+  const old = window._editData[key] || {}, oldRole = old.role || (audits[key] ? "sale" : "car"), ownerPhone = old.owner_phone || phone; // RPC đã chạy mà loadKeys mất dòng ⇒ vẫn coi là Sale
+  const toSale = selectedRole === "sale" && String(oldRole).toLowerCase() !== "sale"; // chỉ lúc đổi sang Sale mới xoá đơn
   const patchBody = {
-    owner_name: name, owner_phone: phone, note: $("edNote").value.trim() || null,
-    max_devices: (selectedRole === "admin" || selectedRole === "dev" ? 20 : 1),
-    max_activations: maxAct, max_pc_devices: maxPc,
-    expires_at: forever ? null : expDate + "T23:59:59+07:00", role: selectedRole
+    owner_name: name, owner_phone: phone, note: $("edNote").value.trim() || null, max_devices: (selectedRole === "admin" || selectedRole === "dev" ? 20 : 1),
+    max_activations: maxAct, max_pc_devices: maxPc, expires_at: forever ? null : expDate + "T23:59:59+07:00", role: selectedRole
   }; if ($("edReseller") && !$("edReseller").disabled) patchBody.reseller_id = $("edReseller").value || null; // trigger DB tự đưa về "Chờ Toàn duyệt" khi đổi đại lý
-  if (convertToOfficial || selectedRole === "sale") {
-    patchBody.is_trial = false; patchBody.offline_days = 14;
-    if (patchBody.max_pc_devices === 0) patchBody.max_pc_devices = 2;
-    if (patchBody.max_activations === 1) patchBody.max_activations = null;
-  }
+  if (convertToOfficial || selectedRole === "sale") Object.assign(patchBody, { is_trial: false, offline_days: 14, max_pc_devices: maxPc === 0 ? 2 : maxPc, max_activations: maxAct === 1 ? null : maxAct });
+  const reload = async () => { await loadKeys(); if (typeof loadSalesData === "function") await loadSalesData(); }; // mã trước, doanh thu sau
+  btn.disabled = true; btn.textContent = "⏳ Đang lưu…"; let step = "đọc đơn sẽ xoá", rest = "phần còn lại chưa lưu", stale = false; // stale: cần tải lại
   try {
-    await api("/rest/v1/licenses?key=eq." + encodeURIComponent(key), { method: "PATCH", body: JSON.stringify(patchBody) });
-    if (selectedRole === "sale") {
-      try { await api("/rest/v1/orders?license_key=eq." + encodeURIComponent(key), { method: "DELETE" }); } catch (_) {}
-      if (window._salesData && Array.isArray(window._salesData.orders)) {
-        window._salesData.orders = window._salesData.orders.filter(o => (o.license_key || "").toUpperCase() !== key.toUpperCase());
-      }
+    if (toSale) { delete audits[key]; // bỏ bộ nhớ cũ; RPC xoá đơn + ghi audit trong 1 transaction, chạy TRƯỚC PATCH
+      const q = "/rest/v1/orders?select=amount&or=(status.eq.paid,qr_payload.in.(ADMIN-CREATE,ADMIN-SYNC))&license_key=eq."; // = đúng bộ lọc RPC xoá
+      const rows = await (await api(q + encodeURIComponent(key))).json(), billed = o => o.status === "paid" || /^ADMIN-(CREATE|SYNC)$/.test(o.qr_payload);
+      const orders = Array.isArray(rows) ? rows : (window._salesData?.orders || []).filter(o => o.license_key === key && !String(o.id).startsWith("auto-") && billed(o));
+      const total = orders.reduce((s, o) => s + (Number(o.gross_amount ?? o.amount) || 0), 0).toLocaleString("vi-VN");
+      if (orders.length && !confirm(`Chuyển mã ${key} (SĐT ${ownerPhone}) thành Sale?\n\nMã có ${orders.length} đơn đã thu tiền / đơn nội bộ ADMIN, tổng ${total}đ: đơn sẽ bị xoá khỏi orders, không tính doanh thu.`)) return;
+      step = "chuyển Sale (RPC)"; const r = await (await api("/rest/v1/rpc/admin_convert_license_to_sale", { method: "POST", body: JSON.stringify({ p_key: key, p_expires_at: patchBody.expires_at }) })).json(); stale = true;
+      if (r && r.success === false) throw new Error(r.message || r.reason || "Không chuyển được mã sang Sale");
+      old.role = "sale"; // Lưu lại sau lỗi chỉ PATCH, không gọi RPC lần 2
+      audits[key] = { details: { key, phone: ownerPhone, old_role: oldRole, new_role: "sale", old_expires_at: old.expires_at ?? null }, sent: patchBody.expires_at, deleted: Number(r?.deleted_orders ?? orders.length) || 0 };
     }
-    closeEdit();
-    loadKeys();
-  } catch (e) { alert("Lỗi: " + e.message); } finally { btn.disabled = false; }
+    step = "lưu mã (PATCH)"; await api("/rest/v1/licenses?key=eq." + encodeURIComponent(key), { method: "PATCH", body: JSON.stringify(patchBody) });
+    if (selectedRole === "sale" && audits[key] && (patchBody.expires_at === null || patchBody.expires_at !== audits[key].sent)) {
+      step = "ghi audit"; rest = "đã lưu mã, chỉ chưa ghi được audit hạn mới"; // RPC đã ghi hạn khác hạn vừa lưu ⇒ ghi bù
+      await api("/rest/v1/audit_logs", { method: "POST", body: JSON.stringify({ admin_by: typeof getAdminIdentity === "function" ? getAdminIdentity() : "admin", action: "convert_license_to_sale", details: { ...audits[key].details, new_expires_at: patchBody.expires_at } }) });
+    }
+    delete audits[key]; stale = false; closeEdit();
+    step = "tải lại danh sách"; await reload();
+  } catch (e) {
+    const done = audits[key], failed = `Lỗi ở bước ${step}: ${e.message}`; console.error("saveEdit", key, step, e);
+    alert(done ? `Đã chuyển mã ${key} sang Sale (RPC đã xoá ${done.deleted} đơn), ${rest}.\n${failed}\nKiểm tra lại mã rồi bấm Lưu lần nữa.` : failed);
+    if (stale || done) await reload().catch(err => alert("Lỗi khi tải lại danh sách: " + err.message));
+  } finally { btn.disabled = false; btn.textContent = btnText; }
 }
 // Cấp lại lượt kích hoạt cho khách đổi máy chính đáng. Chỉ đưa bộ đếm về 0 —
 // nhật ký activation_logs giữ nguyên nên vẫn truy được lịch sử thật.
