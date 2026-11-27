@@ -42,11 +42,11 @@
   "phoneDev": {
     "packageName": "com.techlead.app.geely.phone",
     "name": "PhoneConnect",
-    "latestVersionName": "1.4.6",
-    "versionCode": 1406,
+    "latestVersionName": "1.4.7",
+    "versionCode": 1407,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/PhoneConnect-dev.apk",
-    "sha256": "5e3d192416a0c0a813bbb4622208b86712c9560b73ac9ffd11bb3198087b1254",
-    "releaseNotes": "- ✨ Mới: Shortcut mở điều hoà từ xa",
+    "sha256": "f2feae147d19b2265ad1bf77b9ef644c3edbb16108814a2087a4b0d55c3c9c88",
+    "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
     "minVersionCode": 0,
     "forceRules": []
   },
