@@ -30,11 +30,11 @@
   },
   "carDev": {
     "type": "update_check",
-    "latestVersionName": "1.4.8",
-    "versionCode": 1408,
+    "latestVersionName": "1.4.9",
+    "versionCode": 1409,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect-dev.apk",
-    "sha256": "810fb571afd50e6dfb5e69845cf7683326b0a6ec3effbb603535c898248c2135",
-    "releaseNotes": "- 🐛 Sửa lỗi: Lệnh sau wake nghe bằng mic lọc như 1.4.5, gỡ chốt giữ MIC thô (CHƯA ĐO TRÊN XE)",
+    "sha256": "9279ac276cc0523549590bcbd11559bcd75fbfd65e7d00ffd2be8925ca096fd9",
+    "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
     "channel": "develop",
     "minVersionCode": 0,
     "forceRules": []
