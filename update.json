@@ -42,10 +42,10 @@
   "phoneDev": {
     "packageName": "com.techlead.app.geely.phone",
     "name": "PhoneConnect",
-    "latestVersionName": "1.4.8",
-    "versionCode": 1408,
+    "latestVersionName": "1.4.9",
+    "versionCode": 1409,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/PhoneConnect-dev.apk",
-    "sha256": "9f9d030495ff3bb5e3525a145a9201593753d81f0fb1b73cbdb7eee449cdffb6",
+    "sha256": "d368ee5e901fd235d1e3fea1758339635393d0e16871df1c8b662f7bd936016a",
     "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
     "minVersionCode": 0,
     "forceRules": []
