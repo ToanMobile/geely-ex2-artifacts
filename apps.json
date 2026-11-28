@@ -30,10 +30,10 @@
   },
   "carDev": {
     "type": "update_check",
-    "latestVersionName": "1.4.9",
-    "versionCode": 1409,
+    "latestVersionName": "1.4.10",
+    "versionCode": 1410,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect-dev.apk",
-    "sha256": "9279ac276cc0523549590bcbd11559bcd75fbfd65e7d00ffd2be8925ca096fd9",
+    "sha256": "7896c48b2aa3e352ed006ba636d433cc3281422bb5dcf4ac9bf628587b2b81b8",
     "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
     "channel": "develop",
     "minVersionCode": 0,
