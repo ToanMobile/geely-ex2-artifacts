@@ -1,18 +1,18 @@
 {
   "type": "update_check",
-  "latestVersionName": "1.4.5",
-  "versionCode": 1405,
+  "latestVersionName": "1.5.0",
+  "versionCode": 1500,
   "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect.apk",
-  "sha256": "cadb5bc8110c5a22790baaf5631cd4b891be02ee198eca4f85468dfb4360364e",
-  "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
+  "sha256": "bfad79852f392863e83b648f4b69511d1889be585d43ec3b19e406950452ec96",
+  "releaseNotes": "- ⭐ Tính năng yêu thích (1 chạm nhiều thao tác): Tự gộp 2–3 thao tác thường dùng thành một nút bấm nhanh trên widget nổi (bố cục mới 6 ô gọn gàng, đưa Đóng tất cả app xuống cuối).\n- ⚡ Thẻ năng lượng chi tiết trên widget nổi: Hiển thị mức tiêu thụ trung bình (kWh/100 km, khớp đồng hồ xe) và tổng lượng kWh đã dùng từ lần sạc gần nhất.\n- ⏻ Tắt nguồn xe an toàn theo chuẩn gốc: Hỗ trợ tắt nguồn từ widget nổi, Tính năng yêu thích hoặc điện thoại — luôn kiểm tra xe đang ở số P trước khi thực hiện.\n- 🎙️ Trợ lý giọng nói \"Hi Geely\" chính xác & ít bật nhầm hơn: Nâng cấp bộ nhận diện \"Hi Geely\" giảm kích nhầm khi trò chuyện trong xe, lọc tiếng chuông xi-nhan tốt hơn.\n- 🎵 Mở YouTube & phát nhạc chuẩn xác hơn: Bấm phát video YouTube chính xác cả toàn màn hình lẫn chia đôi với VietMap; sửa câu lệnh phát nhạc tiếp và báo rõ \"Chưa phát được bài\" khi Spotify / YouTube Music chưa phát được.\n- 🖼️ Tuỳ chọn góc mở cửa sổ nổi PiP (Trái / Phải) và cải thiện độ ổn định khi chia đôi màn hình.\n- 🌐 Hỗ trợ song ngữ Tiếng Việt & Tiếng Anh: Đổi ngôn ngữ giao diện trực tiếp trong phần Cài đặt.\n- 🛠️ Sửa lỗi & tối ưu: Hiển thị trạng thái khoá cửa trên widget nổi chuẩn xác hơn, cập nhật tính thời gian đến nơi (ETA) ổn định hơn và gọn lại phần điều hoà cho đúng với Geely EX2.",
   "channel": "stable",
   "car": {
     "type": "update_check",
-    "latestVersionName": "1.4.5",
-    "versionCode": 1405,
+    "latestVersionName": "1.5.0",
+    "versionCode": 1500,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect.apk",
-    "sha256": "cadb5bc8110c5a22790baaf5631cd4b891be02ee198eca4f85468dfb4360364e",
-    "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
+    "sha256": "bfad79852f392863e83b648f4b69511d1889be585d43ec3b19e406950452ec96",
+    "releaseNotes": "- ⭐ Tính năng yêu thích (1 chạm nhiều thao tác): Tự gộp 2–3 thao tác thường dùng thành một nút bấm nhanh trên widget nổi (bố cục mới 6 ô gọn gàng, đưa Đóng tất cả app xuống cuối).\n- ⚡ Thẻ năng lượng chi tiết trên widget nổi: Hiển thị mức tiêu thụ trung bình (kWh/100 km, khớp đồng hồ xe) và tổng lượng kWh đã dùng từ lần sạc gần nhất.\n- ⏻ Tắt nguồn xe an toàn theo chuẩn gốc: Hỗ trợ tắt nguồn từ widget nổi, Tính năng yêu thích hoặc điện thoại — luôn kiểm tra xe đang ở số P trước khi thực hiện.\n- 🎙️ Trợ lý giọng nói \"Hi Geely\" chính xác & ít bật nhầm hơn: Nâng cấp bộ nhận diện \"Hi Geely\" giảm kích nhầm khi trò chuyện trong xe, lọc tiếng chuông xi-nhan tốt hơn.\n- 🎵 Mở YouTube & phát nhạc chuẩn xác hơn: Bấm phát video YouTube chính xác cả toàn màn hình lẫn chia đôi với VietMap; sửa câu lệnh phát nhạc tiếp và báo rõ \"Chưa phát được bài\" khi Spotify / YouTube Music chưa phát được.\n- 🖼️ Tuỳ chọn góc mở cửa sổ nổi PiP (Trái / Phải) và cải thiện độ ổn định khi chia đôi màn hình.\n- 🌐 Hỗ trợ song ngữ Tiếng Việt & Tiếng Anh: Đổi ngôn ngữ giao diện trực tiếp trong phần Cài đặt.\n- 🛠️ Sửa lỗi & tối ưu: Hiển thị trạng thái khoá cửa trên widget nổi chuẩn xác hơn, cập nhật tính thời gian đến nơi (ETA) ổn định hơn và gọn lại phần điều hoà cho đúng với Geely EX2.",
     "channel": "stable",
     "minVersionCode": 1100,
     "forceRules": []
@@ -54,11 +54,11 @@
     {
       "packageName": "com.techlead.app.geely.car",
       "name": "CarConnect",
-      "latestVersionName": "1.4.5",
-      "versionCode": 1405,
+      "latestVersionName": "1.5.0",
+      "versionCode": 1500,
       "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect.apk",
-      "sha256": "cadb5bc8110c5a22790baaf5631cd4b891be02ee198eca4f85468dfb4360364e",
-      "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
+      "sha256": "bfad79852f392863e83b648f4b69511d1889be585d43ec3b19e406950452ec96",
+      "releaseNotes": "- ⭐ Tính năng yêu thích (1 chạm nhiều thao tác): Tự gộp 2–3 thao tác thường dùng thành một nút bấm nhanh trên widget nổi (bố cục mới 6 ô gọn gàng, đưa Đóng tất cả app xuống cuối).\n- ⚡ Thẻ năng lượng chi tiết trên widget nổi: Hiển thị mức tiêu thụ trung bình (kWh/100 km, khớp đồng hồ xe) và tổng lượng kWh đã dùng từ lần sạc gần nhất.\n- ⏻ Tắt nguồn xe an toàn theo chuẩn gốc: Hỗ trợ tắt nguồn từ widget nổi, Tính năng yêu thích hoặc điện thoại — luôn kiểm tra xe đang ở số P trước khi thực hiện.\n- 🎙️ Trợ lý giọng nói \"Hi Geely\" chính xác & ít bật nhầm hơn: Nâng cấp bộ nhận diện \"Hi Geely\" giảm kích nhầm khi trò chuyện trong xe, lọc tiếng chuông xi-nhan tốt hơn.\n- 🎵 Mở YouTube & phát nhạc chuẩn xác hơn: Bấm phát video YouTube chính xác cả toàn màn hình lẫn chia đôi với VietMap; sửa câu lệnh phát nhạc tiếp và báo rõ \"Chưa phát được bài\" khi Spotify / YouTube Music chưa phát được.\n- 🖼️ Tuỳ chọn góc mở cửa sổ nổi PiP (Trái / Phải) và cải thiện độ ổn định khi chia đôi màn hình.\n- 🌐 Hỗ trợ song ngữ Tiếng Việt & Tiếng Anh: Đổi ngôn ngữ giao diện trực tiếp trong phần Cài đặt.\n- 🛠️ Sửa lỗi & tối ưu: Hiển thị trạng thái khoá cửa trên widget nổi chuẩn xác hơn, cập nhật tính thời gian đến nơi (ETA) ổn định hơn và gọn lại phần điều hoà cho đúng với Geely EX2.",
       "minVersionCode": 1100
     },
     {

@@ -22,6 +22,17 @@ Quy ước:
 - Mục mới thêm lên **trên cùng**.
 - **Đừng xoá mục cũ**: file đã tích luỹ từ 30/08 (đính chính 14/09/2026), `publish-artifacts.sh` dò đúng mục `## <Tên app> <VERSION_NAME>`. Không đụng các mục bản trước đó.
 
+## CarConnect 1.5.0
+
+- **⭐ Tính năng yêu thích (1 chạm nhiều thao tác):** Tự gộp 2–3 thao tác thường dùng thành một nút bấm nhanh trên widget nổi (bố cục mới 6 ô gọn gàng, đưa *Đóng tất cả app* xuống cuối).
+- **⚡ Thẻ năng lượng chi tiết trên widget nổi:** Hiển thị mức tiêu thụ trung bình (kWh/100 km, khớp đồng hồ xe) và tổng lượng kWh đã dùng từ lần sạc gần nhất.
+- **⏻ Tắt nguồn xe an toàn theo chuẩn gốc:** Hỗ trợ tắt nguồn từ widget nổi, *Tính năng yêu thích* hoặc điện thoại — luôn kiểm tra xe đang ở số P trước khi thực hiện.
+- **🎙️ Trợ lý giọng nói "Hi Geely" chính xác & ít bật nhầm hơn:** Nâng cấp bộ nhận diện "Hi Geely" giảm kích nhầm khi trò chuyện trong xe, lọc tiếng chuông xi-nhan tốt hơn.
+- **🎵 Mở YouTube & phát nhạc chuẩn xác hơn:** Bấm phát video YouTube chính xác cả toàn màn hình lẫn chia đôi với VietMap; sửa câu lệnh phát nhạc tiếp và báo rõ "Chưa phát được bài" khi Spotify / YouTube Music chưa phát được.
+- **🖼️ Tuỳ chọn góc mở cửa sổ nổi PiP (Trái / Phải)** và cải thiện độ ổn định khi chia đôi màn hình.
+- **🌐 Hỗ trợ song ngữ Tiếng Việt & Tiếng Anh:** Đổi ngôn ngữ giao diện trực tiếp trong phần Cài đặt.
+- **🛠️ Sửa lỗi & tối ưu:** Hiển thị trạng thái khoá cửa trên widget nổi chuẩn xác hơn, cập nhật tính thời gian đến nơi (ETA) ổn định hơn và gọn lại phần điều hoà cho đúng với Geely EX2.
+
 ## CarConnect 1.4.13
 
 - 🔄 Cải tiến nhỏ và tăng độ ổn định.
@@ -163,6 +174,13 @@ Quy ước:
 - **⚡ Màn Trạng thái** hiện luồng năng lượng của xe; **nút Play/Pause trên cửa sổ PIP** chỉ điều khiển đúng ứng dụng đang ở PIP.
 - **💳 Gói Trọn đời 2.960.000 ₫** (giảm 25% từ 3.950.000 ₫) ở màn kích hoạt.
 - **🔬 Bản dev để thu log**: thêm số liệu ẩn để đo CPU lúc chờ gọi và mạng 4G; không đổi cách dùng.
+
+## PhoneConnect 1.5.0
+
+- **❄️ Lối tắt (Shortcut) mở điều hoà từ xa:** Ghim nút 1 chạm ngay màn hình chính điện thoại để bật làm mát xe nhanh không cần mở sâu ứng dụng.
+- **⚡ Theo dõi tiêu thụ điện năng:** Xem mức tiêu thụ kWh/100 km và tổng lượng kWh đã dùng từ lần sạc gần nhất, đồng bộ trên cả Android và iOS.
+- **⏻ Tắt nguồn xe từ xa an toàn:** Gửi lệnh tắt nguồn xe trực tiếp từ điện thoại (xe chỉ thực hiện khi đang ở số P).
+- **🌐 Hỗ trợ song ngữ Tiếng Việt & Tiếng Anh:** Chuyển đổi ngôn ngữ linh hoạt, đồng bộ trải nghiệm giữa Android và iOS.
 
 ## PhoneConnect 1.4.13
 
