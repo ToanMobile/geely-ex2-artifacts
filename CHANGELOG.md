@@ -22,6 +22,12 @@ Quy ước:
 - Mục mới thêm lên **trên cùng**.
 - **Đừng xoá mục cũ**: file đã tích luỹ từ 30/08 (đính chính 14/09/2026), `publish-artifacts.sh` dò đúng mục `## <Tên app> <VERSION_NAME>`. Không đụng các mục bản trước đó.
 
+## CarConnect 1.5.1
+
+- **❄️ Điều hoà thông minh theo cảm giác ("Nóng quá" / "Lạnh quá"):** Nói *"nóng quá"* xe tự bật máy lạnh nếu đang tắt hoặc giảm 2°C nếu máy lạnh đang bật; đối xứng khi nói *"lạnh quá"* (tăng 2°C khi máy lạnh đang bật).
+- **🌬️ Nhận diện giọng nói Lấy gió trong / Lấy gió ngoài chính xác hơn:** Chặn đảo chiều nhầm giữa gió trong và gió ngoài, bổ sung nhiều cách nói tự nhiên (*"mở/đổi sang/cho gió trong/ngoài"*) và xử lý tốt hơn biến thể nghe méo trong cabin.
+- **🪟 Sấy kính & sấy gương chuẩn xác hơn:** Không còn bị kéo nhầm sang mở/đóng cửa kính khi gọi sấy/sưởi kính lái hoặc sấy gương chiếu hậu; hiểu tự nhiên các lệnh bật, tắt, đóng, ngắt sấy kính và sấy gương.
+
 ## CarConnect 1.5.0
 
 - **⭐ Tính năng yêu thích (1 chạm nhiều thao tác):** Tự gộp 2–3 thao tác thường dùng thành một nút bấm nhanh trên widget nổi (bố cục mới 6 ô gọn gàng, đưa *Đóng tất cả app* xuống cuối).
@@ -174,6 +180,10 @@ Quy ước:
 - **⚡ Màn Trạng thái** hiện luồng năng lượng của xe; **nút Play/Pause trên cửa sổ PIP** chỉ điều khiển đúng ứng dụng đang ở PIP.
 - **💳 Gói Trọn đời 2.960.000 ₫** (giảm 25% từ 3.950.000 ₫) ở màn kích hoạt.
 - **🔬 Bản dev để thu log**: thêm số liệu ẩn để đo CPU lúc chờ gọi và mạng 4G; không đổi cách dùng.
+
+## PhoneConnect 1.5.1
+
+- **🔄 Đồng bộ phiên bản 1.5.1 với đầu xe CarConnect:** Cập nhật danh mục câu lệnh giọng nói mặc định mới nhất (điều hoà theo cảm giác nóng/lạnh, lấy gió trong/ngoài, sấy kính & sấy gương) đồng bộ cùng đầu xe.
 
 ## PhoneConnect 1.5.0
 
