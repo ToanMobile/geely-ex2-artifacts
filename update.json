@@ -20,11 +20,11 @@
   "phone": {
     "packageName": "com.techlead.app.geely.phone",
     "name": "PhoneConnect",
-    "latestVersionName": "1.4.5",
-    "versionCode": 1405,
+    "latestVersionName": "1.5.0",
+    "versionCode": 1500,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/PhoneConnect.apk",
-    "sha256": "26108a40a38d9ec5615cf9e8a994e99e06ded9eca0e3b52afbc8f7be23348d7c",
-    "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
+    "sha256": "fff9d50e3d7f91df4e239d69eee6b4e7795fb702da0ca32dc78659c3da3e12b8",
+    "releaseNotes": "- ❄️ Lối tắt (Shortcut) mở điều hoà từ xa: Ghim nút 1 chạm ngay màn hình chính điện thoại để bật làm mát xe nhanh không cần mở sâu ứng dụng.\n- ⚡ Theo dõi tiêu thụ điện năng: Xem mức tiêu thụ kWh/100 km và tổng lượng kWh đã dùng từ lần sạc gần nhất, đồng bộ trên cả Android và iOS.\n- ⏻ Tắt nguồn xe từ xa an toàn: Gửi lệnh tắt nguồn xe trực tiếp từ điện thoại (xe chỉ thực hiện khi đang ở số P).\n- 🌐 Hỗ trợ song ngữ Tiếng Việt & Tiếng Anh: Chuyển đổi ngôn ngữ linh hoạt, đồng bộ trải nghiệm giữa Android và iOS.",
     "minVersionCode": 0,
     "forceRules": []
   },
@@ -64,11 +64,11 @@
     {
       "packageName": "com.techlead.app.geely.phone",
       "name": "PhoneConnect",
-      "latestVersionName": "1.4.5",
-      "versionCode": 1405,
+      "latestVersionName": "1.5.0",
+      "versionCode": 1500,
       "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/PhoneConnect.apk",
-      "sha256": "26108a40a38d9ec5615cf9e8a994e99e06ded9eca0e3b52afbc8f7be23348d7c",
-      "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định."
+      "sha256": "fff9d50e3d7f91df4e239d69eee6b4e7795fb702da0ca32dc78659c3da3e12b8",
+      "releaseNotes": "- ❄️ Lối tắt (Shortcut) mở điều hoà từ xa: Ghim nút 1 chạm ngay màn hình chính điện thoại để bật làm mát xe nhanh không cần mở sâu ứng dụng.\n- ⚡ Theo dõi tiêu thụ điện năng: Xem mức tiêu thụ kWh/100 km và tổng lượng kWh đã dùng từ lần sạc gần nhất, đồng bộ trên cả Android và iOS.\n- ⏻ Tắt nguồn xe từ xa an toàn: Gửi lệnh tắt nguồn xe trực tiếp từ điện thoại (xe chỉ thực hiện khi đang ở số P).\n- 🌐 Hỗ trợ song ngữ Tiếng Việt & Tiếng Anh: Chuyển đổi ngôn ngữ linh hoạt, đồng bộ trải nghiệm giữa Android và iOS."
     }
   ],
   "minVersionCode": 1100,
@@ -96,10 +96,10 @@
     "releaseNotes": "- Đồng bộ phiên bản 1.2.0 với xe: Đồng bộ toàn diện hệ thống điều khiển và danh mục ứng dụng cài nhanh mới nhất với màn hình xe.\n- Cải thiện kết nối và trải nghiệm người dùng: Tối ưu hóa phản hồi lệnh điều khiển từ xa và nâng cao độ mượt mà khi tương tác."
   },
   "phoneIosPending": {
-    "latestVersionName": "1.4.5",
-    "versionCode": 1405,
-    "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
+    "latestVersionName": "1.5.0",
+    "versionCode": 1500,
+    "releaseNotes": "- ❄️ Lối tắt (Shortcut) mở điều hoà từ xa: Ghim nút 1 chạm ngay màn hình chính điện thoại để bật làm mát xe nhanh không cần mở sâu ứng dụng.\n- ⚡ Theo dõi tiêu thụ điện năng: Xem mức tiêu thụ kWh/100 km và tổng lượng kWh đã dùng từ lần sạc gần nhất, đồng bộ trên cả Android và iOS.\n- ⏻ Tắt nguồn xe từ xa an toàn: Gửi lệnh tắt nguồn xe trực tiếp từ điện thoại (xe chỉ thực hiện khi đang ở số P).\n- 🌐 Hỗ trợ song ngữ Tiếng Việt & Tiếng Anh: Chuyển đổi ngôn ngữ linh hoạt, đồng bộ trải nghiệm giữa Android và iOS.",
     "testflight": "ok",
-    "builtAt": "2026-11-16T02:17:47Z"
+    "builtAt": "2026-11-30T07:58:23Z"
   }
 }
