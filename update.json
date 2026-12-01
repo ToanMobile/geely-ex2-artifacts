@@ -30,11 +30,11 @@
   },
   "carDev": {
     "type": "update_check",
-    "latestVersionName": "1.5.2",
-    "versionCode": 1502,
+    "latestVersionName": "1.5.3",
+    "versionCode": 1503,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect-dev.apk",
-    "sha256": "913ed44b85492bd0fe3284458049d78b78d1d1db3a6689613e73126669bbc37f",
-    "releaseNotes": "- ✨ Mới: Triển khai kế hoạch nâng cấp Mochi + PA3 mở rộng slot tự nhiên (CHƯA ĐO TRÊN XE)\n- 🐛 Sửa lỗi: Vá 3 guard + 4 lỗi P1 vòng 8 và đồng bộ admin-keys.html trước release dev",
+    "sha256": "48ccedc21e3e01bce4f588f567471278a1ab508718286cbb37f8a132a1724223",
+    "releaseNotes": "- 🐛 Sửa lỗi: Sửa 3 lỗi xe thật (ẩn widget chia đôi, chống cắt chết voice giữa câu, gió trong/ngoài) + hardening vòng 9-13",
     "channel": "develop",
     "minVersionCode": 0,
     "forceRules": []

@@ -22,6 +22,10 @@ Quy ước:
 - Mục mới thêm lên **trên cùng**.
 - **Đừng xoá mục cũ**: file đã tích luỹ từ 30/08 (đính chính 14/09/2026), `publish-artifacts.sh` dò đúng mục `## <Tên app> <VERSION_NAME>`. Không đụng các mục bản trước đó.
 
+## CarConnect 1.5.3
+
+- 🐛 Sửa lỗi: Sửa 3 lỗi xe thật (ẩn widget chia đôi, chống cắt chết voice giữa câu, gió trong/ngoài) + hardening vòng 9-13
+
 ## CarConnect 1.5.2
 
 - ✨ Mới: Triển khai kế hoạch nâng cấp Mochi + PA3 mở rộng slot tự nhiên (CHƯA ĐO TRÊN XE)
