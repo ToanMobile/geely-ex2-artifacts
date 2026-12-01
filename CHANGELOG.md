@@ -22,6 +22,11 @@ Quy ước:
 - Mục mới thêm lên **trên cùng**.
 - **Đừng xoá mục cũ**: file đã tích luỹ từ 30/08 (đính chính 14/09/2026), `publish-artifacts.sh` dò đúng mục `## <Tên app> <VERSION_NAME>`. Không đụng các mục bản trước đó.
 
+## CarConnect 1.5.2
+
+- ✨ Mới: Triển khai kế hoạch nâng cấp Mochi + PA3 mở rộng slot tự nhiên (CHƯA ĐO TRÊN XE)
+- 🐛 Sửa lỗi: Vá 3 guard + 4 lỗi P1 vòng 8 và đồng bộ admin-keys.html trước release dev
+
 ## CarConnect 1.5.1
 
 - **❄️ Điều hoà thông minh theo cảm giác ("Nóng quá" / "Lạnh quá"):** Nói *"nóng quá"* xe tự bật máy lạnh nếu đang tắt hoặc giảm 2°C nếu máy lạnh đang bật; đối xứng khi nói *"lạnh quá"* (tăng 2°C khi máy lạnh đang bật).
