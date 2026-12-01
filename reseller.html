@@ -280,7 +280,7 @@
 
           <div class="plan-card" id="planCardTrial" onclick="selectPlan('trial')">
             <div class="plan-card-title">
-              <span>🎁 Dùng Thử 3 Ngày</span>
+              <span>🎁 Dùng Thử 7 Ngày</span>
               <span class="badge warning">0 VND</span>
             </div>
             <div class="plan-card-price">Trải nghiệm miễn phí</div>
@@ -879,10 +879,10 @@ function getDemoDashboardState() {
         owner_phone: "0909555888",
         role: "car",
         is_trial: true,
-        expires_at: new Date(now + 86400000 * 2).toISOString(),
+        expires_at: new Date(now + 86400000 * 6).toISOString(),
         reseller_price: 0,
         active: true,
-        note: "51L-234.56 (Dùng thử 3 ngày)",
+        note: "51L-234.56 (Dùng thử 7 ngày)",
         created_at: new Date(now - 86400000 * 1).toISOString(),
         activation_count: 1
       }
@@ -947,7 +947,7 @@ async function api(path, body = {}, timeoutMs = 15000) {
         st.reseller.total_sales = (st.reseller.total_sales || 0) + 1;
         st.reseller.total_sales_count = st.reseller.total_sales;
       }
-      const expAt = isTrial ? new Date(Date.now() + 3 * 86400000).toISOString() : (plan === "yearly" ? new Date(Date.now() + 365 * 86400000).toISOString() : (plan === "quarter" ? new Date(Date.now() + 90 * 86400000).toISOString() : null));
+      const expAt = isTrial ? new Date(Date.now() + 7 * 86400000).toISOString() : (plan === "yearly" ? new Date(Date.now() + 365 * 86400000).toISOString() : (plan === "quarter" ? new Date(Date.now() + 90 * 86400000).toISOString() : null));
       st.recent_licenses.unshift({
         key: newKey,
         owner_name: body.p_owner_name,
@@ -998,6 +998,9 @@ async function api(path, body = {}, timeoutMs = 15000) {
     }
     if (path.includes("reseller_reset_customer_activation")) {
       const lic = st.recent_licenses.find(l => l.key === body.p_license_key);
+      if (lic && lic.is_trial) {
+        return { success: false, reason: "trial_reset_forbidden", message: "Mã dùng thử chỉ áp dụng cho 1 xe duy nhất — không hỗ trợ reset sang máy khác." };
+      }
       if (lic) lic.activation_count = 0;
       return { success: true, message: "Đã giải phóng thiết bị cũ và đặt lại lượt kích hoạt thành công!" };
     }
@@ -1397,7 +1400,7 @@ function getPlanDisplayName(planId) {
   if (planId === "lifetime") return "Trọn Đời";
   if (planId === "yearly") return "1 Năm (12 Tháng)";
   if (planId === "quarter") return "3 Tháng (90 Ngày)";
-  return "Dùng Thử 3 Ngày";
+  return "Dùng Thử 7 Ngày";
 }
 
 async function confirmIssueLicense() {
@@ -1468,7 +1471,7 @@ function showSuccessModal(data) {
   $("resResultOwner").textContent = data.owner_name;
   $("resResultPhone").textContent = data.owner_phone;
   if (data.is_trial) {
-    $("resResultProfitBadge").textContent = "Gói Dùng Thử 3 Ngày (Miễn phí)";
+    $("resResultProfitBadge").textContent = "Gói Dùng Thử 7 Ngày (Miễn phí)";
   } else {
     $("resResultProfitBadge").textContent = "Lợi nhuận thợ đút túi: +" + Number(data.reseller_profit).toLocaleString("vi-VN") + " ₫";
   }
@@ -1584,8 +1587,8 @@ function renderCustomersTable(list) {
     let planBadge = "";
     let planTextForMsg = "Trọn Đời";
     if (info.isTrial) {
-      planBadge = '<span class="badge warning">🎁 Dùng thử 3N</span>';
-      planTextForMsg = "Dùng thử 3 ngày";
+      planBadge = '<span class="badge warning">🎁 Dùng thử 7N</span>';
+      planTextForMsg = "Dùng thử 7 ngày";
     } else if (info.expDate) {
       const createdDate = l.created_at ? new Date(l.created_at) : new Date();
       const totalDays = Math.round((info.expDate - createdDate) / (1000 * 60 * 60 * 24));
@@ -1639,7 +1642,7 @@ function renderCustomersTable(list) {
           '<button type="button" class="small ghost btn-copy-guide" data-key="' + esc(l.key) + '" data-name="' + esc(l.owner_name) + '" data-phone="' + esc(l.owner_phone) + '" data-plan="' + esc(planTextForMsg) + '" title="Sao chép tin nhắn hướng dẫn gửi khách">📝 HD</button>' +
           '<button type="button" class="small ghost btn-zalo-cust" data-phone="' + esc(l.owner_phone) + '" style="color:#0068ff" title="Nhắn Zalo cho chủ xe">💬 Zalo</button>' +
           (canUpgrade ? '<button type="button" class="small ghost btn-upgrade-cust" data-name="' + esc(l.owner_name) + '" data-phone="' + esc(l.owner_phone) + '" data-note="' + esc(l.note || '') + '" style="color:#059669; border-color:#a7f3d0" title="Chuyển sang Tab Cấp mã để nâng cấp lên gói chính thức">⬆️ Nâng cấp</button>' : '') +
-          '<button type="button" class="small ghost btn-reset-key" data-key="' + esc(l.key) + '" title="Giải phóng thiết bị cũ để khách kích hoạt lại trên màn hình mới">🔄 Reset máy</button>' +
+          (!info.isTrial ? '<button type="button" class="small ghost btn-reset-key" data-key="' + esc(l.key) + '" title="Giải phóng thiết bị cũ để khách kích hoạt lại trên màn hình mới">🔄 Reset máy</button>' : '') +
         '</div>' +
       '</td>' +
     '</tr>';

@@ -186,7 +186,7 @@
             <div class="type-card lifetime-active active" id="cardLifetime" style="border-top-color:#10b981" onclick="selectLicensePackage('lifetime')"><input type="radio" name="licensePackage" id="pkgLifetime" value="lifetime" checked><div class="type-card-top"><div class="type-card-ico">👑</div><div><div class="type-card-title">Gói Vĩnh Viễn</div><span class="type-card-badge lifetime">Giảm 25%</span></div></div><div class="type-card-price"><span>2.960.000 ₫</span><s>3.950.000 ₫</s></div><div class="type-card-desc">Trọn đời, mở 100% tính năng đầu xe &amp; PCConnect.</div></div>
             <div class="type-card" id="cardYearly" style="border-top-color:#0284c7" onclick="selectLicensePackage('yearly')"><input type="radio" name="licensePackage" id="pkgYearly" value="yearly"><div class="type-card-top"><div class="type-card-ico">📅</div><div><div class="type-card-title">Gói 1 Năm</div><span class="type-card-badge yearly">Khoá giá 5N</span></div></div><div class="type-card-price"><span>1.170.000 ₫</span><s>1.950.000 ₫</s></div><div class="type-card-desc">12 tháng, giữ mức ưu đãi gia hạn trong 5 năm.</div></div>
             <div class="type-card" id="cardQuarter" style="border-top-color:#9333ea" onclick="selectLicensePackage('quarter')"><input type="radio" name="licensePackage" id="pkgQuarter" value="quarter"><div class="type-card-top"><div class="type-card-ico">⚡</div><div><div class="type-card-title">Gói 3 Tháng</div><span class="type-card-badge quarter">Trải nghiệm</span></div></div><div class="type-card-price"><span>495.000 ₫</span></div><div class="type-card-desc">Thời hạn 3 tháng (495k), mở đủ tính năng xe &amp; PC.</div></div>
-            <div class="type-card" id="cardTrial" style="border-top-color:#d97706" onclick="selectLicensePackage('trial')"><input type="radio" name="licensePackage" id="pkgTrial" value="trial"><div class="type-card-top"><div class="type-card-ico">⏱️</div><div><div class="type-card-title">Dùng Thử</div><span class="type-card-badge trial">0 ₫ Miễn phí</span></div></div><div class="type-card-price"><span>0 ₫</span></div><div class="type-card-desc">1–14 ngày (chuẩn 3 ngày), 1 Xe (0 PC), tự hoàn nguyên.</div></div>
+            <div class="type-card" id="cardTrial" style="border-top-color:#d97706" onclick="selectLicensePackage('trial')"><input type="radio" name="licensePackage" id="pkgTrial" value="trial"><div class="type-card-top"><div class="type-card-ico">⏱️</div><div><div class="type-card-title">Dùng Thử</div><span class="type-card-badge trial">0 ₫ Miễn phí</span></div></div><div class="type-card-price"><span>0 ₫</span></div><div class="type-card-desc">Cố định 7 ngày, 1 Xe + 2 PC, mở cài nhanh, tự hoàn nguyên.</div></div>
             <div class="type-card span-4" id="cardComboIcar" style="border-top-color:#ea580c" onclick="selectLicensePackage('combo_icar')"><input type="radio" name="licensePackage" id="pkgComboIcar" value="combo_icar"><div class="type-card-top"><div class="type-card-ico">📦</div><div><div class="type-card-title">Combo 4G ICAR SLIM</div><span class="type-card-badge combo-icar">Tặng 1N Connect</span></div></div><div class="type-card-price"><span>3.900.000 ₫</span></div><div class="type-card-desc">Thiết bị 4G ICAR SLIM (BH 12T) + tặng kèm 1 năm Car &amp; Phone Connect (1.170k).</div></div>
             <div class="type-card span-4" id="cardDiscountIcar" style="border-top-color:#059669" onclick="selectLicensePackage('icar_discount')"><input type="radio" name="licensePackage" id="pkgDiscountIcar" value="icar_discount"><div class="type-card-top"><div class="type-card-ico">💎</div><div><div class="type-card-title">Ưu Đãi ICAR (-20%)</div><span class="type-card-badge icar-discount">Tiết kiệm 780k</span></div></div><div class="type-card-prices"><span title="Connect 1.170k + 4G ICAR 3.120k (đã giảm 20%)">📅 1N: 4.290k</span><span title="Connect 2.960k + 4G ICAR 3.120k (đã giảm 20%)">👑 VV: 6.080k</span></div><div class="type-card-desc">Mua Connect đúng giá niêm yết, giảm 20% gói 4G ICAR 3.9Tr còn 3.120k.</div></div>
             <div class="type-card span-4" id="cardSale" style="border-top-color:#db2777" onclick="selectLicensePackage('sale')"><input type="radio" name="licensePackage" id="pkgSale" value="sale"><div class="type-card-top"><div class="type-card-ico">🤝</div><div><div class="type-card-title">Tài Khoản Sale (3 Tháng)</div><span class="type-card-badge sale">0 ₫ · Không tính DT</span></div></div><div class="type-card-price"><span>0 ₫</span></div><div class="type-card-desc">Cấp cho nhân viên Sale: miễn phí 3 tháng, 1 Xe + 2 PC, không tính vào doanh thu.</div></div>
@@ -198,19 +198,12 @@
           </div></div>
         <div id="trialConfigSection" style="display:none; grid-column: 1 / -1; background:rgba(59,130,246,0.08); border:1.5px solid rgba(59,130,246,0.4); border-radius:10px; padding:12px 14px; margin-bottom:4px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
-            <div style="display:flex; align-items:center; gap:6px; font-weight:700; color:#3b82f6; font-size:13px;"><span>⏱️ Cấu hình Thời hạn Dùng thử</span><span style="font-size:11px; font-weight:normal; color:var(--muted);">(Tối đa 90 ngày)</span></div>
+            <div style="display:flex; align-items:center; gap:6px; font-weight:700; color:#3b82f6; font-size:13px;"><span>⏱️ Chính sách Dùng thử</span><span class="badge-field-locked">🔒 Cố định 7 ngày</span></div>
             <div id="trialExpiryPreview" style="font-size:12px; font-weight:600; color:#2563eb; background:#dbeafe; padding:2px 10px; border-radius:999px;"></div>
           </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;"><span style="font-size:13px; font-weight:500;">Thời hạn:</span>
-            <input id="trialDays" type="number" min="1" max="90" value="3" style="width:64px; text-align:center; font-weight:700; border-color:#3b82f6; padding:4px 6px;" oninput="onTrialDaysInput()"><span style="font-size:13px;">ngày</span>
-            <div style="display:flex; gap:6px; margin-left:4px;">
-              <button type="button" class="btn-trial-pill" id="pillDays1" onclick="setTrialDays(1)">1 ngày</button>
-              <button type="button" class="btn-trial-pill active" id="pillDays3" onclick="setTrialDays(3)">3 ngày (chuẩn)</button>
-              <button type="button" class="btn-trial-pill" id="pillDays7" onclick="setTrialDays(7)">7 ngày</button>
-              <button type="button" class="btn-trial-pill" id="pillDays14" onclick="setTrialDays(14)">14 ngày</button>
-            </div></div>
+          <input id="trialDays" type="hidden" value="7">
           <div style="background:rgba(59,130,246,0.06); border:1px solid rgba(59,130,246,0.2); border-radius:6px; padding:6px 10px; font-size:11px; line-height:1.5; color:var(--text);">
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:4px;"><div>🔒 <b>Cài nhanh:</b> Bị khoá (Toast cảnh báo)</div><div>🚗 <b>Thiết bị:</b> Chỉ 1 Xe (0 PCConnect)</div><div>⏱️ <b>Offline:</b> Tối đa 24 giờ không mạng</div><div>♻️ <b>Hết hạn:</b> Tự hoàn nguyên hệ thống</div></div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:4px;"><div>✅ <b>Cài nhanh:</b> Mở đầy đủ (hoàn nguyên AOT khi hết hạn)</div><div>🚗 <b>Thiết bị:</b> 1 Xe + 2 PCConnect</div><div>⏱️ <b>Offline:</b> Tối đa 24 giờ không mạng</div><div>♻️ <b>Hết hạn:</b> Tự hoàn nguyên hệ thống</div></div>
           </div></div>
         <div style="grid-column: 1 / -1; margin-top:4px;"><div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted); letter-spacing:0.5px; border-bottom:1px solid var(--border); padding-bottom:3px; margin-bottom:2px;">📝 Phần 1: Thông tin khách hàng (Bắt buộc nhập)</div></div>
         <div class="cust-info-grid">
@@ -2199,15 +2192,15 @@ function syncTrialUI() {
     $("role").value = "car"; $("role").disabled = true; if (fcRole) fcRole.classList.add("is-locked");
     if (bRole) bRole.innerHTML = '<span class="badge-field-locked">🔒 Cố định: Xe</span>';
     $("roleHint").innerHTML = '<span style="color:#ef4444;font-weight:500;">Bản dùng thử chỉ cấp cho Đầu xe (Flyme Auto), không cấp quyền Admin/Dev.</span>';
-    $("maxActivations").value = "1"; $("maxActivations").disabled = true; if (fcMaxAct) fcMaxAct.classList.add("is-locked");
-    if (bAct) bAct.innerHTML = '<span class="badge-field-locked">🔒 Cố định: 1 lần</span>';
-    $("maxActHint").innerHTML = '<span style="color:#ef4444;font-weight:500;">Mã dùng thử chỉ cho phép kích hoạt duy nhất trên 1 xe.</span>';
-    $("maxPcDevices").value = "0"; $("maxPcDevices").disabled = true; if (fcMaxPc) fcMaxPc.classList.add("is-locked");
-    if (bPc) bPc.innerHTML = '<span class="badge-field-locked">🔒 Cố định: 0 PC</span>';
-    $("maxPcHint").innerHTML = '<span style="color:#ef4444;font-weight:500;">Mã dùng thử không hỗ trợ máy tính PCConnect (chỉ chạy trên xe).</span>';
+    $("maxActivations").value = "3"; $("maxActivations").disabled = true; if (fcMaxAct) fcMaxAct.classList.add("is-locked");
+    if (bAct) bAct.innerHTML = '<span class="badge-field-locked">🔒 Cố định: 3 lần</span>';
+    $("maxActHint").innerHTML = '<span style="color:#2563eb;font-weight:500;">Mã dùng thử cho phép tối đa 3 lượt kích hoạt (1 xe + 2 PC).</span>';
+    $("maxPcDevices").value = "2"; $("maxPcDevices").disabled = true; if (fcMaxPc) fcMaxPc.classList.add("is-locked");
+    if (bPc) bPc.innerHTML = '<span class="badge-field-locked">🔒 Cố định: 2 PC</span>';
+    $("maxPcHint").innerHTML = '<span style="color:#2563eb;font-weight:500;">Mã dùng thử hỗ trợ kèm tối đa 2 máy tính PCConnect.</span>';
     $("expiresForever").checked = false; $("expiresForever").disabled = true; $("expiresAt").disabled = true; if (fcExp) fcExp.classList.add("is-locked");
     if (bExp) bExp.innerHTML = '<span class="badge-field-auto">🔒 Tự động theo ngày</span>';
-    $("expiryHint").innerHTML = '<span style="color:#2563eb;font-weight:500;">Hạn dùng được tính tự động từ "Cấu hình Thời hạn Dùng thử" ở trên.</span>';
+    $("expiryHint").innerHTML = '<span style="color:#2563eb;font-weight:500;">Hạn dùng thử cố định 7 ngày (tự hoàn nguyên hệ thống & AOT khi hết hạn).</span>';
     onTrialDaysInput();
   } else {
     if (techBadge) { techBadge.className = "badge-sec-editable"; techBadge.textContent = "✏️ Tuỳ chỉnh tự do"; }
@@ -2220,18 +2213,15 @@ function syncTrialUI() {
     setCreateRoleDefaults();
   }
 }
-function setTrialDays(days) { $("trialDays").value = days; onTrialDaysInput(); }
-function onTrialDaysInput() {
-  const val = parseInt($("trialDays").value) || 0;
-  [1, 3, 7, 14].forEach(d => { const p = $("pillDays" + d); if (p) p.classList.toggle("active", val === d); });
-  updateTrialExpiryPreview();
-}
+const FIXED_TRIAL_DAYS = 7;
+function setTrialDays() { if ($("trialDays")) $("trialDays").value = String(FIXED_TRIAL_DAYS); updateTrialExpiryPreview(); }
+function onTrialDaysInput() { setTrialDays(); }
 function updateTrialExpiryPreview() {
-  const days = Math.min(parseInt($("trialDays").value) || 3, 90), d = new Date();
+  const days = FIXED_TRIAL_DAYS, d = new Date();
   d.setDate(d.getDate() + days);
   const preview = $("trialExpiryPreview"), sExp = $("pkgSummaryExpiry");
   if (preview) preview.textContent = "📅 Hết hạn: " + toDateInput(d) + " (23:59:59)";
-  if (sExp && currentPackageSelected === "trial") sExp.textContent = "⏱️ Hết hạn: " + toDateInput(d) + " (" + days + " ngày)";
+  if (sExp && currentPackageSelected === "trial") sExp.textContent = "⏱️ Hết hạn: " + toDateInput(d) + " (cố định " + days + " ngày)";
 }
 let createKeyBusy = false;
 async function createKey() {
@@ -2253,9 +2243,8 @@ async function createKey() {
     }
     let expIso = null, maxDevices = 1, maxPcVal = maxPc, maxActVal = maxAct, offlineDays = 14;
     if (isTrial) {
-      const trialDaysRaw = parseInt($("trialDays").value), trialDays = (!Number.isFinite(trialDaysRaw) || trialDaysRaw < 1) ? 3 : Math.min(trialDaysRaw, 90);
-      const d = new Date(); d.setDate(d.getDate() + trialDays);
-      expIso = toDateInput(d) + "T23:59:59+07:00"; maxDevices = 1; maxPcVal = 0; maxActVal = 1; offlineDays = 1;
+      const d = new Date(); d.setDate(d.getDate() + FIXED_TRIAL_DAYS);
+      expIso = toDateInput(d) + "T23:59:59+07:00"; maxDevices = 1; maxPcVal = 2; maxActVal = 3; offlineDays = 1;
     } else {
       expIso = forever ? null : expDate + "T23:59:59+07:00";
       maxDevices = (selectedRole === "admin" || selectedRole === "dev" ? 20 : 1); offlineDays = 14;
@@ -2273,7 +2262,7 @@ async function createKey() {
       if (resellerId) { try { await api("/rest/v1/licenses?key=eq." + encodeURIComponent(key), { method: "PATCH", body: JSON.stringify({ reseller_id: resellerId }) }); resellerNote = " Đã gán đại lý — chờ Toàn duyệt."; } catch (e) { resellerNote = " ⚠️ Chưa gán được đại lý (" + e.message + ") — bấm Sửa để gán lại."; } }
       out.innerHTML = '<div class="keybox"></div><button class="ghost small" id="btnCopyKey">📋 Copy mã</button><div class="msg ok"></div>';
       out.querySelector(".keybox").textContent = key;
-      out.querySelector(".msg").textContent = "Đã tạo thành công (" + (isTrial ? "⏱️ Dùng thử " + ($("trialDays").value || 3) + " ngày" : roleLabel($("role").value) + ", " + (forever ? "Vĩnh viễn" : "Hạn đến " + expDate)) + "). Gửi mã + SĐT cho khách." + resellerNote;
+      out.querySelector(".msg").textContent = "Đã tạo thành công (" + (isTrial ? "⏱️ Dùng thử " + FIXED_TRIAL_DAYS + " ngày" : roleLabel($("role").value) + ", " + (forever ? "Vĩnh viễn" : "Hạn đến " + expDate)) + "). Gửi mã + SĐT cho khách." + resellerNote;
       $("btnCopyKey").addEventListener("click", () => {
         copyKey(key); const b = $("btnCopyKey");
         if (b) { const oldText = b.textContent; b.textContent = "✅ Đã copy mã!"; setTimeout(() => { b.textContent = oldText; }, 2000); }
@@ -2361,7 +2350,7 @@ function rowHtml(r) {
   const ownerMeta = adminTag + resTag + resApproveBtn + resRejectBtn;
   const expiryHtml = pkgInfo.id === "lifetime" ? pkgInfo.badge : pkgInfo.badge + '<div class="hint mono" style="margin-top:2px;">' + (r.expires_at ? esc(r.expires_at.slice(0, 10)) : "") + '</div>';
   const trialExtendBtns = r.is_trial
-    ? '<button class="ghost small" data-act="extendTrial" data-days="1" title="Gia hạn thêm 1 ngày">+1 ngày</button><button class="ghost small" data-act="extendTrial" data-days="3" title="Gia hạn thêm 3 ngày">+3 ngày</button>' : '';
+    ? '<button class="ghost small" data-act="extendTrial" data-days="1" title="Gia hạn thêm 1 ngày">+1 ngày</button><button class="ghost small" data-act="extendTrial" data-days="3" title="Gia hạn thêm 3 ngày">+3 ngày</button><button class="ghost small" data-act="extendTrial" data-days="7" title="Gia hạn thêm 7 ngày">+7 ngày</button>' : '';
   const createdStr = r.created_at ? '<div class="hint mono" style="font-size:11px; margin-top:2px;" title="Ngày tạo: ' + esc(r.created_at) + '">🕒 ' + formatIsoTime(r.created_at) + '</div>' : '';
   const noteHtml = r.note ? '<div class="note-clamp" title="' + esc(r.note) + '">' + esc(r.note) + '</div>' : '<span style="color:var(--muted)">—</span>';
   return '<td class="mono nowrap"><b>' + esc(r.key) + '</b>' + createdStr + '</td>' +
@@ -2710,6 +2699,10 @@ const REASONS_VI = {
   revoked: "mã đã bị thu hồi",
   expired: "mã đã hết hạn dùng",
   trial_expired: "mã dùng thử đã hết hạn dùng",
+  trial_machine_mismatch: "mã dùng thử không khớp chiếc xe đã đăng ký",
+  trial_car_required: "cần kích hoạt mã dùng thử trên đầu xe trước khi dùng PCConnect",
+  trial_already_used: "đầu xe này đã sử dụng lượt dùng thử miễn phí",
+  trial_phone_used: "số điện thoại này đã từng đăng ký dùng thử",
   clock_rollback: "phát hiện đồng hồ lùi — cần kết nối mạng để xác thực lại",
   role_not_allowed: "mã không được phép dùng trên loại thiết bị này",
   too_many_devices: "đã đủ số lượng đầu xe cho phép",
@@ -2817,7 +2810,7 @@ function onToggleConvertToOfficial() {
   if (!$("edConvertToOfficial").checked) return;
   $("edExpiresForever").checked = true;
   if ($("edMaxPcDevices").value === "0") $("edMaxPcDevices").value = "2";
-  if ($("edMaxActivations").value === "1") $("edMaxActivations").value = "";
+  if ($("edMaxActivations").value === "1" || $("edMaxActivations").value === "3") $("edMaxActivations").value = "";
   syncEditExpiryUI();
 }
 function quickExtendModal(days) {
@@ -2850,7 +2843,7 @@ async function saveEdit() {
     owner_name: name, owner_phone: phone, note: $("edNote").value.trim() || null, max_devices: (selectedRole === "admin" || selectedRole === "dev" ? 20 : 1),
     max_activations: maxAct, max_pc_devices: maxPc, expires_at: forever ? null : expDate + "T23:59:59+07:00", role: selectedRole
   }; if ($("edReseller") && !$("edReseller").disabled) patchBody.reseller_id = $("edReseller").value || null; // trigger DB tự đưa về "Chờ Toàn duyệt" khi đổi đại lý
-  if (convertToOfficial || selectedRole === "sale") Object.assign(patchBody, { is_trial: false, offline_days: 14, max_pc_devices: maxPc === 0 ? 2 : maxPc, max_activations: maxAct === 1 ? null : maxAct });
+  if (convertToOfficial || selectedRole === "sale") Object.assign(patchBody, { is_trial: false, offline_days: 14, max_pc_devices: maxPc === 0 ? 2 : maxPc, max_activations: (old.is_trial || maxAct === 1 || maxAct === 3) ? null : maxAct });
   const reload = async () => { await loadKeys(); if (typeof loadSalesData === "function") await loadSalesData(); }; // mã trước, doanh thu sau
   btn.disabled = true; btn.textContent = "⏳ Đang lưu…"; let step = "đọc đơn sẽ xoá", rest = "phần còn lại chưa lưu", stale = false; // stale: cần tải lại
   try {
@@ -7082,7 +7075,7 @@ function classifyResellerLicensePlan(lic) {
 }
 function getResellerLicensePlanBadgeHtml(lic) {
   const plan = classifyResellerLicensePlan(lic), expStr = lic.expires_at ? new Date(lic.expires_at).toLocaleDateString("vi-VN") : "";
-  if (plan === "trial") return '<span class="tag off">🎁 Dùng thử 3N</span>' + (expStr ? `<div class="hint" style="font-size:10px; margin-top:2px">Hết: ${esc(expStr)}</div>` : '');
+  if (plan === "trial") return '<span class="tag off">🎁 Dùng thử 7N</span>' + (expStr ? `<div class="hint" style="font-size:10px; margin-top:2px">Hết: ${esc(expStr)}</div>` : '');
   if (plan === "sale") return '<span class="tag sale">🤝 Sale (0đ)</span>' + (expStr ? `<div class="hint" style="font-size:10px; margin-top:2px">Hết: ${esc(expStr)}</div>` : '');
   if (plan === "quarter" || plan === "yearly") {
     const expDate = new Date(lic.expires_at), isQuarter = plan === "quarter", label = isQuarter ? "⚡ Gói 3 Tháng" : "📅 Gói 1 Năm", bg = isQuarter ? "#0d9488" : "#0284c7", isExpired = expDate < new Date();
@@ -7164,7 +7157,7 @@ function exportSingleResellerReportCsv() {
   const r = window._currentDetailReseller, list = window._resellerLicensesFilteredList || window._resellerLicensesModalList || []; if (!r) return;
   const headers = ["Thoi_Gian", "Ma_DL", "Gara", "License_Key", "Khach_Hang", "SDT_Khach", "Goi_Cuoc", "Gia_Si_Tru_Vi", "Trang_Thai_Key", "So_Thiet_Bi"], escCsv = val => `"${String(val ?? "").replace(/"/g, '""')}"`;
   const rows = list.map(lic => {
-    const plan = classifyResellerLicensePlan(lic), planLabel = plan === "trial" ? "Dung_Thu_3N" : (plan === "quarter" ? "Goi_3_Thang" : (plan === "yearly" ? "Goi_1_Nam" : "Goi_Tron_Doi"));
+    const plan = classifyResellerLicensePlan(lic), planLabel = plan === "trial" ? "Dung_Thu_7N" : (plan === "quarter" ? "Goi_3_Thang" : (plan === "yearly" ? "Goi_1_Nam" : "Goi_Tron_Doi"));
     return [lic.created_at ? new Date(lic.created_at).toLocaleString("vi-VN") : "", r.reseller_code, r.garage_name, lic.key, lic.owner_name || "", lic.owner_phone || "", planLabel, lic.reseller_price || 0, lic.active ? "Hoat_Dong" : "Thu_Hoi", lic.devices_count ?? (lic.activation_count || 0)].map(escCsv).join(",");
   });
   const blob = new Blob(["\uFEFF" + [headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" }), url = URL.createObjectURL(blob), a = document.createElement("a");
