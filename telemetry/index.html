@@ -1508,6 +1508,7 @@ const EVENT_META = {
   drive_restore_skipped:    { label: "Bỏ qua khôi phục chế độ lái", cat: "app" },
   admin_reset_layout:       { label: "Đặt lại bố cục giao diện", cat: "app" },
   gesture_input_filter:     { label: "Lọc cử chỉ chạm", cat: "app" },
+  vhal_callbacks_registered: { label: "Đăng ký callback VHAL", cat: "app" },
   media_key_rejected:       { label: "Phím media bị từ chối", cat: "app" },
 
   // control — lệnh điều khiển từ phone
@@ -1535,6 +1536,7 @@ const EVENT_META = {
   voice_prompt:             { label: "Phát âm thanh hướng dẫn", cat: "voice" },
   voice_speak:              { label: "Đọc phản hồi (TTS)", cat: "voice" },
   voice_speak_done:         { label: "Đọc phản hồi xong", cat: "voice" },
+  voice_clip_gui:           { label: "Gửi clip giọng nói", cat: "voice" },
 
   // conn — kết nối
   phone_connected:          { label: "Phone kết nối", cat: "conn" },
@@ -1559,6 +1561,7 @@ const EVENT_META = {
   media_search_failed:      { label: "⚠ Tìm/phát nhạc thất bại", cat: "error" },
   voice_speak_failed:       { label: "🔇 Hụt giọng đọc", cat: "error" },
   voice_upload_failed:      { label: "⚠ Upload audio thất bại", cat: "error" },
+  voice_clip_mat:           { label: "⚠ Clip giọng nói bị mất", cat: "error" },
   voice_mic_rebuild:        { label: "⚠ Mic lỗi — đang khởi tạo lại", cat: "error" },
   voice_mic_xe_khoa:        { label: "⚠ Mic bị khóa phần cứng xe", cat: "error" },
   kws_decode_error:         { label: "⚠ Lỗi decode KWS (Wake Word)", cat: "error" },
@@ -1752,6 +1755,8 @@ function eventSummary(e) {
     case "hardware_cmd_blocked": return s(`⚠ Chặn phần cứng: ${cmdLabel(p.command)} do ${p.reason || ""} (v=${p.speed_kmh ?? "?"}km/h, gear=${p.gear || ""})`);
     case "voice_speak_failed": return s(`hụt giọng đọc: “${p.text || ""}” (phát tiếng bíp)`);
     case "voice_upload_failed": return s(`upload audio ✕ ${p.file || ""}: ${p.error || ("HTTP " + p.http_code)}`);
+    case "voice_clip_gui": return s(`clip giọng nói: ${p.audio_file || ""} (${p.ly_do_gui || p.tin_hieu || ""})${p.transcript ? ` — “${p.transcript}”` : ""}`);
+    case "voice_clip_mat": return s(`⚠ mất clip ${p.audio_file || p.file || ""}: ${p.ly_do || ""}${p.ly_do_gui ? ` (${p.ly_do_gui})` : ""}`);
     case "voice_ambient_stats": return s(`${p.utterances ?? 0} câu trong ${Math.round((p.window_ms || 0) / 60000)} phút`);
     case "phone_connected": case "phone_disconnected": return s(`${p.transport || ""} · ${p.peer || ""}`);
     case "auth_failed": return s(`${p.transport || ""} · ${p.peer || ""} — sai token`);
@@ -1827,7 +1832,8 @@ function eventSummary(e) {
     case "steering_key_flood": return s(`phím vô lăng spam ${p.count || "?"} lần/s (code=${p.key_code || ""})`);
     case "drive_restore_skipped": return s(`bỏ qua khôi phục lái: ${p.reason || ""} (v=${p.speed_kmh ?? "?"}km/h)`);
     case "qr_paired": return s(`ghép đôi QR thành công: ${p.peer || ""}`);
-    case "gesture_input_filter": return s(`chặn cử chỉ: ${p.reason || ""}`);
+    case "gesture_input_filter": return s(p.state === "installed" ? `lọc cử chỉ đang chạy (${p.manager || ""})` : `lọc cử chỉ bị từ chối${p.verify_delay_ms ? ` sau ${p.verify_delay_ms} ms` : ""}`);
+    case "vhal_callbacks_registered": return s(`đăng ký ${Number.isFinite(p.count) ? p.count : "?"} callback VHAL`);
     case "media_key_rejected": return s(`từ chối phím media: key=${p.key || ""} (${p.reason || ""})`);
     case "pip_rescue": return s(`cứu kẹt PIP: ${p.state || ""}`);
     case "vhal_command_failed": return s(`ghi VHAL ✕: prop ${p.property_id || ""} ${p.method || ""} (${p.error || ""})`);
@@ -3891,6 +3897,36 @@ function humanTrace(trace) {
   });
 }
 
+/**
+ * Ghép clip PTT gửi qua `voice_clip_gui` vào `voice_command` theo khoá kép `(device_id, turn_id)`
+ * (VOICE-1128 / 27–28/11 — giống `ghep_clip_gui_muon` trong `scripts/tools/sync-telemetry-voice.py`:
+ * `turn_id` có thể trùng giữa hai xe nên tuyệt đối không ghép theo `turn_id` trần).
+ */
+function indexVoiceClipGui(clipEvents) {
+  const byDev = new Map();
+  for (const r of clipEvents || []) {
+    const dev = r?.device_id;
+    const cp = r?.props || {};
+    const tid = cp.turn_id;
+    if (!dev || !tid) continue;
+    if (!cp.audio_file && !cp.audio_url) continue;
+    let devMap = byDev.get(dev);
+    if (!devMap) { devMap = new Map(); byDev.set(dev, devMap); }
+    if (!devMap.has(tid)) devMap.set(tid, cp); // order desc → giữ bản mới nhất
+  }
+  return byDev;
+}
+
+function resolveVoiceAudio(e, clipIndex, sbUrl) {
+  const p = e?.props || {};
+  const cp = (e?.device_id && p.turn_id) ? clipIndex?.get(e.device_id)?.get(p.turn_id) : null;
+  const audioFile = p.audio_file || cp?.audio_file || "";
+  const rawUrl = p.audio_url || cp?.audio_url || "";
+  const base = (sbUrl || "").replace(/\/$/, "");
+  const audioUrl = rawUrl || (audioFile && base && e?.device_id ? `${base}/storage/v1/object/voice-samples/${e.device_id}/${audioFile}` : "");
+  return { audioFile, audioUrl };
+}
+
 async function loadVoiceHistory() {
   stopCurrentVoice();
   const q = new URLSearchParams();
@@ -3902,10 +3938,8 @@ async function loadVoiceHistory() {
   if (selectedVersion) q.set("app_version", "eq." + selectedVersion);
   const rows = await api("/rest/v1/telemetry_events?" + q.toString());
 
-  // NỬA SAU CỦA LƯỢT NÓI. Trước đây dashboard chỉ hiện câu người dùng nói rồi dừng ở đó:
-  // xe chạy lệnh gì, đáp lại câu gì, đọc bằng giọng nào — không có chỗ nào xem được.
-  // Nối bằng `props.turn_id` (CarConnect >= 1.0.41). Bản cũ không có khoá này thì cột để
-  // trống, TUYỆT ĐỐI không ghép theo thời gian gần nhau — ghép mò còn tệ hơn bỏ trống.
+  // NỬA SAU CỦA LƯỢT NÓI + CLIP PTT GỬI QUA `voice_clip_gui` (VOICE-1128).
+  // Sau VOICE-1128 mọi lượt PTT đặt `audio_file=""` trên `voice_command` và phát `voice_clip_gui` sau khi lưu WAV xong.
   const rq = new URLSearchParams();
   rq.set("select", "ts,device_id,event,props");
   rq.set("event", "in.(voice_result,voice_prompt,voice_speak,voice_speak_done)");
@@ -3913,18 +3947,34 @@ async function loadVoiceHistory() {
   rq.set("ts", "gte." + new Date(Date.now() - hours * 3600e3).toISOString());
   if (selectedDevice) rq.set("device_id", "eq." + selectedDevice);
   if (selectedVersion) rq.set("app_version", "eq." + selectedVersion);
+
+  const cq = new URLSearchParams();
+  cq.set("select", "ts,device_id,props");
+  cq.set("event", "eq.voice_clip_gui");
+  cq.set("order", "ts.desc"); cq.set("limit", "200");
+  cq.set("ts", "gte." + new Date(Date.now() - hours * 3600e3).toISOString());
+  if (selectedDevice) cq.set("device_id", "eq." + selectedDevice);
+  if (selectedVersion) cq.set("app_version", "eq." + selectedVersion);
+
   const turnMap = new Map();
-  try {
-    for (const r of await api("/rest/v1/telemetry_events?" + rq.toString())) {
-      const tid = (r.props || {}).turn_id;
-      if (!tid) continue;
-      const slot = turnMap.get(tid) || {};
-      if (!slot[r.event]) slot[r.event] = r.props;   // order desc → giữ bản MỚI nhất
-      turnMap.set(tid, slot);
-    }
-  } catch (e) {
-    console.warn("Không kéo được nửa sau của lượt nói:", e);
+  const [followRows, clipRows] = await Promise.all([
+    api("/rest/v1/telemetry_events?" + rq.toString()).catch((e) => {
+      console.warn("Không kéo được nửa sau của lượt nói:", e);
+      return [];
+    }),
+    api("/rest/v1/telemetry_events?" + cq.toString()).catch((e) => {
+      console.warn("Không kéo được voice_clip_gui cho Voice History:", e);
+      return [];
+    }),
+  ]);
+  for (const r of followRows) {
+    const tid = (r.props || {}).turn_id;
+    if (!tid) continue;
+    const slot = turnMap.get(tid) || {};
+    if (!slot[r.event]) slot[r.event] = r.props;   // order desc → giữ bản MỚI nhất
+    turnMap.set(tid, slot);
   }
+  const clipIndex = indexVoiceClipGui(clipRows);
 
   const outcome = $("fVoiceOutcome").value;
   const speedFilter = $("fVoiceSpeed")?.value || "";
@@ -3980,7 +4030,7 @@ async function loadVoiceHistory() {
       const p = e.props || {};
       const text = p.transcript ?? p.query ?? "";
       const oc = p.outcome || "";
-      const audioUrl = p.audio_url || (p.audio_file ? `${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/voice-samples/${e.device_id}/${p.audio_file}` : "");
+      const { audioFile, audioUrl } = resolveVoiceAudio(e, clipIndex, supabaseUrl);
 
       // 1. Tốc độ
       let speedHtml = `<span class="muted">—</span>`;
@@ -4115,7 +4165,7 @@ async function loadVoiceHistory() {
         <td>${noiseHtml}</td>
         <td>${cabinHtml}</td>
         <td>${text ? `<b>“${esc(text)}”</b>` : `<i class="muted">(engine không ra chữ)</i>`}${p.raw_transcript ? `<div class="${driftReason ? 'badge error' : 'muted'}" style="font-size:11px;margin-top:2px;display:inline-block" title="Chữ engine nghe THÔ trước khi GrammarSnap kéo về câu lệnh.">thô: “${esc(p.raw_transcript)}”</div>` : ""}${p.cloud_fallback ? ` <span class="badge warning" title="Offline không hiểu (“${esc(p.offline_transcript || p.vosk_transcript || "")}”), đã tự động chuyển Groq Cloud STT nhận dạng lại">⚡ Fallback Cloud</span>` : ""}${p.query !== undefined ? ` <span class="muted">(hỏi → “${esc(p.answer || "")}”)</span>` : ""}</td>
-        <td>${audioUrl ? `<button class="btn-voice-play" data-audio-url="${esc(audioUrl)}" data-audio-file="${esc(p.audio_file || "")}" data-tts-text="${esc(text)}" onclick="onPlayVoiceBtnClick(this)" title="Nghe ĐÚNG file ghi âm WAV từ micro xe. Không có file thì báo rõ, KHÔNG tự thay bằng giọng máy.">▶ Nghe</button>` : (text ? `<button class="btn-voice-play btn-tts" data-audio-url="" data-tts-text="${esc(text)}" onclick="onPlayVoiceBtnClick(this)" title="Đọc câu nói qua Online TTS (không có file ghi âm WAV)">🗣 Đọc TTS</button>` : `<span class="muted">—</span>`)}</td>
+        <td>${audioUrl ? `<button class="btn-voice-play" data-audio-url="${esc(audioUrl)}" data-audio-file="${esc(audioFile)}" data-tts-text="${esc(text)}" onclick="onPlayVoiceBtnClick(this)" title="Nghe ĐÚNG file ghi âm WAV từ micro xe. Không có file thì báo rõ, KHÔNG tự thay bằng giọng máy.">▶ Nghe</button>` : (text ? `<button class="btn-voice-play btn-tts" data-audio-url="" data-tts-text="${esc(text)}" onclick="onPlayVoiceBtnClick(this)" title="Đọc câu nói qua Online TTS (không có file ghi âm WAV)">🗣 Đọc TTS</button>` : `<span class="muted">—</span>`)}</td>
         <td>${p.activation === "steering" ? "🎛 Nút vô-lăng"
           : p.activation === "floater" ? "🎙 Nút mic"
           : p.activation === "wake_word" ? `🗣 ${esc(p.wake_word || "lời đánh thức")}`
@@ -4275,19 +4325,24 @@ const LEVEL_BADGE = {
   fatal: `<span class="badge fatal">☠ fatal</span>`,
 };
 let eventRows = [];
-function renderEvents(rows) {
+function renderEvents(rows, clipIndex = new Map()) {
   eventRows = rows;
   const tbody = $("eventsTable").querySelector("tbody");
   tbody.innerHTML = rows.map((e, i) => {
+    const { audioFile, audioUrl } = (e.event === "voice_command" || e.event === "voice_clip_gui")
+      ? resolveVoiceAudio(e, clipIndex, supabaseUrl)
+      : { audioFile: "", audioUrl: "" };
     const voiceBtn = (e.event === "voice_command")
-      ? ((e.props?.audio_url || e.props?.audio_file)
-          ? ` <button class="btn-voice-play" style="margin-left:6px" data-audio-url="${esc(e.props?.audio_url || `${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/voice-samples/${e.device_id}/${e.props.audio_file}`)}" data-audio-file="${esc(e.props?.audio_file || "")}" data-tts-text="${esc(e.props?.transcript || "")}" onclick="onPlayVoiceBtnClick(this)" title="Nghe ĐÚNG file ghi âm WAV từ micro xe. Không có file thì báo rõ, KHÔNG tự thay bằng giọng máy.">▶ Nghe</button>`
+      ? (audioUrl
+          ? ` <button class="btn-voice-play" style="margin-left:6px" data-audio-url="${esc(audioUrl)}" data-audio-file="${esc(audioFile)}" data-tts-text="${esc(e.props?.transcript || "")}" onclick="onPlayVoiceBtnClick(this)" title="Nghe ĐÚNG file ghi âm WAV từ micro xe. Không có file thì báo rõ, KHÔNG tự thay bằng giọng máy.">▶ Nghe</button>`
           : (e.props?.transcript ? ` <button class="btn-voice-play btn-tts" style="margin-left:6px" data-audio-url="" data-tts-text="${esc(e.props.transcript)}" onclick="onPlayVoiceBtnClick(this)" title="Đọc câu nói qua Online TTS">🗣 Đọc TTS</button>` : ""))
-      : ((e.event === "voice_query" && e.props?.query)
-          ? ` <button class="btn-voice-play btn-tts" style="margin-left:6px" data-audio-url="" data-tts-text="${esc(e.props.query)}" onclick="onPlayVoiceBtnClick(this)" title="Đọc câu hỏi qua Online TTS">🗣 Đọc TTS</button>`
-          : ((e.event === "voice_speak_failed" && e.props?.text)
-              ? ` <button class="btn-voice-play btn-tts" style="margin-left:6px" data-audio-url="" data-tts-text="${esc(e.props.text)}" onclick="onPlayVoiceBtnClick(this)" title="Đọc câu bị hụt qua Online TTS">🗣 Đọc TTS</button>`
-              : ""));
+      : ((e.event === "voice_clip_gui" && audioUrl)
+          ? ` <button class="btn-voice-play" style="margin-left:6px" data-audio-url="${esc(audioUrl)}" data-audio-file="${esc(audioFile)}" data-tts-text="${esc(e.props?.transcript || "")}" onclick="onPlayVoiceBtnClick(this)" title="Nghe ĐÚNG file ghi âm WAV từ micro xe. Không có file thì báo rõ, KHÔNG tự thay bằng giọng máy.">▶ Nghe</button>`
+          : ((e.event === "voice_query" && e.props?.query)
+              ? ` <button class="btn-voice-play btn-tts" style="margin-left:6px" data-audio-url="" data-tts-text="${esc(e.props.query)}" onclick="onPlayVoiceBtnClick(this)" title="Đọc câu hỏi qua Online TTS">🗣 Đọc TTS</button>`
+              : ((e.event === "voice_speak_failed" && e.props?.text)
+                  ? ` <button class="btn-voice-play btn-tts" style="margin-left:6px" data-audio-url="" data-tts-text="${esc(e.props.text)}" onclick="onPlayVoiceBtnClick(this)" title="Đọc câu bị hụt qua Online TTS">🗣 Đọc TTS</button>`
+                  : "")));
     return `
     <tr>
       <td class="mono">${fmtT(e.ts)}</td>
@@ -4357,7 +4412,33 @@ async function loadEvents() {
   if (selectedDevice) q.set("device_id", "eq." + selectedDevice);
   else if (dev) q.set("device_id", "like." + dev + "*");
   if (selectedVersion) q.set("app_version", "eq." + selectedVersion);
-  renderEvents(await api("/rest/v1/telemetry_events?" + q.toString()));
+  const rows = await api("/rest/v1/telemetry_events?" + q.toString());
+  const clipIndex = indexVoiceClipGui(rows.filter((r) => r.event === "voice_clip_gui"));
+  const needClip = rows.some((r) => {
+    const p = r.props || {};
+    return r.event === "voice_command" && p.turn_id && !p.audio_url && !p.audio_file && !clipIndex.get(r.device_id)?.get(p.turn_id);
+  });
+  if (needClip) {
+    try {
+      const cq = new URLSearchParams();
+      cq.set("select", "ts,device_id,props");
+      cq.set("event", "eq.voice_clip_gui");
+      cq.set("order", "ts.desc"); cq.set("limit", "200");
+      cq.set("ts", "gte." + new Date(Date.now() - hours * 3600e3).toISOString());
+      if (selectedDevice) cq.set("device_id", "eq." + selectedDevice);
+      else if (dev) cq.set("device_id", "like." + dev + "*");
+      if (selectedVersion) cq.set("app_version", "eq." + selectedVersion);
+      const extra = indexVoiceClipGui(await api("/rest/v1/telemetry_events?" + cq.toString()));
+      for (const [d, m] of extra.entries()) {
+        let dm = clipIndex.get(d);
+        if (!dm) { dm = new Map(); clipIndex.set(d, dm); }
+        for (const [t, cp] of m.entries()) if (!dm.has(t)) dm.set(t, cp);
+      }
+    } catch (err) {
+      console.warn("Không kéo được voice_clip_gui cho Events:", err);
+    }
+  }
+  renderEvents(rows, clipIndex);
   renderEventChips();
 }
 

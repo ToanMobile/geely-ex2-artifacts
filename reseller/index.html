@@ -1247,7 +1247,7 @@ function renderWallet() {
   const real = Number(currentReseller.wallet_balance || 0);
   const credit = Number(currentReseller.credit_limit || 0);
   const trialRem = currentReseller.trial_remaining ?? 0;
-  const totalSales = currentReseller.total_sales_count ?? currentReseller.total_sales ?? 0;
+  const totalSales = Math.max(Number(currentReseller.total_sales_count ?? currentReseller.total_sales ?? 0) || 0, (recentLicenses || []).length);
 
   $("walletAvailableBalance").textContent = avail.toLocaleString("vi-VN") + " ₫";
   $("walletRealBalance").textContent = real.toLocaleString("vi-VN") + " ₫";
@@ -1612,9 +1612,15 @@ function renderCustomersTable(list) {
 
     const createdStr = l.created_at ? new Date(l.created_at).toLocaleDateString("vi-VN") : "—";
     const actCount = (l.activation_count !== null && l.activation_count !== undefined) ? Number(l.activation_count) : 0;
-    const activeHtml = l.active === false
+    const rvSt = l.reseller_status || (l.issued_by_reseller ? "approved" : "");
+    const rvBadge = rvSt === "approved"
+      ? '<div style="margin-top:3px"><span class="badge success" style="font-size:10px">✅ Đã duyệt</span></div>'
+      : (rvSt === "pending"
+        ? '<div style="margin-top:3px"><span class="badge warning" style="font-size:10px">⏳ Chờ Toàn duyệt</span></div>'
+        : (rvSt === "rejected" ? '<div style="margin-top:3px"><span class="badge danger" style="font-size:10px">⛔ Không duyệt</span></div>' : ''));
+    const activeHtml = (l.active === false
       ? '<span class="badge danger">Đã khoá</span>'
-      : (actCount > 0 ? `<b style="color:#059669">${actCount} máy</b>` : '<span class="hint">Chưa nhập xe</span>');
+      : (actCount > 0 ? `<b style="color:#059669">${actCount} máy</b>` : '<span class="hint">Chưa nhập xe</span>')) + rvBadge;
 
     const canUpgrade = info.isTrial || info.expDate !== null;
 

@@ -9,38 +9,51 @@
 <title>Admin Dashboard — Geely EX2</title>
 <style>
   :root {
-    --bg: #eef2f7; --panel: #ffffff; --panel2: #e9eef5; --border: #d3dce6; --text: #1d2633; --muted: #5f6f82; --accent: #1f8a4d; --accent2: #166c3d; --danger: #c0392b; --warn: #96680f; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    --warn-bg: #fdf3dc; --warn-border: #e6d39f; --keybox-bg: #f2faf5; --keybox-text: #14532d; --tag-on-bg: #dff3e6; --tag-on-text: #166c3d; --tag-off-bg: #fbe4e4; --tag-off-text: #b03a3a;
+    --bg: #f1f5f9; --bg-glow: rgba(22,128,75,.07); --panel: #ffffff; --panel2: #f5f8fc; --border: #dbe3ee; --border-strong: #c2cfdf; --text: #0f172a; --muted: #52637a; --accent: #16804b; --accent2: #11663b; --danger: #dc2626; --warn: #b45309; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --shadow-sm: 0 1px 2px rgba(15,23,42,.04), 0 4px 12px rgba(15,23,42,.03); --shadow-md: 0 6px 18px rgba(15,23,42,.08), 0 2px 6px rgba(15,23,42,.04); --ring: 0 0 0 3px rgba(22,128,75,.18); --glow-accent: 0 3px 10px rgba(22,128,75,.28); --ease: cubic-bezier(.16,1,.3,1);
+    --warn-bg: #fef7e6; --warn-border: #ebd197; --keybox-bg: #effaf3; --keybox-text: #14532d; --tag-on-bg: #dcfce7; --tag-on-text: #166534; --tag-off-bg: #fee2e2; --tag-off-text: #b91c1c;
     --tag-car-bg: #dcfce7; --tag-car-text: #166534; --tag-pc-bg: #e0f2fe; --tag-pc-text: #075985; --tag-phone-bg: #f3e8ff; --tag-phone-text: #6b21a8; --tag-admin-bg: #fef3c7; --tag-admin-text: #92400e; --tag-sale-bg: #fce7f3; --tag-sale-text: #9d174d;
-    --tag-prereq-bg: #fee2e2; --tag-prereq-text: #991b1b; --tag-hidden-bg: #f1f5f9; --tag-hidden-text: #64748b; --ok: #166c3d; --err: #b03a3a; --admin-row-bg: #fff8e1; --admin-row-bg2: #fff3cd; --admin-row-line: #e6c86a;
+    --tag-dev-bg: #dbeafe; --tag-dev-text: #1e40af; --tag-prereq-bg: #fee2e2; --tag-prereq-text: #991b1b; --tag-hidden-bg: #f1f5f9; --tag-hidden-text: #64748b; --ok: #15803d; --err: #b91c1c; --admin-row-bg: #fffbeb; --admin-row-bg2: #fef3c7; --admin-row-line: #eab308;
   }
   body.dark {
-    --bg: #0f1419; --panel: #1a2129; --panel2: #222c37; --border: #2e3a47; --text: #dce3ea; --muted: #8a97a5; --accent: #2f9e63; --accent2: #1f7a4c; --danger: #c94f4f; --warn: #d9a53f; --warn-bg: #2a2315; --warn-border: #4a3d1f;
-    --keybox-bg: #10181f; --keybox-text: #7fd9a5; --tag-on-bg: #14351f; --tag-on-text: #57c47e; --tag-off-bg: #3a1a1a; --tag-off-text: #e08a8a; --tag-car-bg: #143823; --tag-car-text: #86efac;
-    --tag-pc-bg: #16364a; --tag-pc-text: #7dd3fc; --tag-phone-bg: #3b185f; --tag-phone-text: #d8b4fe; --tag-admin-bg: #3b2d13; --tag-admin-text: #fde68a; --tag-dev-bg: #1e3a5f; --tag-dev-text: #93c5fd; --tag-sale-bg: #500724; --tag-sale-text: #f9a8d4;
-    --tag-prereq-bg: #3f1a1a; --tag-prereq-text: #fca5a5; --tag-hidden-bg: #1e293b; --tag-hidden-text: #94a3b8; --ok: #57c47e; --err: #e08a8a; --admin-row-bg: #2b2413; --admin-row-bg2: #352c17; --admin-row-line: #6b551f;
+    --bg: #0b1118; --bg-glow: rgba(47,179,109,.09); --panel: #131b24; --panel2: #1a2430; --border: #263342; --border-strong: #37485c; --text: #e6edf5; --muted: #8fa0b5; --accent: #2fb36d; --accent2: #229257; --danger: #ef4444; --warn: #f59e0b;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.28), 0 6px 18px rgba(0,0,0,.22); --shadow-md: 0 10px 26px rgba(0,0,0,.42), 0 2px 8px rgba(0,0,0,.26); --ring: 0 0 0 3px rgba(47,179,109,.25); --glow-accent: 0 3px 12px rgba(47,179,109,.3);
+    --warn-bg: #272011; --warn-border: #524019; --keybox-bg: #0e1e17; --keybox-text: #6ee7a8; --tag-on-bg: #123321; --tag-on-text: #6ee7a8; --tag-off-bg: #3b181b; --tag-off-text: #fca5a5; --tag-car-bg: #123622; --tag-car-text: #86efac;
+    --tag-pc-bg: #133247; --tag-pc-text: #7dd3fc; --tag-phone-bg: #361957; --tag-phone-text: #d8b4fe; --tag-admin-bg: #382a10; --tag-admin-text: #fde68a; --tag-dev-bg: #1c3557; --tag-dev-text: #93c5fd; --tag-sale-bg: #4c0d29; --tag-sale-text: #f9a8d4;
+    --tag-prereq-bg: #3f181b; --tag-prereq-text: #fca5a5; --tag-hidden-bg: #1c2635; --tag-hidden-text: #94a3b8; --ok: #4ade80; --err: #f87171; --admin-row-bg: #262011; --admin-row-bg2: #322915; --admin-row-line: #ca8a04;
   }
+  @keyframes tabIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes modalPop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font: 14px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  .wrap { max-width: none; margin: 0; } h1 { font-size: 19px; margin-bottom: 4px; } .sub { color: var(--muted); margin-bottom: 16px; font-size: 13px; }
-  .tab-nav { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid var(--border); padding-bottom: 8px; flex-wrap: wrap; overflow-x: auto; }
-  .tab-btn { background: transparent; border: 0; color: var(--muted); font-weight: 600; font-size: 14px; padding: 8px 16px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 6px; } .tab-btn:hover { background: var(--panel2); color: var(--text); } .tab-btn.active { background: var(--accent); color: #fff; }
-  .tab-content { display: none; } .tab-content.active { display: block; }
-  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; } .panel h2 { font-size: 14px; margin-bottom: 12px; color: var(--muted); }
-  .warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; }
+  body { background: radial-gradient(ellipse 90% 340px at 50% -140px, var(--bg-glow), transparent 70%), var(--bg); color: var(--text); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; padding: 20px 24px 32px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; transition: background-color .22s ease, color .22s ease; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; } ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+  .wrap { max-width: none; margin: 0; } h1 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 2px; } .sub { color: var(--muted); margin-bottom: 14px; font-size: 13px; }
+  .tab-nav { display: flex; gap: 6px; margin-bottom: 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 5px; box-shadow: var(--shadow-sm); flex-wrap: wrap; overflow-x: auto; }
+  .tab-btn { background: transparent; border: 0; color: var(--muted); font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background .16s ease, color .16s ease, transform .14s var(--ease), box-shadow .18s ease; } .tab-btn:hover { background: var(--panel2); color: var(--text); transform: translateY(-1px); } .tab-btn:active { transform: scale(.98); } .tab-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; box-shadow: var(--glow-accent); }
+  .tab-content { display: none; } .tab-content.active { display: block; animation: tabIn .22s var(--ease); }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow-sm); transition: border-color .18s ease, box-shadow .2s ease; } .panel h2 { font-size: 14px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 12px; color: var(--muted); }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; } label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-  input, select, textarea { width: 100%; background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 14px; } input:focus, select:focus, textarea:focus { outline: 1px solid var(--accent); } input[type=password] { font-family: var(--mono); }
-  button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 9px 16px; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; } button:hover { background: var(--accent2); }
-  button.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); } button.ghost:hover { background: var(--panel2); } button.ghost.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  button.danger { background: var(--danger); } button.small { padding: 4px 10px; font-size: 12px; } button:disabled { opacity: .55 !important; cursor: not-allowed !important; filter: grayscale(40%); }
-  label.chk { display: flex; align-items: center; gap: 6px; margin: 0; flex: none; cursor: pointer; white-space: nowrap; } label.chk input { width: auto; }
+  input, select, textarea { width: 100%; background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 14px; transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease; } input:hover:not(:disabled), select:hover:not(:disabled), textarea:hover:not(:disabled) { border-color: var(--border-strong); } input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); background: var(--panel); } input[type=password] { font-family: var(--mono); }
+  button { background: linear-gradient(180deg, var(--accent), var(--accent2)); color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 1px 2px rgba(15,23,42,.1); transition: transform .14s var(--ease), box-shadow .16s ease, background .16s ease, border-color .16s ease, color .16s ease; } button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), var(--glow-accent); } button:active:not(:disabled) { transform: scale(.97); } button:focus-visible, .type-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.ghost { background: var(--panel); border: 1px solid var(--border); color: var(--text); box-shadow: none; font-weight: 500; } button.ghost:hover:not(:disabled) { background: var(--panel2); border-color: var(--border-strong); box-shadow: 0 2px 6px rgba(15,23,42,.06); } button.ghost.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border-color: transparent; font-weight: 600; box-shadow: var(--glow-accent); }
+  button.danger { background: linear-gradient(180deg, var(--danger), #b91c1c); box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 1px 2px rgba(220,38,38,.2); } button.danger:hover:not(:disabled) { box-shadow: 0 3px 10px rgba(220,38,38,.32); } button.ghost.danger { background: transparent; color: var(--danger); border-color: rgba(220,38,38,.45); box-shadow: none; } button.ghost.danger:hover:not(:disabled) { background: rgba(220,38,38,.09); border-color: var(--danger); box-shadow: none; } button.small { padding: 5px 10px; font-size: 12px; border-radius: 7px; } button:disabled { opacity: .52 !important; cursor: not-allowed !important; filter: grayscale(35%); transform: none !important; box-shadow: none !important; }
+  label.chk { display: flex; align-items: center; gap: 6px; margin: 0; flex: none; cursor: pointer; white-space: nowrap; } label.chk input { width: auto; box-shadow: none; }
   input:disabled, select:disabled, textarea:disabled { background: var(--bg) !important; color: var(--muted) !important; border: 1px dashed var(--border) !important; cursor: not-allowed !important; opacity: .75; }
-  .license-type-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 8px; } @media (max-width: 1100px) { .license-type-selector { grid-template-columns: repeat(2, 1fr); } } @media (max-width: 600px) { .license-type-selector { grid-template-columns: 1fr; } }
-  .type-card { display: flex; align-items: flex-start; gap: 10px; padding: 12px; background: var(--panel2); border: 2px solid var(--border); border-radius: 10px; cursor: pointer; transition: all .2s; user-select: none; } .type-card:hover { border-color: var(--accent); background: rgba(31,138,77,.04); } .type-card.active { border-color: var(--accent); background: rgba(31,138,77,.08); box-shadow: 0 0 0 1px var(--accent); }
-  .type-card.lifetime-active { border-color: #10b981; background: rgba(16,185,129,.08); box-shadow: 0 0 0 1px #10b981; } .type-card.yearly-active { border-color: #0284c7; background: rgba(2,132,199,.08); box-shadow: 0 0 0 1px #0284c7; } .type-card.quarter-active { border-color: #9333ea; background: rgba(147,51,234,.08); box-shadow: 0 0 0 1px #9333ea; } .type-card.combo-icar-active { border-color: #ea580c; background: rgba(234,88,12,.08); box-shadow: 0 0 0 1px #ea580c; } .type-card.icar-discount-active { border-color: #059669; background: rgba(5,150,105,.08); box-shadow: 0 0 0 1px #059669; } .type-card.sale-active { border-color: #db2777; background: rgba(219,39,119,.08); box-shadow: 0 0 0 1px #db2777; } .type-card.trial-active { border-color: #d97706; background: rgba(217,119,6,.08); box-shadow: 0 0 0 1px #d97706; }
-  .type-card input[type=radio] { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
-  .type-card.lifetime-active input[type=radio] { accent-color: #10b981; } .type-card.yearly-active input[type=radio] { accent-color: #0284c7; } .type-card.quarter-active input[type=radio] { accent-color: #9333ea; } .type-card.combo-icar-active input[type=radio] { accent-color: #ea580c; } .type-card.icar-discount-active input[type=radio] { accent-color: #059669; } .type-card.sale-active input[type=radio] { accent-color: #db2777; } .type-card.trial-active input[type=radio] { accent-color: #d97706; }
-  .type-card-icon { font-size: 22px; line-height: 1; flex-shrink: 0; } .type-card-body { flex: 1; min-width: 0; } .type-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; flex-wrap: wrap; } .type-card-title { font-size: 13px; font-weight: 700; color: var(--text); } .type-card-desc { font-size: 11px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+  .license-type-selector { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; margin: 6px 0 12px; align-items: stretch; } .license-type-selector .type-card { grid-column: span 3; } .license-type-selector .type-card.span-4 { grid-column: span 4; } @media (max-width: 1220px) { .license-type-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); } .license-type-selector .type-card, .license-type-selector .type-card.span-4 { grid-column: span 1; } } @media (max-width: 640px) { .license-type-selector { grid-template-columns: 1fr; } }
+  .type-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px 13px; height: 100%; background: var(--panel); border: 1.5px solid var(--border); border-top-width: 3px; border-radius: 12px; cursor: pointer; box-shadow: 0 1px 2px rgba(15,23,42,.03); transition: transform .18s var(--ease), border-color .16s ease, background-color .16s ease, box-shadow .18s ease; user-select: none; } .type-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow-md); } .type-card:active { transform: scale(.99); } .type-card.active { border-color: var(--accent); background: rgba(22,128,75,.06); box-shadow: 0 0 0 2px rgba(22,128,75,.18), var(--shadow-sm); }
+  .type-card::after { content: ""; position: absolute; top: 10px; right: 10px; width: 16px; height: 16px; border-radius: 999px; border: 1.5px solid var(--border-strong); background: var(--panel2); transition: all .16s var(--ease); } .type-card.active::after { content: "✓"; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #fff; background: var(--accent); border-color: var(--accent); }
+  .type-card input[type=radio] { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; } .type-card-top { display: flex; align-items: center; gap: 9px; padding-right: 22px; } .type-card-ico { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; background: var(--panel2); border: 1px solid var(--border); flex-shrink: 0; transition: transform .2s var(--ease); } .type-card:hover .type-card-ico, .type-card.active .type-card-ico { transform: scale(1.08); }
+  .type-card-price { font-family: var(--mono); font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; color: var(--text); display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; } .type-card-price s { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .type-card-prices { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; } .type-card-prices span { background: rgba(5,150,105,.12); border: 1px solid rgba(5,150,105,.3); border-radius: 6px; padding: 2px 7px; font-family: var(--mono); font-weight: 700; color: var(--ok); white-space: nowrap; }
+  .price-sec { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-top: 10px; } .price-sec-hd { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .price-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; } .price-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; } .price-item { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; transition: border-color .16s ease, box-shadow .16s ease; } .price-item:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(22,128,75,.12); } .price-item label { font-size: 11.5px; font-weight: 600; color: var(--text); margin-bottom: 5px; } .price-item input, .price-item select { padding: 6px 9px; font-size: 13.5px; font-weight: 700; font-family: var(--mono); background: var(--panel2); } .price-item select { font-family: inherit; font-weight: 600; font-size: 12.5px; } .price-item .hint { font-size: 11px; margin-top: 5px; line-height: 1.35; }
+  .price-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 10px; } .price-sum-chip { background: var(--panel2); border: 1px solid var(--border); border-radius: 9px; padding: 7px 10px; font-size: 11.5px; display: flex; flex-direction: column; gap: 2px; }
+  .cust-info-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: stretch; } @media (max-width: 1100px) { .cust-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 600px) { .cust-info-grid { grid-template-columns: 1fr; } }
+  .cust-info-grid .field-card { display: flex; flex-direction: column; height: 100%; }
+  .type-card.lifetime-active { border-color: #10b981; background: rgba(16,185,129,.08); box-shadow: 0 0 0 2px rgba(16,185,129,.22), var(--shadow-sm); } .type-card.lifetime-active::after { background: #10b981; border-color: #10b981; } .type-card.yearly-active { border-color: #0284c7; background: rgba(2,132,199,.08); box-shadow: 0 0 0 2px rgba(2,132,199,.22), var(--shadow-sm); } .type-card.yearly-active::after { background: #0284c7; border-color: #0284c7; } .type-card.quarter-active { border-color: #9333ea; background: rgba(147,51,234,.08); box-shadow: 0 0 0 2px rgba(147,51,234,.22), var(--shadow-sm); } .type-card.quarter-active::after { background: #9333ea; border-color: #9333ea; } .type-card.combo-icar-active { border-color: #ea580c; background: rgba(234,88,12,.08); box-shadow: 0 0 0 2px rgba(234,88,12,.22), var(--shadow-sm); } .type-card.combo-icar-active::after { background: #ea580c; border-color: #ea580c; } .type-card.icar-discount-active { border-color: #059669; background: rgba(5,150,105,.08); box-shadow: 0 0 0 2px rgba(5,150,105,.22), var(--shadow-sm); } .type-card.icar-discount-active::after { background: #059669; border-color: #059669; } .type-card.sale-active { border-color: #db2777; background: rgba(219,39,119,.08); box-shadow: 0 0 0 2px rgba(219,39,119,.22), var(--shadow-sm); } .type-card.sale-active::after { background: #db2777; border-color: #db2777; } .type-card.trial-active { border-color: #d97706; background: rgba(217,119,6,.08); box-shadow: 0 0 0 2px rgba(217,119,6,.22), var(--shadow-sm); } .type-card.trial-active::after { background: #d97706; border-color: #d97706; }
+  .type-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; } .type-card-title { font-size: 13px; font-weight: 800; color: var(--text); letter-spacing: -.01em; } .type-card-desc { font-size: 11.5px; color: var(--muted); line-height: 1.38; margin-top: auto; }
   .type-card-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; } .type-card-badge.official { background: var(--tag-car-bg); color: var(--tag-car-text); }
   .type-card-badge.lifetime { background: #dcfce7; color: #15803d; border: 1px solid #86efac; } body.dark .type-card-badge.lifetime { background: #064e3b; color: #86efac; border-color: #059669; }
   .type-card-badge.yearly { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; } body.dark .type-card-badge.yearly { background: #0c4a6e; color: #7dd3fc; border-color: #0284c7; }
@@ -49,52 +62,58 @@
   .type-card-badge.icar-discount { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; } body.dark .type-card-badge.icar-discount { background: #064e3b; color: #a7f3d0; border-color: #059669; }
   .type-card-badge.sale { background: #fce7f3; color: #9d174d; border: 1px solid #f9a8d4; } body.dark .type-card-badge.sale { background: #500724; color: #f9a8d4; border-color: #db2777; }
   .type-card-badge.trial { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; } body.dark .type-card-badge.trial { background: #451a03; color: #fcd34d; border-color: #d97706; }
-  .btn-pkg-pill { background: var(--panel2); border: 1px solid var(--border); color: var(--text); padding: 4px 10px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all .15s; font-weight: 600; }
-  .btn-pkg-pill:hover { border-color: var(--accent); color: var(--accent); } .btn-pkg-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .field-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; transition: all .2s; } .field-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; } .field-card-label { font-size: 12px; font-weight: 600; color: var(--text); }
-  .badge-field-req { font-size: 10px; font-weight: 600; color: var(--ok); background: var(--tag-on-bg); padding: 1px 6px; border-radius: 4px; } .badge-field-opt { font-size: 10px; color: var(--muted); background: var(--bg); padding: 1px 6px; border-radius: 4px; }
+  .btn-pkg-pill { background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 4px 10px; border-radius: 7px; font-size: 11px; cursor: pointer; box-shadow: none; transition: transform .14s var(--ease), border-color .15s, color .15s, background .15s; font-weight: 600; }
+  .btn-pkg-pill:hover { border-color: var(--accent); color: var(--accent); box-shadow: none; } .btn-pkg-pill.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; box-shadow: var(--glow-accent); }
+  .field-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease; } .field-card:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(22,128,75,.1); } .field-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; } .field-card-label { font-size: 12px; font-weight: 600; color: var(--text); }
+  .badge-field-req { font-size: 10px; font-weight: 600; color: var(--ok); background: var(--tag-on-bg); padding: 1px 6px; border-radius: 4px; } .badge-field-opt { font-size: 10px; color: var(--muted); background: var(--panel); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; }
   .badge-field-locked { font-size: 10px; font-weight: 700; color: #dc2626; background: #fee2e2; padding: 1px 6px; border-radius: 4px; display: inline-flex; align-items: center; gap: 3px; } body.dark .badge-field-locked { color: #fca5a5; background: #450a0a; }
   .badge-field-auto { font-size: 10px; font-weight: 700; color: #2563eb; background: #dbeafe; padding: 1px 6px; border-radius: 4px; display: inline-flex; align-items: center; gap: 3px; } body.dark .badge-field-auto { color: #93c5fd; background: #1e3a8a; }
   .badge-sec-editable { font-size: 10px; font-weight: 600; color: var(--ok); background: var(--tag-on-bg); padding: 2px 8px; border-radius: 4px; } .badge-sec-locked { font-size: 10px; font-weight: 700; color: #dc2626; background: #fee2e2; padding: 2px 8px; border-radius: 4px; } body.dark .badge-sec-locked { color: #fca5a5; background: #450a0a; }
   .field-card.is-locked { background: rgba(148,163,184,.08) !important; border: 1px dashed rgba(148,163,184,.4) !important; } .field-card.is-locked .field-card-label { color: var(--muted) !important; } .field-card.is-locked .hint { color: #dc2626 !important; font-size: 11px; font-weight: 500; } body.dark .field-card.is-locked .hint { color: #fca5a5 !important; }
-  .btn-trial-pill { background: var(--panel2); border: 1px solid var(--border); color: var(--text); padding: 4px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; transition: all .15s; } .btn-trial-pill:hover { border-color: #3b82f6; color: #3b82f6; } .btn-trial-pill.active { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
-  .row { display: flex; gap: 8px; align-items: flex-end; } .row > *:first-child { flex: 1; } .result { margin-top: 12px; display: none; } .result.show { display: block; }
-  .keybox { background: var(--keybox-bg); border: 1px dashed var(--accent); border-radius: 8px; padding: 12px; font-family: var(--mono); font-size: 20px; letter-spacing: 2px; color: var(--keybox-text); text-align: center; margin: 10px 0; }
+  .btn-trial-pill { background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 4px 10px; border-radius: 7px; font-size: 12px; cursor: pointer; box-shadow: none; transition: border-color .15s, color .15s, background .15s; } .btn-trial-pill:hover { border-color: #3b82f6; color: #3b82f6; box-shadow: none; } .btn-trial-pill.active { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
+  .row { display: flex; gap: 8px; align-items: flex-end; } .row > *:first-child { flex: 1; } .result { margin-top: 12px; display: none; } .result.show { display: block; animation: tabIn .2s var(--ease); }
+  .keybox { background: var(--keybox-bg); border: 1.5px dashed var(--accent); border-radius: 10px; padding: 12px; font-family: var(--mono); font-size: 20px; letter-spacing: 2px; color: var(--keybox-text); text-align: center; margin: 10px 0; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; transition: background-color .14s ease; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
   td.mono, .mono { font-family: var(--mono); font-size: 12px; }
   #salesLogsTable { width: 100%; min-width: 750px; }
   #salesLogsTable th:nth-child(1), #salesLogsTable td:nth-child(1) { width: 140px; white-space: nowrap; } #salesLogsTable th:nth-child(2), #salesLogsTable td:nth-child(2) { width: 140px; white-space: nowrap; }
   #salesLogsTable th:nth-child(3), #salesLogsTable td:nth-child(3) { width: 170px; white-space: nowrap; } #salesLogsTable th:nth-child(4), #salesLogsTable td:nth-child(4) { min-width: 300px; word-break: break-word; line-height: 1.4; }
-  .fu-min-box { transition: all .2s; border-radius: 8px; padding: 12px; } .fu-min-box.is-active { border-color: #f59e0b !important; background: rgba(245,158,11,.08) !important; }
-  .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+  .fu-min-box { transition: border-color .2s, background-color .2s; border-radius: 10px; padding: 12px; } .fu-min-box.is-active { border-color: #f59e0b !important; background: rgba(245,158,11,.08) !important; }
+  .tag { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; line-height: 1.4; }
   .tag.on { background: var(--tag-on-bg); color: var(--tag-on-text); } .tag.off { background: var(--tag-off-bg); color: var(--tag-off-text); }
   .tag.car, .tag.dev-car { background: var(--tag-car-bg); color: var(--tag-car-text); } .tag.pc, .tag.dev-pc { background: var(--tag-pc-bg); color: var(--tag-pc-text); }
   .tag.phone { background: var(--tag-phone-bg); color: var(--tag-phone-text); } .tag.admin { background: var(--tag-admin-bg); color: var(--tag-admin-text); } .tag.sale { background: var(--tag-sale-bg); color: var(--tag-sale-text); }
   .tag.dev { background: var(--tag-dev-bg); color: var(--tag-dev-text); } .tag.prereq { background: var(--tag-prereq-bg); color: var(--tag-prereq-text); } .tag.hidden { background: var(--tag-hidden-bg); color: var(--tag-hidden-text); }
-  /* Dòng của tài khoản quản trị: nền riêng + vạch vàng bên trái, luôn nằm trên cùng. */
   tr.admin-row > td { background: var(--admin-row-bg); } tr.admin-row:hover > td { background: var(--admin-row-bg2); }
   tr.admin-row > td:first-child { box-shadow: inset 3px 0 0 var(--admin-row-line); }
   .msg { margin-top: 10px; font-size: 13px; } .msg.ok { color: var(--ok); } .msg.err { color: var(--err); }
   .actions { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; } .actions button { white-space: nowrap; } .nowrap { white-space: nowrap; }
   .note-cell { min-width: 140px; max-width: 220px; word-break: break-word; line-height: 1.35; font-size: 12px; }
-  /* Danh mục Cài nhanh: đổi vị trí nhanh (15/09/2026) — ô số vị trí + tay cầm kéo-thả */
   input.qi-pos { width: 52px; padding: 3px 4px; font-family: var(--mono); font-size: 12px; text-align: center; }
   .qi-drag { cursor: grab; color: var(--muted); user-select: none; font-size: 16px; padding: 0 4px; }
   tr.qi-dragging { opacity: .4; } tr.qi-drop-before td { border-top: 2px solid var(--accent); } tr.qi-drop-after td { border-bottom: 2px solid var(--accent); }
   .hint { color: var(--muted); font-size: 12px; margin-top: 5px; }
   .toolbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; } .search-box { flex: 1; min-width: 240px; max-width: 400px; position: relative; } .filters { display: flex; gap: 6px; flex-wrap: wrap; }
-  .modal-mask { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 100; }
-  .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; width: min(640px, 94vw); max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.2); } .modal h3 { font-size: 16px; margin-bottom: 8px; } .modal .grid { margin-top: 14px; } .modal .hint { margin-top: 10px; } .modal .actions { margin-top: 18px; justify-content: flex-end; }
+  .modal-mask { position: fixed; inset: 0; background: rgba(15,23,42,.52); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 100; animation: modalFade .16s ease; }
+  .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; width: min(640px, 94vw); max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,.28); animation: modalPop .2s var(--ease); } .modal h3 { font-size: 16px; margin-bottom: 8px; } .modal .grid { margin-top: 14px; } .modal .hint { margin-top: 10px; } .modal .actions { margin-top: 18px; justify-content: flex-end; }
   .url-cell { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; } .url-cell a { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .stat-ribbon { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 16px; } .stat-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.15s ease, box-shadow 0.15s ease; } .stat-card:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.06); }
-  .stat-lbl { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; justify-content: space-between; } .stat-val { font-size: 20px; font-weight: 700; color: var(--text); margin: 4px 0 2px; font-family: var(--mono); } .stat-sub { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; } .stat-sub b { color: var(--text); } .stat-progress { height: 6px; background: var(--panel2); border-radius: 4px; overflow: hidden; margin: 6px 0 2px; display: flex; } .stat-progress-bar { height: 100%; transition: width 0.3s ease; }
-  .metric-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 14px; } .metric-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 14px; } .metric-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 14px; } .kpi-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; } .kpi-box .val { font-size: 18px; font-weight: 700; color: var(--text); font-family: var(--mono); margin-top: 2px; } .kpi-box .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
-  .ratio-bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: var(--panel2); } .ratio-bar-segment { height: 100%; transition: width 0.4s ease; }
-  .login-screen { min-height: calc(100vh - 48px); display: flex; align-items: center; justify-content: center; padding: 20px 0; } .login-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 32px 28px; width: 100%; max-width: 440px; box-shadow: 0 20px 40px rgba(0,0,0,0.12); position: relative; }
-  .login-header { text-align: center; margin-bottom: 22px; } .login-header h1 { font-size: 20px; font-weight: 700; margin-bottom: 6px; } .login-header .sub { font-size: 13px; color: var(--muted); line-height: 1.4; margin-bottom: 0; }
+  .lic-head-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; } .lic-head-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .lic-search-bar { display: flex; flex-direction: column; gap: 8px; background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+  .lic-search-row { display: grid; grid-template-columns: minmax(220px, 1.4fr) minmax(170px, .8fr) auto auto auto; gap: 8px; align-items: center; } @media (max-width: 1180px) { .lic-search-row { display: flex; flex-wrap: wrap; } .lic-search-row > input { flex: 1 1 200px; } }
+  .lic-search-row input, .lic-search-row select { padding: 6px 9px; font-size: 13px; height: 34px; background: var(--panel); } .lic-date-lbl { font-size: 11px; color: var(--muted); margin: 0; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; } .lic-date-lbl input { width: auto; font-family: var(--mono); font-size: 12px; }
+  .lic-date-presets { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; } .lic-filters-bar { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; padding-top: 2px; } .lic-filters-bar button { padding: 4px 10px; font-size: 12px; border-radius: 999px; }
+  #mainTable { width: 100%; border-collapse: collapse; } #mainTable th { white-space: nowrap; background: var(--panel2); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; padding: 10px 8px; border-bottom: 1.5px solid var(--border); } #mainTable td { padding: 9px 8px; vertical-align: middle; font-size: 13px; }
+  #mainTable tbody tr:not(.admin-row):hover > td { background: rgba(22,128,75,.05); } #mainTable .owner-name { font-weight: 700; line-height: 1.3; } #mainTable .owner-meta { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; margin-top: 3px; }
+  #mainTable .note-cell { min-width: 110px; max-width: 200px; font-size: 12px; } #mainTable .note-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; line-height: 1.35; } #mainTable .actions button { padding: 3px 7px; font-size: 11px; border-radius: 6px; }
+  .metric-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 14px; } .metric-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 14px; } .metric-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .kpi-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; transition: transform .18s var(--ease), box-shadow .18s ease, border-color .16s ease; } .kpi-box:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-strong); } .kpi-box .val { font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: var(--text); font-family: var(--mono); margin-top: 4px; font-variant-numeric: tabular-nums; } .kpi-box .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: .03em; }
+  .ratio-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--border); } .ratio-bar-segment { height: 100%; transition: width .45s var(--ease); }
+  .login-screen { min-height: calc(100vh - 48px); display: flex; align-items: center; justify-content: center; padding: 20px 0; } .login-card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 32px 28px; width: 100%; max-width: 440px; box-shadow: var(--shadow-md); position: relative; animation: modalPop .28s var(--ease); }
+  .login-header { text-align: center; margin-bottom: 22px; } .login-header h1 { font-size: 20px; font-weight: 800; margin-bottom: 6px; } .login-header .sub { font-size: 13px; color: var(--muted); line-height: 1.4; margin-bottom: 0; }
   .otp-field { font-size: 24px; letter-spacing: 8px; text-align: center; font-family: var(--mono); font-weight: 700; } .login-btn { width: 100%; padding: 11px; font-size: 14px; font-weight: 600; margin-top: 14px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 </style>
 </head>
 <body>
@@ -145,14 +164,6 @@
       <button id="btnTheme" class="ghost small" onclick="toggleTheme()">🌙 Dark</button>
       <button class="danger small" onclick="handleLogout()">🚪 Đăng xuất</button>
     </div></div>
-  <!-- Top KPI Ribbon -->
-  <div class="stat-ribbon" id="topStatRibbon">
-    <div class="stat-card" style="border-left: 3px solid var(--accent)"><div class="stat-lbl">💰 Doanh Thu Thật</div><div class="stat-val" id="topRevTotal">--</div><div class="stat-sub">Hôm nay: <b id="topRevToday">--</b> • 7 ngày: <b id="topRev7d">--</b></div></div>
-    <div class="stat-card" style="border-left: 3px solid #0284c7"><div class="stat-lbl">👥 Khách Đã Mua (VietQR)</div><div class="stat-val" id="topPaidCount">--</div><div class="stat-sub">Đơn trả tiền: <b id="topPaidOrders">--</b> • Khoá giá: <b id="topLocksCount">--</b></div></div>
-    <div class="stat-card" style="border-left: 3px solid #16a34a"><div class="stat-lbl">🚗 Gói Xe (Car - Full)</div><div class="stat-val" id="topCarCount">--</div><div class="stat-sub">Đang dùng: <b id="topCarActive">--</b> • Vĩnh viễn: <b id="topCarLife">--</b></div></div>
-    <div class="stat-card" style="border-left: 3px solid #9333ea"><div class="stat-lbl">💻 Gói Chỉ PCConnect</div><div class="stat-val" id="topPcCount">--</div><div class="stat-sub">Đang dùng: <b id="topPcActive">--</b> • Hết hạn: <b id="topPcExp">--</b></div></div>
-    <div class="stat-card" style="border-left: 3px solid #d97706"><div class="stat-lbl">📱 Thiết Bị Hoạt Động</div><div class="stat-val" id="topDevCount">--</div><div class="stat-sub">Active 7d: <b id="topDev7d">--</b> (<span id="topDevBreakdown">--</span>)</div></div>
-  </div>
   <!-- Tab Navigation -->
   <div class="tab-nav">
     <button class="tab-btn active" id="tabBtnLicenses" onclick="switchTab('licenses')">🔑 Quản lý Mã kích hoạt</button>
@@ -171,61 +182,20 @@
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><label style="font-size:13px; font-weight:700; color:var(--text); margin:0;">Loại mã cấp *</label>
             <span style="font-size:11px; color:var(--muted);">Chọn chế độ cấp quyền phù hợp</span>
           </div>
-          <!-- CÁC GÓI BẢN QUYỀN & KHUYẾN MÃI ĐỐI TÁC ICAR CHIA RÕ RÀNG TRỰC QUAN -->
           <div class="license-type-selector">
-            <div class="type-card lifetime-active active" id="cardLifetime" onclick="selectLicensePackage('lifetime')">
-              <input type="radio" name="licensePackage" id="pkgLifetime" value="lifetime" checked>
-              <div class="type-card-icon">👑</div>
-              <div class="type-card-body"><div class="type-card-head"><span class="type-card-title">Gói Vĩnh Viễn</span><span class="type-card-badge lifetime">2.960.000 ₫ (-25%)</span></div><div class="type-card-desc">Giá gốc <s style="color:var(--muted)">3.950.000 ₫</s> giảm 25% còn <b>2.960.000 ₫</b> trọn đời, mở 100% tính năng xe & PC.</div></div>
-            </div>
-            <div class="type-card" id="cardYearly" onclick="selectLicensePackage('yearly')">
-              <input type="radio" name="licensePackage" id="pkgYearly" value="yearly">
-              <div class="type-card-icon">📅</div>
-              <div class="type-card-body"><div class="type-card-head"><span class="type-card-title">Gói 1 Năm</span><span class="type-card-badge yearly">1.170.000 ₫</span></div><div class="type-card-desc">Thời hạn 12 tháng, khóa giá ưu đãi khi gia hạn 5 năm.</div></div>
-            </div>
-            <div class="type-card" id="cardQuarter" onclick="selectLicensePackage('quarter')">
-              <input type="radio" name="licensePackage" id="pkgQuarter" value="quarter">
-              <div class="type-card-icon">⚡</div>
-              <div class="type-card-body"><div class="type-card-head"><span class="type-card-title">Gói 3 Tháng</span><span class="type-card-badge quarter">⚡ 495.000 ₫</span></div><div class="type-card-desc">Thời hạn 3 tháng với giá 495k, mở 100% tính năng xe & PCConnect.</div></div>
-            </div>
-            <div class="type-card" id="cardComboIcar" onclick="selectLicensePackage('combo_icar')">
-              <input type="radio" name="licensePackage" id="pkgComboIcar" value="combo_icar">
-              <div class="type-card-icon">📦</div>
-              <div class="type-card-body"><div class="type-card-head"><span class="type-card-title">Combo 4G ICAR SLIM</span><span class="type-card-badge combo-icar">3.900.000 ₫</span></div><div class="type-card-desc">Thiết bị 4G ICAR SLIM + Tặng 1 năm Car & Phone Connect (1.170.000 ₫), BH 12T.</div></div>
-            </div>
-            <div class="type-card" id="cardDiscountIcar" onclick="selectLicensePackage('icar_discount')">
-              <input type="radio" name="licensePackage" id="pkgDiscountIcar" value="icar_discount"><div class="type-card-icon">💎</div>
-              <div class="type-card-body">
-                <div class="type-card-head"><span class="type-card-title">Mua Connect — Giảm 20% Gói ICAR 3.9Tr</span><span class="type-card-badge icar-discount">Tiết kiệm 780k</span></div>
-                <div style="background:rgba(5,150,105,0.08); border:1px solid rgba(5,150,105,0.25); border-radius:8px; padding:6px 10px; margin:5px 0;">
-                  <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; font-weight:700; color:var(--text)">📅 Kèm 1 Năm:</span><span style="font-size:15px; font-weight:900; color:#059669; font-family:var(--mono)">4.290.000 ₫</span></div>
-                  <div style="font-size:10px; color:var(--muted); margin-bottom:4px;">(Connect 1.170k + Gói 4G ICAR 3.120k sau giảm 20%)</div>
-                  <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:1px dashed rgba(5,150,105,0.2); padding-top:4px;"><span style="font-size:11px; font-weight:700; color:var(--text)">👑 Kèm Vĩnh Viễn:</span><span style="font-size:15px; font-weight:900; color:#059669; font-family:var(--mono)">6.080.000 ₫</span></div>
-                  <div style="font-size:10px; color:var(--muted);">(Connect 2.960k + Gói 4G ICAR 3.120k sau giảm 20%)</div>
-                </div>
-                <div class="type-card-desc">Mua Car Connect đúng giá niêm yết, tặng ưu đãi giảm 20% khi mua gói 4G ICAR 3.9Tr (tiết kiệm 780k còn 3.120k).</div>
-              </div></div>
-            <div class="type-card" id="cardSale" onclick="selectLicensePackage('sale')">
-              <input type="radio" name="licensePackage" id="pkgSale" value="sale"><div class="type-card-icon">🤝</div>
-              <div class="type-card-body"><div class="type-card-head"><span class="type-card-title">Tài Khoản Sale (3 Tháng)</span><span class="type-card-badge sale">0 ₫ (Không tính DT)</span></div><div class="type-card-desc">Cấp cho nhân viên Sale: miễn phí 3 tháng, 1 Xe + 2 PC, không ghi nhận vào doanh thu bán hàng.</div></div>
-            </div>
-            <div class="type-card" id="cardTrial" onclick="selectLicensePackage('trial')">
-              <input type="radio" name="licensePackage" id="pkgTrial" value="trial"><div class="type-card-icon">⏱️</div>
-              <div class="type-card-body"><div class="type-card-head"><span class="type-card-title">Dùng Thử</span><span class="type-card-badge trial">0 ₫ Miễn phí</span></div><div class="type-card-desc">Dùng thử 1–14 ngày (chuẩn 3 ngày), 1 Xe (0 PC), tự hoàn nguyên.</div></div>
-            </div></div>
-          <!-- Hidden inputs for backward compatibility -->
-          <input type="radio" name="licenseType" id="typeOfficial" value="official" checked style="display:none">
-          <input type="radio" name="licenseType" id="typeTrial" value="trial" style="display:none">
-          <!-- Package Summary Banner -->
-          <div id="pkgSummaryBanner" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:linear-gradient(135deg, rgba(16,185,129,0.06), rgba(37,99,235,0.06)); border:1.5px solid var(--border); border-radius:10px; padding:10px 14px; margin:2px 0 10px;">
-            <div>
-              <div style="font-size:11px; text-transform:uppercase; font-weight:700; color:var(--muted); letter-spacing:0.5px">Gói bản quyền đang thiết lập:</div>
-              <div style="font-size:15px; font-weight:800; color:var(--text); display:flex; align-items:center; gap:8px; margin-top:2px;"><span id="pkgSummaryIcon" style="font-size:18px;">👑</span><span id="pkgSummaryTitle">Gói Vĩnh Viễn (Lifetime)</span><span class="type-card-badge lifetime" id="pkgSummaryBadge">2.960.000 ₫ (Gốc 3.950.000 ₫ -25%)</span></div>
-            </div>
-            <div style="text-align:right">
-              <div style="font-size:11px; color:var(--muted)">Thời hạn hiệu lực:</div>
-              <div id="pkgSummaryExpiry" style="font-size:13px; font-weight:800; color:var(--accent)">👑 Vĩnh viễn (Không thời hạn)</div>
-            </div></div></div>
+            <div class="type-card lifetime-active active" id="cardLifetime" style="border-top-color:#10b981" onclick="selectLicensePackage('lifetime')"><input type="radio" name="licensePackage" id="pkgLifetime" value="lifetime" checked><div class="type-card-top"><div class="type-card-ico">👑</div><div><div class="type-card-title">Gói Vĩnh Viễn</div><span class="type-card-badge lifetime">Giảm 25%</span></div></div><div class="type-card-price"><span>2.960.000 ₫</span><s>3.950.000 ₫</s></div><div class="type-card-desc">Trọn đời, mở 100% tính năng đầu xe &amp; PCConnect.</div></div>
+            <div class="type-card" id="cardYearly" style="border-top-color:#0284c7" onclick="selectLicensePackage('yearly')"><input type="radio" name="licensePackage" id="pkgYearly" value="yearly"><div class="type-card-top"><div class="type-card-ico">📅</div><div><div class="type-card-title">Gói 1 Năm</div><span class="type-card-badge yearly">Khoá giá 5N</span></div></div><div class="type-card-price"><span>1.170.000 ₫</span><s>1.950.000 ₫</s></div><div class="type-card-desc">12 tháng, giữ mức ưu đãi gia hạn trong 5 năm.</div></div>
+            <div class="type-card" id="cardQuarter" style="border-top-color:#9333ea" onclick="selectLicensePackage('quarter')"><input type="radio" name="licensePackage" id="pkgQuarter" value="quarter"><div class="type-card-top"><div class="type-card-ico">⚡</div><div><div class="type-card-title">Gói 3 Tháng</div><span class="type-card-badge quarter">Trải nghiệm</span></div></div><div class="type-card-price"><span>495.000 ₫</span></div><div class="type-card-desc">Thời hạn 3 tháng (495k), mở đủ tính năng xe &amp; PC.</div></div>
+            <div class="type-card" id="cardTrial" style="border-top-color:#d97706" onclick="selectLicensePackage('trial')"><input type="radio" name="licensePackage" id="pkgTrial" value="trial"><div class="type-card-top"><div class="type-card-ico">⏱️</div><div><div class="type-card-title">Dùng Thử</div><span class="type-card-badge trial">0 ₫ Miễn phí</span></div></div><div class="type-card-price"><span>0 ₫</span></div><div class="type-card-desc">1–14 ngày (chuẩn 3 ngày), 1 Xe (0 PC), tự hoàn nguyên.</div></div>
+            <div class="type-card span-4" id="cardComboIcar" style="border-top-color:#ea580c" onclick="selectLicensePackage('combo_icar')"><input type="radio" name="licensePackage" id="pkgComboIcar" value="combo_icar"><div class="type-card-top"><div class="type-card-ico">📦</div><div><div class="type-card-title">Combo 4G ICAR SLIM</div><span class="type-card-badge combo-icar">Tặng 1N Connect</span></div></div><div class="type-card-price"><span>3.900.000 ₫</span></div><div class="type-card-desc">Thiết bị 4G ICAR SLIM (BH 12T) + tặng kèm 1 năm Car &amp; Phone Connect (1.170k).</div></div>
+            <div class="type-card span-4" id="cardDiscountIcar" style="border-top-color:#059669" onclick="selectLicensePackage('icar_discount')"><input type="radio" name="licensePackage" id="pkgDiscountIcar" value="icar_discount"><div class="type-card-top"><div class="type-card-ico">💎</div><div><div class="type-card-title">Ưu Đãi ICAR (-20%)</div><span class="type-card-badge icar-discount">Tiết kiệm 780k</span></div></div><div class="type-card-prices"><span title="Connect 1.170k + 4G ICAR 3.120k (đã giảm 20%)">📅 1N: 4.290k</span><span title="Connect 2.960k + 4G ICAR 3.120k (đã giảm 20%)">👑 VV: 6.080k</span></div><div class="type-card-desc">Mua Connect đúng giá niêm yết, giảm 20% gói 4G ICAR 3.9Tr còn 3.120k.</div></div>
+            <div class="type-card span-4" id="cardSale" style="border-top-color:#db2777" onclick="selectLicensePackage('sale')"><input type="radio" name="licensePackage" id="pkgSale" value="sale"><div class="type-card-top"><div class="type-card-ico">🤝</div><div><div class="type-card-title">Tài Khoản Sale (3 Tháng)</div><span class="type-card-badge sale">0 ₫ · Không tính DT</span></div></div><div class="type-card-price"><span>0 ₫</span></div><div class="type-card-desc">Cấp cho nhân viên Sale: miễn phí 3 tháng, 1 Xe + 2 PC, không tính vào doanh thu.</div></div>
+          </div>
+          <input type="radio" name="licenseType" id="typeOfficial" value="official" checked style="display:none"><input type="radio" name="licenseType" id="typeTrial" value="trial" style="display:none">
+          <div id="pkgSummaryBanner" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--panel2); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:10px 14px; margin:2px 0 10px;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap"><span id="pkgSummaryIcon" style="font-size:20px;">👑</span><div><div style="font-size:10.5px; text-transform:uppercase; font-weight:700; color:var(--muted); letter-spacing:.04em">Gói đang chọn</div><div style="font-size:14.5px; font-weight:800; color:var(--text); display:flex; align-items:center; gap:8px; flex-wrap:wrap"><span id="pkgSummaryTitle">Gói Vĩnh Viễn (Lifetime)</span><span class="type-card-badge lifetime" id="pkgSummaryBadge">2.960.000 ₫ (Gốc 3.950.000 ₫ -25%)</span></div></div></div>
+            <div style="text-align:right"><div style="font-size:10.5px; text-transform:uppercase; font-weight:700; color:var(--muted)">Thời hạn hiệu lực</div><div id="pkgSummaryExpiry" style="font-size:13px; font-weight:800; color:var(--accent)">👑 Vĩnh viễn (Không thời hạn)</div></div>
+          </div></div>
         <div id="trialConfigSection" style="display:none; grid-column: 1 / -1; background:rgba(59,130,246,0.08); border:1.5px solid rgba(59,130,246,0.4); border-radius:10px; padding:12px 14px; margin-bottom:4px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
             <div style="display:flex; align-items:center; gap:6px; font-weight:700; color:#3b82f6; font-size:13px;"><span>⏱️ Cấu hình Thời hạn Dùng thử</span><span style="font-size:11px; font-weight:normal; color:var(--muted);">(Tối đa 90 ngày)</span></div>
@@ -242,10 +212,13 @@
           <div style="background:rgba(59,130,246,0.06); border:1px solid rgba(59,130,246,0.2); border-radius:6px; padding:6px 10px; font-size:11px; line-height:1.5; color:var(--text);">
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:4px;"><div>🔒 <b>Cài nhanh:</b> Bị khoá (Toast cảnh báo)</div><div>🚗 <b>Thiết bị:</b> Chỉ 1 Xe (0 PCConnect)</div><div>⏱️ <b>Offline:</b> Tối đa 24 giờ không mạng</div><div>♻️ <b>Hết hạn:</b> Tự hoàn nguyên hệ thống</div></div>
           </div></div>
-        <div style="grid-column: 1 / -1; margin-top:4px;"><div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted); letter-spacing:0.5px; border-bottom:1px solid var(--border); padding-bottom:3px; margin-bottom:8px;">📝 Phần 1: Thông tin khách hàng (Bắt buộc nhập)</div></div>
-        <div class="field-card" id="fcOwnerName"><div class="field-card-head"><label class="field-card-label">Tên chủ mã *</label><span class="badge-field-req">✏️ Cần nhập</span></div><input id="ownerName" placeholder="VD: Trần Đạt"></div>
-        <div class="field-card" id="fcOwnerPhone"><div class="field-card-head"><label class="field-card-label">Số điện thoại (Zalo) *</label><span class="badge-field-req">✏️ Cần nhập</span></div><input id="ownerPhone" placeholder="VD: 0988123456"></div>
-        <div class="field-card" id="fcNote"><div class="field-card-head"><label class="field-card-label">Ghi chú</label><span class="badge-field-opt">Tuỳ chọn</span></div><input id="note" placeholder="VD: xe Geely EX2 biển 30A-12345"></div><div class="field-card" id="fcKeyReseller"><div class="field-card-head"><label class="field-card-label" for="keyReseller">Gán vào đại lý</label><span class="badge-field-opt">Tuỳ chọn</span></div><select id="keyReseller"><option value="">— Không gán đại lý —</option></select><div class="hint">Mã gán đại lý chờ Toàn duyệt mới tính hoa hồng.</div></div>
+        <div style="grid-column: 1 / -1; margin-top:4px;"><div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted); letter-spacing:0.5px; border-bottom:1px solid var(--border); padding-bottom:3px; margin-bottom:2px;">📝 Phần 1: Thông tin khách hàng (Bắt buộc nhập)</div></div>
+        <div class="cust-info-grid">
+          <div class="field-card" id="fcOwnerName"><div class="field-card-head"><label class="field-card-label">Tên chủ mã *</label><span class="badge-field-req">✏️ Cần nhập</span></div><input id="ownerName" placeholder="VD: Trần Đạt"></div>
+          <div class="field-card" id="fcOwnerPhone"><div class="field-card-head"><label class="field-card-label">Số điện thoại (Zalo) *</label><span class="badge-field-req">✏️ Cần nhập</span></div><input id="ownerPhone" placeholder="VD: 0988123456"></div>
+          <div class="field-card" id="fcNote"><div class="field-card-head"><label class="field-card-label">Ghi chú</label><span class="badge-field-opt">Tuỳ chọn</span></div><input id="note" placeholder="VD: xe Geely EX2 biển 30A-12345"></div>
+          <div class="field-card" id="fcKeyReseller"><div class="field-card-head"><label class="field-card-label" for="keyReseller">Gán vào đại lý</label><span class="badge-field-opt" title="Mã gán đại lý chờ Toàn duyệt mới tính hoa hồng">Chờ Toàn duyệt</span></div><select id="keyReseller"><option value="">— Không gán đại lý —</option></select></div>
+        </div>
         <!-- PHẦN 2: THIẾT LẬP KỸ THUẬT & HẠN MỨC (REFINED UI) -->
         <div style="grid-column: 1 / -1; margin-top:10px; background:var(--panel2); border:1.5px solid var(--border); border-radius:12px; padding:14px 16px; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:8px;">
@@ -291,24 +264,34 @@
       </div></div>
     <!-- Bảng quản lý mã -->
     <div class="panel">
-      <div class="toolbar">
-        <div><h2 style="margin:0; font-size:15px; color:var(--text)">2. Danh sách khách hàng & mã <span id="totalCount" class="mono" style="color:var(--muted)"></span></h2></div>
-        <div class="search-box"><input id="searchInput" placeholder="🔍 Tìm theo tên, SĐT, xe, ghi chú..." oninput="onSearchChange()"></div>
-        <div class="search-box" style="max-width:220px"><input id="filterCodeInput" placeholder="🔑 Lọc mã code (EX2-...)..." oninput="onCodeFilterChange()"></div>
-        <div class="filters">
-          <button class="ghost small active" data-filter="all" onclick="setFilter('all', this)">Tất cả</button><button class="ghost small" data-filter="lifetime" onclick="setFilter('lifetime', this)">👑 Vĩnh viễn</button><button class="ghost small" data-filter="yearly" onclick="setFilter('yearly', this)">📅 1 Năm</button><button class="ghost small" data-filter="quarter" onclick="setFilter('quarter', this)">⚡ 3 Tháng</button><button class="ghost small" data-filter="combo_icar" onclick="setFilter('combo_icar', this)">📦 Combo 4G ICAR</button><button class="ghost small" data-filter="icar_discount" onclick="setFilter('icar_discount', this)">💎 Ưu đãi ICAR</button><button class="ghost small" data-filter="sale" onclick="setFilter('sale', this)">🤝 Sale</button><button class="ghost small" data-filter="trial" onclick="setFilter('trial', this)">⏱️ Dùng thử</button><button class="ghost small" data-filter="car" onclick="setFilter('car', this)">🚗 Xe</button><button class="ghost small" data-filter="pc" onclick="setFilter('pc', this)">💻 Chỉ PC</button><button class="ghost small" data-filter="admin" onclick="setFilter('admin', this)">👑 Admin</button><button class="ghost small" data-filter="dev" onclick="setFilter('dev', this)">🛠️ Dev</button><button class="ghost small" data-filter="active" onclick="setFilter('active', this)">🟢 Đang dùng</button><button class="ghost small" data-filter="revoked" onclick="setFilter('revoked', this)">🔴 Đã thu hồi</button><button class="ghost small danger" onclick="cleanupRevokedOrExpiredKeys()" title="Xoá vĩnh viễn các mã đã thu hồi hoặc dùng thử hết hạn">🧹 Dọn mã thu hồi</button><button class="ghost small" onclick="syncCarUsersWithOrders(this)" title="Đồng bộ 100% khách Car với đơn hàng bán ra">⚡ Đồng bộ Đơn</button><button class="ghost small" onclick="loadKeys()">🔄 Tải lại</button>
-        </div></div>
-      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:10px; background:var(--panel2); padding:8px 12px; border-radius:8px; border:1px solid var(--border)">
-        <span style="font-size:12px; font-weight:600; color:var(--text); display:flex; align-items:center; gap:4px">🕒 Lọc ngày giờ:</span>
-        <select id="dateFilterTarget" onchange="renderTable()" style="font-size:12px; padding:4px 6px; border-radius:6px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-weight:600"><option value="created_at" selected>Ngày tạo mã</option><option value="expires_at">Hạn dùng</option></select>
-        <label style="font-size:11px; color:var(--muted); margin:0; display:flex; align-items:center; gap:4px">Từ: <input id="filterFromDate" type="datetime-local" onchange="onDateTimeFilterChange()" style="font-size:12px; padding:4px 6px; border-radius:6px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-family:var(--mono)"></label>
-        <label style="font-size:11px; color:var(--muted); margin:0; display:flex; align-items:center; gap:4px">Đến: <input id="filterToDate" type="datetime-local" onchange="onDateTimeFilterChange()" style="font-size:12px; padding:4px 6px; border-radius:6px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-family:var(--mono)"></label>
-        <div style="display:flex; gap:4px; flex-wrap:wrap"><button class="ghost small" type="button" onclick="setDateFilterPreset('today')">Hôm nay</button><button class="ghost small" type="button" onclick="setDateFilterPreset('yesterday')">Hôm qua</button><button class="ghost small" type="button" onclick="setDateFilterPreset('7d')">7 ngày</button><button class="ghost small" type="button" onclick="setDateFilterPreset('30d')">30 ngày</button><button class="ghost small" type="button" onclick="setDateFilterPreset('month')">Tháng này</button><button class="ghost small danger" type="button" onclick="clearDateTimeFilter()" title="Xoá lọc ngày">❌ Xoá lọc ngày</button></div>
+      <div class="lic-head-bar">
+        <div><h2 style="margin:0; font-size:15px; color:var(--text)">2. Danh sách khách hàng & mã</h2><div id="totalCount" class="mono hint" style="margin-top:2px"></div></div>
+        <div class="lic-head-actions">
+          <button class="ghost small danger" onclick="cleanupRevokedOrExpiredKeys()" title="Xoá vĩnh viễn các mã đã thu hồi hoặc dùng thử hết hạn">🧹 Dọn mã thu hồi</button>
+          <button class="ghost small" onclick="syncCarUsersWithOrders(this)" title="Đồng bộ 100% khách Car với đơn hàng bán ra">⚡ Đồng bộ Đơn</button>
+          <button class="ghost small" onclick="loadKeys()">🔄 Tải lại</button>
+        </div>
+      </div>
+      <div class="lic-search-bar">
+        <div class="lic-search-row">
+          <input id="searchInput" placeholder="🔍 Tìm theo tên, SĐT, xe, ghi chú..." oninput="onSearchChange()">
+          <input id="filterCodeInput" placeholder="🔑 Lọc mã (EX2-...)..." oninput="onCodeFilterChange()">
+          <select id="dateFilterTarget" onchange="renderTable()" style="width:auto; font-weight:600"><option value="created_at" selected>🕒 Ngày tạo</option><option value="expires_at">⏳ Hạn dùng</option></select>
+          <label class="lic-date-lbl">Từ: <input id="filterFromDate" type="datetime-local" onchange="onDateTimeFilterChange()"></label>
+          <label class="lic-date-lbl">Đến: <input id="filterToDate" type="datetime-local" onchange="onDateTimeFilterChange()"></label>
+        </div>
+        <div class="lic-date-presets">
+          <span style="font-size:11px; font-weight:600; color:var(--muted)">Chọn nhanh:</span>
+          <button class="ghost small" type="button" onclick="setDateFilterPreset('today')">Hôm nay</button><button class="ghost small" type="button" onclick="setDateFilterPreset('yesterday')">Hôm qua</button><button class="ghost small" type="button" onclick="setDateFilterPreset('7d')">7 ngày</button><button class="ghost small" type="button" onclick="setDateFilterPreset('30d')">30 ngày</button><button class="ghost small" type="button" onclick="setDateFilterPreset('month')">Tháng này</button><button class="ghost small danger" type="button" onclick="clearDateTimeFilter()" title="Xoá lọc ngày">❌ Xoá lọc ngày</button>
+        </div>
+      </div>
+      <div class="lic-filters-bar filters">
+        <button class="ghost small active" data-filter="all" onclick="setFilter('all', this)">Tất cả</button><button class="ghost small" data-filter="lifetime" onclick="setFilter('lifetime', this)">👑 Vĩnh viễn</button><button class="ghost small" data-filter="yearly" onclick="setFilter('yearly', this)">📅 1 Năm</button><button class="ghost small" data-filter="quarter" onclick="setFilter('quarter', this)">⚡ 3 Tháng</button><button class="ghost small" data-filter="combo_icar" onclick="setFilter('combo_icar', this)">📦 Combo ICAR</button><button class="ghost small" data-filter="icar_discount" onclick="setFilter('icar_discount', this)">💎 Ưu đãi ICAR</button><button class="ghost small" data-filter="sale" onclick="setFilter('sale', this)">🤝 Sale</button><button class="ghost small" data-filter="trial" onclick="setFilter('trial', this)">⏱️ Dùng thử</button><button class="ghost small" data-filter="car" onclick="setFilter('car', this)">🚗 Xe</button><button class="ghost small" data-filter="pc" onclick="setFilter('pc', this)">💻 Chỉ PC</button><button class="ghost small" data-filter="admin" onclick="setFilter('admin', this)">👑 Admin</button><button class="ghost small" data-filter="dev" onclick="setFilter('dev', this)">🛠️ Dev</button><button class="ghost small" data-filter="active" onclick="setFilter('active', this)">🟢 Đang dùng</button><button class="ghost small" data-filter="revoked" onclick="setFilter('revoked', this)">🔴 Đã thu hồi</button>
       </div>
       <div id="listMsg" class="msg"></div>
-      <div style="overflow-x:auto; margin-top:8px">
+      <div style="overflow-x:auto; margin-top:6px; border:1px solid var(--border); border-radius:8px">
         <table id="mainTable">
-          <thead><tr><th style="width:36px; text-align:center">#</th><th>Mã</th><th>Chủ mã</th><th>SĐT (Zalo)</th><th>Quyền</th><th>Thiết bị đang dùng</th><th>Lượt kích hoạt</th><th>Ghi chú</th><th>Hạn dùng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+          <thead><tr><th style="width:36px; text-align:center">#</th><th>Mã</th><th>Chủ mã</th><th>SĐT (Zalo)</th><th>Quyền</th><th>Thiết bị</th><th>Lượt KH</th><th>Ghi chú</th><th>Hạn dùng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
           <tbody></tbody>
         </table></div></div></div>
   <!-- ================= TAB 2: QUẢN LÝ CÀI NHANH (GITHUB) ================= -->
@@ -353,109 +336,66 @@
   <!-- ================= TAB 3: BÁN HÀNG & GIÁ (VIETQR) ================= -->
   <div id="tabContentSales" class="tab-content">
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-bottom: 16px">
-      <!-- Panel 1: Bảng giá & Khuyến mãi -->
+      <!-- Panel 1: Bảng giá & Khuyến mãi (Redesigned) -->
       <div class="panel" style="margin-bottom:0">
-        <h2 style="color:var(--text); font-size:15px; display:flex; justify-content:space-between; align-items:center">
-          <span>1. Bảng giá, Khuyến mãi & Khoá giá 5 năm</span>
-          <span id="salesPriceBadge" class="tag car mono">Active</span>
-        </h2>
-        <div class="hint">Mọi thay đổi giá đều có hiệu lực ngay lập tức trên màn hình xe của khách hàng.</div>
-        <div class="grid" style="margin-top:12px">
-          <div><label>Giá Gói Vĩnh Viễn — Sau Giảm 25% từ 3.950.000 ₫ (VND) *</label>
-            <input id="salesLifetimePrice" type="text" inputmode="numeric" placeholder="2.960.000" oninput="onPriceInputChange(this); updateSalesPricePreview()">
-            <div class="hint" id="salesLifetimePricePreview" style="color:var(--ok); font-weight:700">→ Sau giảm 25%: 2.960.000 ₫ (Giá gốc 3.950.000 ₫ · Tiết kiệm 990.000 ₫)</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap"><h2 style="margin:0; color:var(--text); font-size:15px">1. Bảng giá, Khuyến mãi &amp; Khoá giá 5 năm</h2><span id="salesPriceBadge" class="tag car mono">Active</span></div>
+        <div class="hint" style="margin-top:3px">Thay đổi áp dụng tức thì lên màn hình xe &amp; trang thanh toán VietQR.</div>
+        <div class="price-sec">
+          <div class="price-sec-hd"><span>💎 A. Giá Gói Phần Mềm</span><span class="tag on">VietQR</span></div>
+          <div class="price-grid-3">
+            <div class="price-item"><label>👑 Gói Vĩnh Viễn (VND) *</label><input id="salesLifetimePrice" type="text" inputmode="numeric" placeholder="2.960.000" oninput="onPriceInputChange(this); updateSalesPricePreview()"><div class="hint" id="salesLifetimePricePreview" style="color:var(--ok); font-weight:700">→ Sau giảm 25%: 2.960.000 ₫ (Gốc 3.950k)</div></div>
+            <div class="price-item"><label>📅 Giá Gốc 1 Năm (VND) *</label><input id="salesYearlyPrice" type="text" inputmode="numeric" placeholder="1.950.000" oninput="onPriceInputChange(this); updateSalesPricePreview()"><div class="hint" id="salesYearlyPricePreview" style="color:var(--text); font-weight:600">→ Giá gốc 1 Năm: 1.950.000 ₫</div></div>
+            <div class="price-item"><label>🏷️ % Giảm KM Năm (%) *</label><input id="salesYearlyDiscount" type="number" min="0" max="100" placeholder="40" oninput="updateSalesPricePreview()"><div class="hint" id="salesDiscountPreview" style="color:var(--ok); font-weight:700">→ Sau giảm: 1.170.000 ₫ (-780k)</div></div>
+            <div class="price-item"><label>⚡ Gói 3 Tháng (VND) *</label><input id="salesThreeMonthsPrice" type="text" inputmode="numeric" placeholder="495.000" value="495.000" oninput="onPriceInputChange(this); updateSalesPricePreview()"><div class="hint" id="salesThreeMonthsPreview" style="color:var(--ok); font-weight:700">→ Gói 3 Tháng: 495.000 ₫</div></div>
           </div>
-          <div><label>Giá Gốc Gói Theo Năm (VND) *</label>
-            <input id="salesYearlyPrice" type="text" inputmode="numeric" placeholder="1.950.000" oninput="onPriceInputChange(this); updateSalesPricePreview()">
-            <div class="hint" id="salesYearlyPricePreview" style="color:var(--text); font-weight:600">→ Giá gốc 1 Năm: 1.950.000 ₫</div>
-          </div>
-          <div><label>Giá Gói 3 Tháng (VND) *</label>
-            <input id="salesThreeMonthsPrice" type="text" inputmode="numeric" placeholder="495.000" value="495.000" oninput="onPriceInputChange(this); updateSalesPricePreview()">
-            <div class="hint" id="salesThreeMonthsPreview" style="color:var(--ok); font-weight:700">→ Gói 3 Tháng: 495.000 ₫</div>
-          </div>
-          <div><label>Giá Combo 4G ICAR SLIM (VND) *</label>
-            <input id="salesComboIcarPrice" type="text" inputmode="numeric" placeholder="3.900.000" value="3.900.000" oninput="onPriceInputChange(this); updateSalesPricePreview()">
-            <div class="hint" id="salesComboIcarPreview" style="color:#ea580c; font-weight:700">→ Combo 4G ICAR SLIM: 3.900.000 ₫ (Gồm HW 4G + Tặng 1 năm Connect 1.170.000 ₫)</div>
-          </div>
-          <div><label>% Giảm Gói ICAR 3.9Tr cho Khách mua Connect (%) *</label>
-            <input id="salesIcarDiscountPercent" type="number" min="0" max="100" placeholder="20" value="20" oninput="updateSalesPricePreview()">
-            <div class="hint" id="salesIcarDiscountPreview" style="color:#059669; font-weight:700">→ Mua Connect đúng giá: Tặng giảm 20% gói ICAR 3.9Tr (tiết kiệm 780.000 ₫, còn 3.120.000 ₫)</div>
-          </div>
-          <div><label>% Giảm Khuyến Mãi Năm *</label>
-            <input id="salesYearlyDiscount" type="number" min="0" max="100" placeholder="40" oninput="updateSalesPricePreview()">
-            <div class="hint" id="salesDiscountPreview" style="color:var(--ok); font-weight:700">→ Sau giảm: 1.170.000 ₫ (Tiết kiệm 780.000 ₫)</div>
-          </div>
-          <div><label>Hạn Khuyến Mãi</label>
-            <div class="row">
-              <input id="salesPromoEndDate" type="date">
-              <label class="chk"><input type="checkbox" id="salesPromoForever" onchange="syncSalesPromoExpiryUI()"> Liên tục</label>
-            </div>
-            <div class="hint" id="salesPromoHint">Qua ngày này, khách mới trả giá gốc.</div>
-          </div>
-          <div><label>Số Năm Khoá Giá (Năm)</label>
-            <input id="salesPriceLockYears" type="number" min="1" max="10" value="5">
-            <div class="hint">Khách đăng ký lúc khuyến mãi được giữ mức giảm này trong n năm.</div>
-          </div>
-          <div><label>Luật Khoá Giá Khi Đổi Giá Gốc</label>
-            <select id="salesPriceLockRule">
-              <option value="percent">Giữ % giảm (Khuyến nghị: giảm 40% trên giá mới)</option>
-              <option value="amount">Giữ số tiền cố định (Không đổi số tiền ban đầu)</option>
-              <option value="lower">Lấy mức thấp hơn (Khách luôn có lợi nhất)</option>
-            </select>
-            <div class="hint">Quy định số tiền khách cũ phải trả khi gia hạn nếu sau này tăng giá gốc.</div>
-          </div></div>
-        <div style="margin-top:10px; background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:12px;">
-          <b style="color:var(--text);">📋 Tóm tắt Các Gói Bán hàng & Ưu đãi Đối tác ICAR:</b>
-          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:4px;"><span>👑 <b>Vĩnh viễn:</b> <span id="summaryLifetimePreview" style="color:var(--ok); font-weight:700">2.960.000 ₫ (giảm 25% từ giá gốc 3.950.000 ₫)</span></span>
-            <span>📅 <b>1 Năm:</b> <span id="summaryYearlyPreview" style="color:var(--ok); font-weight:700">1.170.000 ₫ (giá gốc 1.950.000 ₫)</span></span>
-            <span>⚡ <b>3 Tháng:</b> <span id="summaryQuarterPreview" style="color:var(--ok); font-weight:700">495.000 ₫</span></span>
-            <span>📦 <b>Combo 4G ICAR:</b> <span id="summaryComboIcarPreview" style="color:#ea580c; font-weight:700">3.900.000 ₫ (Tặng 1 năm Connect)</span></span>
-            <span>💎 <b>Ưu đãi ICAR:</b> <span id="summaryDiscountIcarPreview" style="color:#059669; font-weight:700">Mua Connect giữ giá tặng giảm 20% gói ICAR 3.9Tr</span></span>
-          </div></div>
-        <div style="margin-top:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap">
-          <button id="btnSaveSalesPrices" onclick="openSavePricesConfirmModal()">💾 Lưu Cấu hình Bảng giá</button>
-          <span id="salesPriceSaveMsg" class="msg" style="margin:0"></span>
-        </div></div>
-      <!-- Panel 2: Tài khoản Nhận tiền & Webhook -->
-      <div class="panel" style="margin-bottom:0">
-        <h2 style="color:var(--text); font-size:15px; display:flex; justify-content:space-between; align-items:center">
-          <span>2. Tài khoản Nhận tiền & Webhook Đối soát</span>
-          <button class="ghost small" onclick="fillDefaultBankInfo()">⚡ Nạp TK SHB</button>
-        </h2>
-        <div class="hint">Thông tin dùng để máy chủ tự động dựng chuỗi VietQR chuẩn EMVCo cho xe.</div>
-        <div class="grid" style="margin-top:12px">
-          <div><label>Ngân hàng nhận (Mã BIN Napas) *</label>
-            <input id="salesBankBin" placeholder="970443">
-            <div class="hint">SHB: 970443 • VPBank: 970432 • Vietcombank: 970436 • Techcombank: 970407</div>
-          </div>
-          <div><label>Tên Ngân hàng *</label>
-            <input id="salesBankName" placeholder="SHB">
-          </div>
-          <div><label>Số Tài khoản *</label>
-            <input id="salesBankAccount" placeholder="2797927979">
-          </div>
-          <div><label>Tên Chủ Tài khoản *</label>
-            <input id="salesBankAccountName" placeholder="TRAN QUOC DAT">
-          </div>
-          <div><label>Chế độ Đối soát Thanh toán</label>
-            <select id="salesReconMode">
-              <option value="both">Tự động Webhook + Xác nhận thủ công (Khuyến nghị)</option>
-              <option value="auto_webhook">Chỉ tự động Webhook</option>
-              <option value="manual">Chỉ xác nhận thủ công</option>
-            </select>
-          </div>
-          <div><label>Nhà cung cấp Webhook</label>
-            <select id="salesWebhookProvider">
-              <option value="sepay">SePay Webhook (Tự động nhận tiền VietQR)</option>
-              <option value="casso">Casso Webhook</option>
-              <option value="custom">Ngân hàng trực tiếp / Custom</option>
-            </select>
-          </div></div>
-        <div style="margin-top:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap">
-          <button id="btnSaveSalesBank" onclick="saveSalesBankInfo()">💾 Lưu Cấu hình Tài khoản</button>
-          <button class="ghost small" onclick="openSimulateWebhookModal()">🧪 Giả lập Webhook Thanh toán</button>
-          <span id="salesBankSaveMsg" class="msg" style="margin:0"></span>
         </div>
+        <div class="price-sec">
+          <div class="price-sec-hd"><span>📦 B. Đối Tác 4G ICAR SLIM</span><span class="tag" style="background:rgba(234,88,12,.14); color:#ea580c">ICAR</span></div>
+          <div class="price-grid-2">
+            <div class="price-item"><label>📦 Combo 4G ICAR SLIM (VND) *</label><input id="salesComboIcarPrice" type="text" inputmode="numeric" placeholder="3.900.000" value="3.900.000" oninput="onPriceInputChange(this); updateSalesPricePreview()"><div class="hint" id="salesComboIcarPreview" style="color:#ea580c; font-weight:700">→ 3.900.000 ₫ (HW 4G + Tặng 1N Connect)</div></div>
+            <div class="price-item"><label>💎 % Giảm ICAR 3.9Tr khi mua Connect *</label><input id="salesIcarDiscountPercent" type="number" min="0" max="100" placeholder="20" value="20" oninput="updateSalesPricePreview()"><div class="hint" id="salesIcarDiscountPreview" style="color:var(--ok); font-weight:700">→ Giảm 20% còn 3.120.000 ₫ (-780k)</div></div>
+          </div>
+        </div>
+        <div class="price-sec">
+          <div class="price-sec-hd"><span>🔒 C. Hạn Khuyến Mãi &amp; Luật Khoá Giá</span><span class="tag pc">5 Năm</span></div>
+          <div class="price-grid-3">
+            <div class="price-item"><label>⏰ Hạn Khuyến Mãi</label><div class="row"><input id="salesPromoEndDate" type="date"><label class="chk" style="font-size:12px"><input type="checkbox" id="salesPromoForever" onchange="syncSalesPromoExpiryUI()"> Liên tục</label></div><div class="hint" id="salesPromoHint">Qua ngày này, khách mới trả giá gốc.</div></div>
+            <div class="price-item"><label>🗓️ Số Năm Khoá Giá</label><input id="salesPriceLockYears" type="number" min="1" max="10" value="5"><div class="hint">Giữ mức giảm khi gia hạn trong n năm.</div></div>
+            <div class="price-item"><label>📐 Luật Khi Đổi Giá Gốc</label><select id="salesPriceLockRule"><option value="percent">Giữ % giảm (40% trên giá mới)</option><option value="amount">Giữ số tiền cố định ban đầu</option><option value="lower">Lấy mức thấp hơn (lợi nhất)</option></select><div class="hint">Áp dụng khi tăng giá gốc sau này.</div></div>
+          </div>
+        </div>
+        <div class="price-summary-grid">
+          <div class="price-sum-chip"><span class="hint" style="margin:0">👑 Vĩnh viễn</span><b id="summaryLifetimePreview" class="mono" style="color:var(--ok)">2.960.000 ₫ (-25%)</b></div>
+          <div class="price-sum-chip"><span class="hint" style="margin:0">📅 1 Năm</span><b id="summaryYearlyPreview" class="mono" style="color:var(--ok)">1.170.000 ₫ (gốc 1.950k)</b></div>
+          <div class="price-sum-chip"><span class="hint" style="margin:0">⚡ 3 Tháng</span><b id="summaryQuarterPreview" class="mono" style="color:var(--ok)">495.000 ₫</b></div>
+          <div class="price-sum-chip"><span class="hint" style="margin:0">📦 Combo ICAR</span><b id="summaryComboIcarPreview" class="mono" style="color:#ea580c">3.900.000 ₫</b></div>
+          <div class="price-sum-chip"><span class="hint" style="margin:0">💎 Ưu đãi ICAR</span><b id="summaryDiscountIcarPreview" class="mono" style="color:var(--ok)">Giảm 20% gói ICAR 3.9Tr</b></div>
+        </div>
+        <div style="margin-top:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap"><button id="btnSaveSalesPrices" onclick="openSavePricesConfirmModal()">💾 Lưu Cấu hình Bảng giá</button><span id="salesPriceSaveMsg" class="msg" style="margin:0"></span></div>
+      </div>
+      <!-- Panel 2: Tài khoản Nhận tiền 60:40 (Khoá chéo Toàn & Đạt) & Đối soát Telegram -->
+      <div class="panel" style="margin-bottom:0">
+        <h2 style="color:var(--text); font-size:15px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px"><span>2. Tài khoản Nhận tiền 60:40 (Khoá chéo Toàn & Đạt)</span><span id="splitMyPartnerBadge" class="tag admin" style="font-size:11px">🔐 Tự chủ 100% — Duyệt 1 chạm Telegram</span></h2>
+        <div class="hint">Mỗi người <b>chỉ nhập/sửa được ô STK của chính mình</b> (khoá cứng cả giao diện lẫn PostgreSQL RPC). Không ai sửa được STK của người kia.</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-top:12px">
+          <div id="splitBankCardToan" style="border:1px solid #38bdf8; background:rgba(2,132,199,0.06); border-radius:10px; padding:12px">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px"><b style="color:var(--tag-pc-text); font-size:13px">👑 TK TOÀN (60%)</b><span id="splitToanLockHint" class="hint" style="font-size:11px">Chỉ Toàn được sửa</span></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px"><div><label style="font-size:11px">Mã BIN Napas *</label><input id="splitToanBankBin" placeholder="VD: 970422 (MB)"></div><div><label style="font-size:11px">Tên Ngân hàng *</label><input id="splitToanBankName" placeholder="VD: MBBank"></div><div><label style="font-size:11px">Số Tài khoản *</label><input id="splitToanBankAcc" placeholder="Nhập STK của Toàn"></div><div><label style="font-size:11px">Tên Chủ TK *</label><input id="splitToanBankOwner" placeholder="HUYNH VAN TOAN"></div></div>
+            <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap"><label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; cursor:pointer"><input type="checkbox" id="splitToanRoutingActive" checked style="width:auto; margin:0"> Bật nhận QR 60%</label><button id="btnSaveSplitBankToan" class="small" onclick="saveMyPartnerBankAccount('toan')">💾 Lưu TK Toàn</button></div>
+            <div id="splitToanBankMsg" class="msg" style="margin:6px 0 0"></div>
+          </div>
+          <div id="splitBankCardDat" style="border:1px solid #4ade80; background:rgba(22,163,74,0.06); border-radius:10px; padding:12px">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px"><b style="color:var(--ok); font-size:13px">💼 TK ĐẠT (40% + ICAR + Đại lý)</b><span id="splitDatLockHint" class="hint" style="font-size:11px">Chỉ Đạt được sửa</span></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px"><div><label style="font-size:11px">Mã BIN Napas *</label><input id="salesBankBin" placeholder="970443"></div><div><label style="font-size:11px">Tên Ngân hàng *</label><input id="salesBankName" placeholder="SHB"></div><div><label style="font-size:11px">Số Tài khoản *</label><input id="salesBankAccount" placeholder="2797927979"></div><div><label style="font-size:11px">Tên Chủ TK *</label><input id="salesBankAccountName" placeholder="TRAN QUOC DAT"></div></div>
+            <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap"><label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; cursor:pointer"><input type="checkbox" id="splitDatRoutingActive" checked style="width:auto; margin:0"> Bật nhận QR 40%</label><button id="btnSaveSplitBankDat" class="small" onclick="saveMyPartnerBankAccount('dat')">💾 Lưu TK Đạt</button></div>
+            <div id="splitDatBankMsg" class="msg" style="margin:6px 0 0"></div>
+          </div>
+        </div>
+        <div class="grid" style="margin-top:10px">
+          <div><label>Chế độ Đối soát Thanh toán</label><select id="salesReconMode"><option value="manual">Duyệt 1 chạm Telegram / Thủ công (Khuyến nghị — 0 bên thứ 3)</option><option value="both">Webhook + Xác nhận thủ công</option><option value="auto_webhook">Chỉ tự động Webhook</option></select></div>
+          <div><label>Kênh đối soát phụ</label><select id="salesWebhookProvider"><option value="custom">Tự chủ 100% (Telegram 1 chạm)</option><option value="sepay">SePay Webhook</option><option value="casso">Casso Webhook</option></select></div>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap"><button id="btnSaveSalesBank" class="ghost small" onclick="saveSalesBankInfo()">💾 Lưu chế độ đối soát</button><span id="salesBankSaveMsg" class="msg" style="margin:0"></span></div>
         <!-- Cấu hình Telegram Bot Bắn Noti & Duyệt Đơn -->
         <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border)">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
@@ -653,7 +593,8 @@
           <div class="lbl">📈 Tỷ Lệ Chuyển Đổi (Conversion)</div>
           <div class="val" id="anConvRate">0%</div>
           <div class="hint" style="margin-top:4px"><b id="anPaidBuyersCount">0</b> khách / <b id="anTotalOrdersCount">0</b> đơn tạo</div>
-        </div></div>
+        </div>
+        <div class="kpi-box" style="border-left:3px solid #9333ea"><div class="lbl">📱 Thiết Bị Đã Cài Đặt</div><div class="val" id="anTopDevTotal">0 máy</div><div class="hint" style="margin-top:4px">Active 7d: <b id="anTopDev7d">0</b> (<span id="anTopDevBreakdown">0 xe, 0 PC</span>)</div></div></div>
       <!-- Thanh tỷ lệ phân bổ doanh thu -->
       <div style="margin-top:10px; background:var(--panel2); border-radius:8px; padding:12px">
         <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px"><span><b>Tỷ trọng Doanh thu theo Gói:</b></span>
@@ -684,6 +625,14 @@
           </table></div></div>
       <!-- ================= PHÂN CHIA DOANH THU & QUYẾT TOÁN LỢI NHUẬN (TOÀN 60% — ĐẠT 40%) ================= -->
       <div style="margin-top:16px; border-top:1px dashed var(--border); padding-top:16px">
+        <!-- Sổ cái Bất biến 60:40, Duyệt 2 chiều (2-of-2) & Duyệt Đại lý / Sale (Chỉ Toàn) -->
+        <div id="panelSplit6040" style="background:var(--panel); border:1px solid #0284c7; border-radius:12px; padding:14px; margin-bottom:16px">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px"><h3 style="margin:0; font-size:15px; color:var(--tag-pc-text); display:flex; align-items:center; gap:8px"><span>⚖️ Sổ Cái 60:40 Bất Biến &amp; Điều Hướng VietQR</span><span id="splitRoutingStatusTag" class="tag" style="font-size:11px">⏳ Đang tải...</span></h3><div style="display:flex; gap:6px; flex-wrap:wrap"><button class="ghost small" onclick="loadSplit6040Dashboard()">🔄 Tải lại sổ</button><button class="small" onclick="proposeToggleSplitRouting()">⚡ Đề xuất Bật/Tắt Routing &amp; Buffer (2-of-2)</button><button class="ghost small" onclick="proposeInternalSettlement()">💸 Đề xuất Quyết toán 2 bên</button><button class="ghost small" onclick="proposeSplitExpense()">🧾 Đề xuất Chi phí chung (2-of-2)</button><button class="ghost small" onclick="proposeOpeningBalanceT0()">📌 Chốt số dư T0 (2-of-2)</button></div></div>
+          <div id="splitProvisionalBanner" style="display:none; background:rgba(245,158,11,0.12); border:1px solid #f59e0b; border-radius:8px; padding:10px; margin-bottom:10px; font-size:12px"></div>
+          <div class="metric-grid-3" style="margin-bottom:10px"><div class="kpi-box" style="border-left:3px solid #0284c7; background:var(--panel2)"><div class="lbl">👑 Tiền Ròng TOÀN Đang Giữ (Net Held)</div><div class="val mono" id="splitNetHeldToan" style="font-size:17px; color:var(--tag-pc-text)">0 ₫</div><div class="hint" id="splitEntitledToanHint">Được hưởng 60%: 0 ₫</div></div><div class="kpi-box" style="border-left:3px solid #16a34a; background:var(--panel2)"><div class="lbl">💼 Tiền Ròng ĐẠT Đang Giữ (Net Held)</div><div class="val mono" id="splitNetHeldDat" style="font-size:17px; color:var(--ok)">0 ₫</div><div class="hint" id="splitEntitledDatHint">Được hưởng 40% + Quỹ giữ hộ: 0 ₫</div></div><div class="kpi-box" style="border-left:3px solid var(--danger); background:rgba(220,38,38,0.08)"><div class="lbl">🚨 Quỹ Giữ Hộ Đại Lý + Sale (Đạt KHÔNG tiêu)</div><div class="val mono" id="splitCustodialFund" style="font-size:17px; color:var(--err)">0 ₫</div><div class="hint" id="splitDeltaSummary">Chênh lệch Δ_Toàn: 0 ₫ • Buffer Đạt: 0 ₫</div></div></div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:10px; margin-bottom:10px"><div style="background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:10px"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px"><b style="font-size:12px">🔎 Chờ TOÀN Duyệt Đại Lý / Nhân viên Sale</b><div style="display:flex; gap:4px"><button class="ghost small" onclick="openSubmitAttributionPrompt()">➕ Gửi yêu cầu + Bằng chứng</button><button id="btnAddSaleAgent" class="ghost small" onclick="openUpsertSaleAgentPrompt()">👤 Quản lý Sale (%)</button></div></div><div id="splitPendingAttributionsList" class="hint" style="font-size:12px">Chưa có yêu cầu chờ duyệt.</div></div><div style="background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:10px"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px"><b style="font-size:12px">🤝 Hàng đợi Duyệt 2 Chiều (2-of-2)</b><span id="splitPendingApprovalsCount" class="hint" style="font-size:11px">0 phiếu</span></div><div id="splitPendingApprovalsList" class="hint" style="font-size:12px">Không có phiếu chờ duyệt.</div></div></div>
+          <details style="background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:8px 10px"><summary style="cursor:pointer; font-weight:700; font-size:12px">📒 Sổ cái Bất biến gần nhất (Append-Only Ledger — 15 dòng)</summary><div style="overflow-x:auto; margin-top:8px"><table style="width:100%; font-size:11px"><thead><tr><th>Thời gian</th><th>Loại</th><th>TK nhận</th><th style="text-align:right">Δ Toàn</th><th style="text-align:right">Δ Đạt</th><th style="text-align:right">Δ Lợi nhuận</th><th style="text-align:right">Δ Quỹ ĐL/Sale</th><th>Ghi chú</th></tr></thead><tbody id="splitRecentLedgerBody"><tr><td colspan="8" class="hint" style="text-align:center">Chưa có bút toán sổ cái (cần Chốt số dư T0).</td></tr></tbody></table></div></details>
+        </div>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px">
           <div>
             <h3 style="margin:0; font-size:14px; color:var(--text); display:flex; align-items:center; gap:6px">
@@ -821,7 +770,7 @@
           <div class="hint" style="margin:6px 0 8px">1 Đầu xe + 2 PC · 0 ₫ (Không tính doanh thu)</div>
           <table style="font-size:12px">
             <tr><td>Đang hoạt động (Active):</td><td class="mono" style="text-align:right; font-weight:700; color:var(--ok)" id="anRoleSaleActive">0</td></tr>
-            <tr><td>Thời hạn mặc định:</td><td class="mono" style="text-align:right; font-weight:600">3 tháng (0 ₫)</td></tr>
+            <tr><td>Thời hạn mặc định:</td><td class="mono nowrap" style="text-align:right; font-weight:600">3 tháng (0 ₫)</td></tr>
             <tr><td>Đã hết hạn:</td><td class="mono" style="text-align:right; color:var(--muted)" id="anRoleSaleExp">0</td></tr>
             <tr><td>Đã thu hồi:</td><td class="mono" style="text-align:right; color:var(--err)" id="anRoleSaleRev">0</td></tr>
           </table></div>
@@ -852,6 +801,7 @@
         <h2 style="font-size:15px; color:var(--text)">3. Thống kê Hạ tầng Thiết bị (Device Fleet)</h2>
         <div class="hint">Số lượng đầu xe và máy tính đã liên kết vào hệ thống.</div>
         <table style="margin-top:10px">
+          <tr><td><b>📱 Tổng thiết bị đã cài đặt (Xe + PC)</b></td><td class="mono" style="text-align:right; font-weight:800; color:var(--text)" id="anDevTotal">0 máy</td></tr>
           <tr><td>🚗 Tổng số Đầu xe (Android IHU629G)</td><td class="mono" style="text-align:right; font-weight:700; color:var(--tag-car-text)" id="anDevCars">0</td></tr>
           <tr><td>💻 Tổng số Máy tính PC (PCConnect)</td><td class="mono" style="text-align:right; font-weight:700; color:var(--tag-pc-text)" id="anDevPcs">0</td></tr>
           <tr><td>⚡ Thiết bị Online trong 24 giờ qua (DAU)</td><td class="mono" style="text-align:right; font-weight:700; color:var(--ok)" id="anDevActive24h">0</td></tr>
@@ -1167,12 +1117,11 @@
             <span>👁️ Hiện toàn bộ PIN</span>
           </label>
         </div></div>
-      <div style="overflow-x:auto">
-        <table id="resellersTable">
-          <thead><tr><th style="width:110px">Mã ĐL</th><th style="min-width:200px">Đại lý / Gara</th><th style="width:130px">Số điện thoại</th><th style="width:140px; text-align:center">Mã PIN (6 số)</th><th style="width:140px">Chiết khấu (%)</th><th style="width:190px">Ví & Doanh thu riêng</th><th style="width:115px; text-align:center">Key & Báo cáo</th><th style="width:120px; text-align:center">Trạng thái</th><th style="width:240px; text-align:right">Thao tác</th></tr></thead>
-          <tbody id="resellersTableBody">
-            <tr><td colspan="9" style="text-align:center; color:var(--muted); padding:20px">Đang tải dữ liệu đại lý...</td></tr></tbody>
-        </table></div></div>
+      <div style="overflow-x:auto"><table id="resellersTable"><thead><tr><th style="width:110px">Mã ĐL</th><th style="min-width:200px">Đại lý / Gara</th><th style="width:130px">Số điện thoại</th><th style="width:140px; text-align:center">Mã PIN (6 số)</th><th style="width:140px">Chiết khấu (%)</th><th style="width:190px">Ví & Doanh thu riêng</th><th style="width:115px; text-align:center">Key & Báo cáo</th><th style="width:120px; text-align:center">Trạng thái</th><th style="width:240px; text-align:right">Thao tác</th></tr></thead><tbody id="resellersTableBody"><tr><td colspan="9" style="text-align:center; color:var(--muted); padding:20px">Đang tải dữ liệu đại lý...</td></tr></tbody></table></div></div>
+    <!-- Danh sách User đã đăng ký từ Đại lý (Xem & Duyệt trực tiếp ngay trên Admin) -->
+    <div class="panel" id="resellerUsersInlinePanel" style="margin-top:16px">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px"><h2 style="font-size:15px; margin:0; color:var(--text); display:flex; align-items:center; gap:8px">👥 User đã đăng ký từ Đại lý (Xem &amp; Duyệt trực tiếp)<span class="tag car mono" id="resellerUsersInlineBadge">0 user</span></h2><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap"><select id="fltResUserResellerSelect" style="width:190px" onchange="renderResellerUsersInlineTable()"><option value="all">🏢 Tất cả đại lý</option></select><select id="fltResUserStatusSelect" style="width:165px" onchange="renderResellerUsersInlineTable()"><option value="all">📋 Mọi trạng thái</option><option value="pending">⏳ Chờ Toàn duyệt</option><option value="approved">✅ Đã duyệt</option><option value="rejected">⛔ Đã bác</option></select><input id="fltResUserSearchInput" placeholder="🔍 Tìm tên, SĐT, mã key..." style="width:195px" oninput="renderResellerUsersInlineTable()"></div></div>
+      <div style="overflow-x:auto"><table id="resellerUsersInlineTable"><thead><tr><th style="width:130px">Đại lý</th><th style="width:160px">Mã License Key</th><th style="min-width:170px">Khách hàng / SĐT</th><th style="width:125px">Gói &amp; Hạn</th><th style="width:120px; text-align:center">Kích hoạt</th><th style="width:185px; text-align:center">Trạng thái duyệt</th></tr></thead><tbody id="resellerUsersInlineBody"><tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px">Đang tải danh sách user theo đại lý...</td></tr></tbody></table></div></div>
     <!-- Lịch sử Giao dịch Ví Đại Lý Gần Nhất -->
     <div class="panel" style="margin-top:16px">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:10px">
@@ -1566,58 +1515,11 @@
         <button type="button" class="ghost" onclick="closeResetPinModal()">Huỷ</button>
       </div></div></div>
   <!-- Modal Báo Cáo Doanh Thu & Danh Sách Key Đại Lý Đã Cấp -->
-  <div class="modal-mask" id="resellerLicensesMask" style="display:none" onclick="if(event.target===this)closeResellerLicensesModal()">
-    <div class="modal" style="width:min(940px, 95vw)">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap">
-        <div>
-          <h3 id="resellerLicensesTitle" style="margin:0">📊 Doanh Thu & Key Đã Cấp Của Đại Lý</h3>
-          <div class="hint" id="resellerLicensesSubtitle" style="margin-top:2px">Báo cáo doanh số riêng, lợi nhuận và danh sách bản quyền xe do đại lý xuất</div>
-        </div>
-        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap">
-          <select id="resellerLicensesPeriodFilter" style="width:155px" onchange="filterResellerLicensesModalTable()">
-            <option value="all">📅 Toàn thời gian</option>
-            <option value="month">📆 Tháng này</option>
-            <option value="7d">🗓️ 7 ngày qua</option>
-            <option value="today">☀️ Hôm nay</option>
-          </select>
-          <input id="resellerLicensesSearch" placeholder="🔍 Tìm key, tên, SĐT khách..." style="width:195px" oninput="filterResellerLicensesModalTable()">
-          <button type="button" class="small ghost" onclick="exportSingleResellerReportCsv()" title="Xuất báo cáo doanh thu & danh sách key của riêng đại lý này ra CSV">⬇️ Xuất CSV ĐL</button>
-          <button type="button" class="small ghost" onclick="closeResellerLicensesModal()">✕ Đóng</button>
-        </div>
-      </div>
-      <!-- 4 Thẻ KPI Doanh thu riêng của Đại lý -->
-      <div id="resellerDetailKpiGrid" class="grid" style="grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; margin-bottom: 12px">
-        <div style="background:var(--panel2); border:1px solid var(--border); border-left:3px solid #2563eb; border-radius:8px; padding:10px 12px">
-          <div style="font-size:11px; color:var(--muted); font-weight:700">💰 TỔNG ĐÃ NẠP SỈ & SỐ DƯ VÍ</div>
-          <div id="resDetailTopupVal" style="font-size:18px; font-weight:800; color:#2563eb; margin:3px 0">0 ₫</div>
-          <div id="resDetailWalletSub" class="hint" style="font-size:11px">Số dư ví: 0 ₫</div>
-        </div>
-        <div style="background:var(--panel2); border:1px solid var(--border); border-left:3px solid #059669; border-radius:8px; padding:10px 12px">
-          <div style="font-size:11px; color:var(--muted); font-weight:700">📈 DOANH SỐ XUẤT KEY (GIÁ SỈ)</div>
-          <div id="resDetailWholesaleVal" style="font-size:18px; font-weight:800; color:#059669; margin:3px 0">0 ₫</div>
-          <div id="resDetailRetailSub" class="hint" style="font-size:11px">Quy đổi giá lẻ: 0 ₫</div>
-        </div>
-        <div style="background:var(--panel2); border:1px solid var(--border); border-left:3px solid #d97706; border-radius:8px; padding:10px 12px">
-          <div style="font-size:11px; color:var(--muted); font-weight:700">🎁 LỢI NHUẬN & HOA HỒNG ĐL</div>
-          <div id="resDetailProfitVal" style="font-size:18px; font-weight:800; color:#d97706; margin:3px 0">+0 ₫</div>
-          <div id="resDetailCommSub" class="hint" style="font-size:11px">Lãi xuất mã + Hoa hồng tái tục</div>
-        </div>
-        <div style="background:var(--panel2); border:1px solid var(--border); border-left:3px solid #9333ea; border-radius:8px; padding:10px 12px">
-          <div style="font-size:11px; color:var(--muted); font-weight:700">🔑 CƠ CẤU GÓI ĐÃ XUẤT</div>
-          <div id="resDetailPlanCountVal" style="font-size:16px; font-weight:800; color:#9333ea; margin:3px 0">0 key thương mại</div>
-          <div id="resDetailPlanBreakdownSub" class="hint" style="font-size:11px">Trọn đời: 0 • 1N: 0 • 3T: 0 • Trial: 0</div>
-        </div>
-      </div>
-      <div style="overflow-x:auto; margin-top:6px; max-height:390px; overflow-y:auto">
-        <table>
-          <thead><tr><th style="width:130px">Thời gian</th><th>Mã License Key</th><th>Khách hàng / SĐT</th><th style="width:125px">Gói & Hạn</th><th style="text-align:right; width:130px">Giá sỉ trừ ví</th><th style="text-align:center; width:110px">Kích hoạt</th></tr></thead>
-          <tbody id="resellerLicensesTableBody">
-            <tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px">Đang tải danh sách key...</td></tr></tbody>
-        </table></div>
-      <div class="actions" style="margin-top:14px; justify-content:space-between; display:flex; align-items:center; flex-wrap:wrap; gap:8px">
-        <button type="button" class="small ghost" onclick="focusResellerTransactionsFromModal()" style="color:#0284c7">📜 Xem lịch sử biến động ví của đại lý này</button>
-        <button type="button" class="ghost" onclick="closeResellerLicensesModal()">Đóng</button>
-      </div></div></div>
+  <div class="modal-mask" id="resellerLicensesMask" style="display:none" onclick="if(event.target===this)closeResellerLicensesModal()"><div class="modal" style="width:min(940px, 95vw)">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap"><div><h3 id="resellerLicensesTitle" style="margin:0">📊 Doanh Thu & Key Đã Cấp Của Đại Lý</h3><div class="hint" id="resellerLicensesSubtitle" style="margin-top:2px">Báo cáo doanh số riêng, lợi nhuận và danh sách bản quyền xe do đại lý xuất</div></div><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap"><select id="resellerLicensesPeriodFilter" style="width:155px" onchange="filterResellerLicensesModalTable()"><option value="all">📅 Toàn thời gian</option><option value="month">📆 Tháng này</option><option value="7d">🗓️ 7 ngày qua</option><option value="today">☀️ Hôm nay</option></select><input id="resellerLicensesSearch" placeholder="🔍 Tìm key, tên, SĐT khách..." style="width:195px" oninput="filterResellerLicensesModalTable()"><button type="button" class="small ghost" onclick="exportSingleResellerReportCsv()" title="Xuất báo cáo doanh thu & danh sách key của riêng đại lý này ra CSV">⬇️ Xuất CSV ĐL</button><button type="button" class="small ghost" onclick="closeResellerLicensesModal()">✕ Đóng</button></div></div>
+      <div id="resellerDetailKpiGrid" class="grid" style="grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; margin-bottom: 12px"><div style="background:var(--panel2); border:1px solid var(--border); border-left:3px solid #2563eb; border-radius:8px; padding:10px 12px"><div style="font-size:11px; color:var(--muted); font-weight:700">💰 TỔNG ĐÃ NẠP SỈ & SỐ DƯ VÍ</div><div id="resDetailTopupVal" style="font-size:18px; font-weight:800; color:#2563eb; margin:3px 0">0 ₫</div><div id="resDetailWalletSub" class="hint" style="font-size:11px">Số dư ví: 0 ₫</div></div><div style="background:var(--panel2); border:1px solid var(--border); border-left:3px solid #059669; border-radius:8px; padding:10px 12px"><div style="font-size:11px; color:var(--muted); font-weight:700">📈 DOANH SỐ XUẤT KEY (GIÁ SỈ)</div><div id="resDetailWholesaleVal" style="font-size:18px; font-weight:800; color:#059669; margin:3px 0">0 ₫</div><div id="resDetailRetailSub" class="hint" style="font-size:11px">Quy đổi giá lẻ: 0 ₫</div></div><div style="background:var(--panel2); border:1px solid var(--border); border-left:3px solid #d97706; border-radius:8px; padding:10px 12px"><div style="font-size:11px; color:var(--muted); font-weight:700">🎁 LỢI NHUẬN & HOA HỒNG ĐL</div><div id="resDetailProfitVal" style="font-size:18px; font-weight:800; color:#d97706; margin:3px 0">+0 ₫</div><div id="resDetailCommSub" class="hint" style="font-size:11px">Lãi xuất mã + Hoa hồng tái tục</div></div><div style="background:var(--panel2); border:1px solid var(--border); border-left:3px solid #9333ea; border-radius:8px; padding:10px 12px"><div style="font-size:11px; color:var(--muted); font-weight:700">🔑 CƠ CẤU GÓI ĐÃ XUẤT</div><div id="resDetailPlanCountVal" style="font-size:16px; font-weight:800; color:#9333ea; margin:3px 0">0 key thương mại</div><div id="resDetailPlanBreakdownSub" class="hint" style="font-size:11px">Trọn đời: 0 • 1N: 0 • 3T: 0 • Trial: 0</div></div></div>
+      <div style="overflow-x:auto; margin-top:6px; max-height:390px; overflow-y:auto"><table><thead><tr><th style="width:130px">Thời gian</th><th>Mã License Key</th><th>Khách hàng / SĐT</th><th style="width:125px">Gói & Hạn</th><th style="text-align:right; width:130px">Giá sỉ trừ ví</th><th style="text-align:center; width:110px">Kích hoạt</th></tr></thead><tbody id="resellerLicensesTableBody"><tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px">Đang tải danh sách key...</td></tr></tbody></table></div>
+      <div class="actions" style="margin-top:14px; justify-content:space-between; display:flex; align-items:center; flex-wrap:wrap; gap:8px"><button type="button" class="small ghost" onclick="focusResellerTransactionsFromModal()" style="color:#0284c7">📜 Xem lịch sử biến động ví của đại lý này</button><button type="button" class="ghost" onclick="closeResellerLicensesModal()">Đóng</button></div></div></div>
   <!-- Modal Nạp Tiền / Điều Chỉnh Ví Đại Lý -->
   <div class="modal-mask" id="resellerTopupMask" style="display:none" onclick="if(event.target===this)closeTopupModal()">
     <div class="modal" style="max-width:500px">
@@ -2451,24 +2353,31 @@ function getLicensePackageInfo(r) {
   return { id: "custom", name: "Có thời hạn", badge: isExp ? '<span class="tag off">⛔ Hết hạn</span>' : '<span class="tag" style="background:#64748b; color:#fff">⏳ Có hạn</span>' };
 }
 function rowHtml(r) {
-  const adminTag = isRecordAdmin(r) ? ' <span class="tag admin">👑 Quản trị</span>' : '', pkgInfo = getLicensePackageInfo(r);
+  const adminTag = isRecordAdmin(r) ? '<span class="tag admin">👑 Quản trị</span>' : '', pkgInfo = getLicensePackageInfo(r);
+  const resCode = r.reseller_id ? (((window._resellersList || []).find(x => x.id === r.reseller_id) || {}).reseller_code || "Đại lý") : "";
+  const resTag = r.reseller_id ? '<span class="tag" title="Đại lý của mã">🤝 ' + esc(resCode) + ({ pending: " · ⏳ chờ duyệt", approved: " · ✅", rejected: " · ⛔ bác" }[r.reseller_status] || "") + '</span>' : '';
+  const resApproveBtn = (r.reseller_id && isSuperAdminToan() && !r.issued_by_reseller && r.reseller_status !== "approved") ? '<button type="button" class="small" style="padding:1px 6px; font-size:11px" data-key="' + esc(r.key) + '" onclick="reviewResellerLicense(this, true)">✅ Duyệt</button>' : '';
+  const resRejectBtn = (r.reseller_id && isSuperAdminToan() && !r.issued_by_reseller && r.reseller_status === "pending") ? '<button type="button" class="small ghost danger" style="padding:1px 6px; font-size:11px" data-key="' + esc(r.key) + '" onclick="reviewResellerLicense(this, false)">⛔ Bác</button>' : '';
+  const ownerMeta = adminTag + resTag + resApproveBtn + resRejectBtn;
   const expiryHtml = pkgInfo.id === "lifetime" ? pkgInfo.badge : pkgInfo.badge + '<div class="hint mono" style="margin-top:2px;">' + (r.expires_at ? esc(r.expires_at.slice(0, 10)) : "") + '</div>';
   const trialExtendBtns = r.is_trial
     ? '<button class="ghost small" data-act="extendTrial" data-days="1" title="Gia hạn thêm 1 ngày">+1 ngày</button><button class="ghost small" data-act="extendTrial" data-days="3" title="Gia hạn thêm 3 ngày">+3 ngày</button>' : '';
   const createdStr = r.created_at ? '<div class="hint mono" style="font-size:11px; margin-top:2px;" title="Ngày tạo: ' + esc(r.created_at) + '">🕒 ' + formatIsoTime(r.created_at) + '</div>' : '';
+  const noteHtml = r.note ? '<div class="note-clamp" title="' + esc(r.note) + '">' + esc(r.note) + '</div>' : '<span style="color:var(--muted)">—</span>';
   return '<td class="mono nowrap"><b>' + esc(r.key) + '</b>' + createdStr + '</td>' +
-    '<td><b>' + esc(r.owner_name) + '</b>' + adminTag + (r.reseller_id ? ' <span class="tag" title="Đại lý của mã">🤝 ' + esc(((window._resellersList || []).find(x => x.id === r.reseller_id) || {}).reseller_code || "Đại lý") + ({ pending: " · ⏳ chờ duyệt", approved: " · ✅", rejected: " · ⛔ bác" }[r.reseller_status] || "") + '</span>' : '') + '</td>' +
+    '<td><div class="owner-name">' + esc(r.owner_name) + '</div>' + (ownerMeta ? '<div class="owner-meta">' + ownerMeta + '</div>' : '') + '</td>' +
     '<td class="mono nowrap">' + esc(r.owner_phone) + '</td>' +
     '<td class="nowrap">' + roleBadge(r.role, r.is_trial) + '</td>' +
     '<td class="nowrap">' + formatDeviceCount(r) + '</td>' +
-    '<td>' + formatActivations(r) + '</td>' +
-    '<td class="note-cell">' + (r.note ? esc(r.note) : '<span style="color:var(--muted)">—</span>') + '</td>' +
+    '<td class="nowrap">' + formatActivations(r) + '</td>' +
+    '<td class="note-cell">' + noteHtml + '</td>' +
     '<td class="mono nowrap">' + expiryHtml + '</td>' +
     '<td class="nowrap"><span class="tag ' + (r.active ? "on" : "off") + '">' + (r.active ? "Đang dùng" : "Đã thu hồi") + '</span></td>' +
-    '<td style="min-width:215px"><div class="actions">' + trialExtendBtns +
+    '<td style="min-width:225px"><div class="actions">' + trialExtendBtns +
       '<button class="ghost small" data-act="edit">Sửa</button><button class="ghost small" data-act="devices">Máy (' + (r.devices || []).length + ')</button><button class="ghost small" data-act="test">Kiểm tra</button><button class="ghost small" data-act="toggle">' + (r.active ? "Thu hồi" : "Mở lại") + '</button><button class="danger small" data-act="del">Xoá</button></div></td>';
 }
 function renderTable() {
+  if (typeof renderResellerUsersInlineTable === "function") renderResellerUsersInlineTable();
   const tbody = $("mainTable").querySelector("tbody");
   tbody.innerHTML = "";
   let filtered = window._allRows.slice();
@@ -3835,7 +3744,7 @@ function computeClientSideStats() {
   const resList = window._resellersList || [], totalResSpent = resList.reduce((acc, r) => acc + (typeof getResellerWholesaleSpent === "function" ? getResellerWholesaleSpent(r) : (Number(r.total_wholesale_spent) || 0)), 0);
   if (totalResSpent > resellerOrderRev) { const diffRes = totalResSpent - resellerOrderRev; totalRev += diffRes; totalReal += diffRes; rev30d += Math.min(diffRes, resList.reduce((acc, r) => acc + (Number(r.month_wholesale_spent) || 0), 0)); }
   const icarUnitCost = 2730000, totalIcarCost = (countComboIcar + countIcarDiscount) * icarUnitCost;
-  const netRevenueAfterIcar = Math.max(0, totalReal - totalIcarCost);
+  const netRevenueAfterIcar = totalReal; // dòng 3813 đã trừ 2.730.000đ vốn ICAR khỏi amt, không trừ lần 2!
   const convRate = totalOrders > 0 ? ((paidOrders / totalOrders) * 100).toFixed(1) : 0;
   let carTotal = 0, carActive = 0, carLife = 0, carYear = 0, carExp = 0, carRev = 0;
   let saleTotal = 0, saleActive = 0, saleExp = 0, saleRev = 0;
@@ -3912,23 +3821,7 @@ function computeClientSideStats() {
 function renderAnalyticsUI(stats) {
   if (!stats) return;
   const s = stats.sales || {}, lic = stats.licenses || {}, dev = stats.devices || {}, expList = stats.expiring_soon_list || [];
-  // 1. TOP STAT RIBBON
-  if ($("topRevTotal")) $("topRevTotal").textContent = formatVndNumber(s.total_revenue || 0);
-  if ($("topRevToday")) $("topRevToday").textContent = formatVndNumber(s.revenue_today || 0);
-  if ($("topRev7d")) $("topRev7d").textContent = formatVndNumber(s.revenue_last_7d || 0);
-  if ($("topPaidCount")) $("topPaidCount").textContent = (s.unique_paid_customers || 0) + " khách";
-  if ($("topPaidOrders")) $("topPaidOrders").textContent = (s.paid_orders || 0) + " đơn";
-  if ($("topLocksCount")) $("topLocksCount").textContent = (s.price_locks_count || 0) + " khách";
-  if ($("topCarCount")) $("topCarCount").textContent = (lic.car_total || 0) + " mã";
-  if ($("topCarActive")) $("topCarActive").textContent = (lic.car_active || 0);
-  if ($("topCarLife")) $("topCarLife").textContent = (lic.car_lifetime || 0);
-  if ($("topPcCount")) $("topPcCount").textContent = (lic.pc_total || 0) + " mã";
-  if ($("topPcActive")) $("topPcActive").textContent = (lic.pc_active || 0);
-  if ($("topPcExp")) $("topPcExp").textContent = (lic.pc_expired || 0);
-  if ($("topDevCount")) $("topDevCount").textContent = (dev.total_devices || 0) + " máy";
-  if ($("topDev7d")) $("topDev7d").textContent = (dev.active_7d || 0) + " active 7d";
-  if ($("topDevBreakdown")) $("topDevBreakdown").textContent = (dev.car_devices || 0) + " xe, " + (dev.pc_devices || 0) + " PC";
-  // 2. TAB ANALYTICS CONTENT
+  // TAB ANALYTICS CONTENT (đã gộp toàn bộ KPI, ẩn topStatRibbon)
   if ($("anRevTotal")) $("anRevTotal").textContent = formatVndNumber(s.total_revenue || 0);
   if ($("anPaidOrdersCount")) $("anPaidOrdersCount").textContent = (s.paid_orders || 0);
   if ($("anRevLifetime")) $("anRevLifetime").textContent = formatVndNumber(s.lifetime_revenue || 0);
@@ -3996,6 +3889,10 @@ function renderAnalyticsUI(stats) {
   if ($("anBarCar")) $("anBarCar").style.width = (hasUsers ? pctCar : 50) + "%";
   if ($("anBarPc")) $("anBarPc").style.width = (hasUsers ? pctPc : 50) + "%";
   // Thiết bị
+  if ($("anTopDevTotal")) $("anTopDevTotal").textContent = (dev.total_devices || 0) + " máy";
+  if ($("anTopDev7d")) $("anTopDev7d").textContent = (dev.active_7d || 0) + " active 7d";
+  if ($("anTopDevBreakdown")) $("anTopDevBreakdown").textContent = (dev.car_devices || 0) + " xe, " + (dev.pc_devices || 0) + " PC";
+  if ($("anDevTotal")) $("anDevTotal").textContent = (dev.total_devices || 0) + " máy";
   if ($("anDevCars")) $("anDevCars").textContent = (dev.car_devices || 0);
   if ($("anDevPcs")) $("anDevPcs").textContent = (dev.pc_devices || 0);
   if ($("anDevActive24h")) $("anDevActive24h").textContent = (dev.active_24h || 0);
@@ -4677,7 +4574,7 @@ async function loadSalesData() {
     else { try { const local = localStorage.getItem("geely_profit_sharing"); if (local) window._profitSharingData = JSON.parse(local); } catch (e) {} }
     if (!window._profitSharingData) window._profitSharingData = { toan_received: 0, general_note: "", expenses: [] };
     if (!Array.isArray(window._profitSharingData.expenses)) window._profitSharingData.expenses = [];
-    renderSalesOrdersTable(); renderPriceLocksTable(); renderSalesLogsTable(); loadAnalytics(); showMsg(orderMsg, "", "");
+    renderSalesOrdersTable(); renderPriceLocksTable(); renderSalesLogsTable(); loadAnalytics(); if (typeof loadSplit6040Dashboard === "function") loadSplit6040Dashboard(); showMsg(orderMsg, "", "");
   } catch (err) {
     showMsg(orderMsg, "err", "Lỗi tải dữ liệu bán hàng: " + err.message);
   }
@@ -4780,9 +4677,9 @@ function renderSalesOrdersTable() {
     const tr = document.createElement("tr");
     const displayAmount = Number(o.amount || o.final_amount) || 0, d = o.paid_at ? new Date(o.paid_at) : new Date(o.created_at);
     const isAppleOutlay = (displayAmount === 2400000 || displayAmount === 2299000 || (o.note && o.note.toLowerCase().includes("apple"))) && ((d >= new Date("2026-09-11") && d <= new Date("2026-09-14")) || (o.note && o.note.toLowerCase().includes("apple")));
-    let statusBadge = isAppleOutlay ? '<span class="tag admin" style="background:#fef3c7; color:#92400e; font-weight:700">🧾 Toàn ứng Apple (Đã chuyển Chi phí)</span>' : (o.status === "pending" ? '<span class="tag admin">⏳ Chờ thanh toán</span>' : (o.status === "paid" ? '<span class="tag on">🟢 Đã thanh toán</span>' : (o.status === "payment_mismatch" ? '<span class="tag prereq">⚠️ Lệch tiền</span>' : (o.status === "expired" ? '<span class="tag hidden">⚪ Hết hạn</span>' : (o.status === "refunded" ? '<span class="tag off">🔴 Đã hoàn tiền</span>' : '<span class="tag off">⚪ Đã huỷ</span>')))));
+    let statusBadge = isAppleOutlay ? '<span class="tag admin" style="background:#fef3c7; color:#92400e; font-weight:700">🧾 Toàn ứng Apple (Đã chuyển Chi phí)</span>' : (o.status === "pending" ? '<span class="tag admin">⏳ Chờ thanh toán</span>' : (o.status === "paid" ? '<span class="tag on">🟢 Đã thanh toán</span>' : (o.status === "provisional_unlocked" ? '<span class="tag admin">⏱️ Dùng tạm 24h</span>' : (o.status === "provisional_revoked" ? '<span class="tag off">🚫 Thu hồi tạm</span>' : (o.status === "superseded" ? '<span class="tag hidden">🔁 Đã thay đơn mới</span>' : (o.status === "refund_pending_payout" ? '<span class="tag prereq">⏳ Chờ chi hoàn</span>' : (o.status === "payment_mismatch" ? '<span class="tag prereq">⚠️ Lệch tiền</span>' : (o.status === "expired" ? '<span class="tag hidden">⚪ Hết hạn</span>' : (o.status === "refunded" ? '<span class="tag off">🔴 Đã hoàn tiền</span>' : '<span class="tag off">⚪ Đã huỷ</span>')))))))));
     const planBadge = o.plan_id === "quarter" ? '<span class="tag" style="background:rgba(168,85,247,0.15);color:#a855f7;border:1px solid rgba(168,85,247,0.3)">⚡ 3 Tháng</span>' : (o.plan_id === "yearly" ? '<span class="tag phone">12 Tháng</span>' : (o.plan_id === "combo_icar" ? '<span class="tag" style="background:rgba(245,158,11,0.15);color:#d97706;border:1px solid rgba(245,158,11,0.3)">🎁 Combo ICAR</span>' : (o.plan_id === "icar_discount" ? '<span class="tag" style="background:rgba(16,185,129,0.15);color:#059669;border:1px solid rgba(16,185,129,0.3)">🏷️ Giảm ICAR</span>' : '<span class="tag car">Trọn đời</span>')));
-    let actionsHtml = (o.status === "pending" || o.status === "payment_mismatch") ? '<button class="small" data-order-id="' + esc(o.id) + '" data-order-code="' + esc(o.order_code) + '" onclick="confirmOrder(this.dataset.orderId, this.dataset.orderCode, this)">✅ Duyệt</button> <button class="ghost small danger" data-order-id="' + esc(o.id) + '" data-order-code="' + esc(o.order_code) + '" onclick="cancelOrder(this.dataset.orderId, this.dataset.orderCode, this)">❌ Huỷ</button>' : '<span style="color:var(--muted)">-</span>';
+    let actionsHtml = (o.status === "pending" || o.status === "payment_mismatch") ? '<button class="small" data-order-id="' + esc(o.id) + '" data-order-code="' + esc(o.order_code) + '" onclick="confirmOrder(this.dataset.orderId, this.dataset.orderCode, this)">✅ Duyệt</button> <button class="ghost small danger" data-order-id="' + esc(o.id) + '" data-order-code="' + esc(o.order_code) + '" onclick="cancelOrder(this.dataset.orderId, this.dataset.orderCode, this)">❌ Huỷ</button>' : (o.status === "provisional_unlocked" ? '<button class="small" onclick="confirmSplitOrderNow(\'' + esc(o.id) + '\')">✅ Chốt nhận tiền</button> <button class="ghost small danger" onclick="revokeSplitProvisional(\'' + esc(o.id) + '\')">🚫 Thu hồi tạm</button>' : '<span style="color:var(--muted)">-</span>');
     const delBtn = isSuperAdminToan() ? '<button class="ghost small danger" onclick="deleteSalesOrder(\'' + esc(o.id) + '\', \'' + esc(o.order_code || '') + '\', \'' + esc(o.license_key || '') + '\')" title="Xoá đơn hàng khỏi bảng">🗑️ Xoá</button>' : '';
     if (delBtn) actionsHtml = actionsHtml === '<span style="color:var(--muted)">-</span>' ? delBtn : actionsHtml + ' ' + delBtn;
     const mismatchNotice = (o.status === "payment_mismatch" && o.metadata && o.metadata.actual_amount) ? '<div class="hint mono" style="color:var(--warn); font-size:11px">Nhận: ' + formatVndNumber(o.metadata.actual_amount) + '</div>' : '';
@@ -4933,38 +4830,44 @@ async function executeSaveSalesPrices() {
   }
 }
 async function saveSalesBankInfo() {
-  const btn = $("btnSaveSalesBank");
-  btn.disabled = true;
-  try {
-    const bank = {
-      bank_bin: $("salesBankBin").value.trim(),
-      bank_name: $("salesBankName").value.trim(),
-      bank_account: $("salesBankAccount").value.trim(),
-      bank_account_name: $("salesBankAccountName").value.trim().toUpperCase(),
-    };
-    // QR của mọi đơn hàng lấy tài khoản từ đây: thiếu ô nào thì không lưu, không tự điền giá trị đoán.
-    if (Object.values(bank).some(v => !v)) {
-      showMsg($("salesBankSaveMsg"), "err", "Điền đủ mã BIN, tên ngân hàng, số tài khoản và tên chủ tài khoản trước khi lưu.");
-      return;
-    }
-    const settingsPayload = {
-      ...bank,
-      reconciliation_mode: $("salesReconMode").value,
-      webhook_provider: $("salesWebhookProvider").value,
-      admin_note: "Cập nhật tài khoản nhận tiền / đối soát"
-    };
-    await api("/rest/v1/rpc/admin_save_sales_settings", {
-      method: "POST",
-      body: JSON.stringify({ p_settings: settingsPayload, p_admin_by: getAdminIdentity() })
-    });
-    showMsg($("salesBankSaveMsg"), "ok", "✅ Đã lưu thông tin tài khoản nhận tiền thành công!");
-    await loadSalesData();
-  } catch (err) {
-    showMsg($("salesBankSaveMsg"), "err", "Lỗi lưu tài khoản: " + err.message);
-  } finally {
-    btn.disabled = false;
-  }
+  const btn = $("btnSaveSalesBank"); btn.disabled = true;
+  try { const bank = { bank_bin: $("salesBankBin").value.trim(), bank_name: $("salesBankName").value.trim(), bank_account: $("salesBankAccount").value.trim(), bank_account_name: $("salesBankAccountName").value.trim().toUpperCase() }; if (Object.values(bank).some(v => !v)) { showMsg($("salesBankSaveMsg"), "err", "Điền đủ mã BIN, tên ngân hàng, số tài khoản và tên chủ tài khoản trước khi lưu."); return; } await api("/rest/v1/rpc/admin_save_sales_settings", { method: "POST", body: JSON.stringify({ p_settings: { reconciliation_mode: $("salesReconMode").value, webhook_provider: $("salesWebhookProvider").value, admin_note: "Cập nhật chế độ đối soát" }, p_admin_by: getAdminIdentity() }) }); showMsg($("salesBankSaveMsg"), "ok", "✅ Đã lưu chế độ đối soát!"); await loadSalesData(); } catch (err) { showMsg($("salesBankSaveMsg"), "err", "Lỗi lưu: " + err.message); } finally { btn.disabled = false; }
 }
+window._splitDashboard = null;
+const isSplitDemo = () => new URLSearchParams(window.location.search).get("demo") === "1";
+async function loadSplit6040Dashboard() {
+  if (isSplitDemo()) { if ($("splitRoutingStatusTag")) { $("splitRoutingStatusTag").textContent = "🧪 Chế độ DEMO"; $("splitRoutingStatusTag").className = "tag admin"; } return; }
+  try {
+    const res = await api("/rest/v1/rpc/admin_get_split_dashboard", { method: "POST", body: "{}" }), d = await res.json(); if (!d || !d.success) return; window._splitDashboard = d;
+    const myP = d.my_partner || null, isOwn = Boolean(d.is_owner), f = d.finance_settings || {}, pos = d.cash_position || {}, accs = Array.isArray(d.bank_accounts) ? d.bank_accounts : [], accT = accs.find(x => x.partner_code === "toan"), accD = accs.find(x => x.partner_code === "dat");
+    if ($("splitMyPartnerBadge")) $("splitMyPartnerBadge").textContent = myP === "toan" ? "👑 Phiên TOÀN (Chỉ sửa TK Toàn + Duyệt ĐL/Sale)" : (myP === "dat" ? "💼 Phiên ĐẠT (Chỉ sửa TK Đạt)" : "🔐 Duyệt 1 chạm Telegram");
+    if (accT) { if ($("splitToanBankBin")) $("splitToanBankBin").value = accT.bank_bin || ""; if ($("splitToanBankName")) $("splitToanBankName").value = accT.bank_name || ""; if ($("splitToanBankAcc")) $("splitToanBankAcc").value = accT.account_number || ""; if ($("splitToanBankOwner")) $("splitToanBankOwner").value = accT.account_name || ""; if ($("splitToanRoutingActive")) $("splitToanRoutingActive").checked = accT.is_active_for_routing !== false; }
+    if (accD) { if ($("salesBankBin")) $("salesBankBin").value = accD.bank_bin || ""; if ($("salesBankName")) $("salesBankName").value = accD.bank_name || ""; if ($("salesBankAccount")) $("salesBankAccount").value = accD.account_number || ""; if ($("salesBankAccountName")) $("salesBankAccountName").value = accD.account_name || ""; if ($("splitDatRoutingActive")) $("splitDatRoutingActive").checked = accD.is_active_for_routing !== false; }
+    ["splitToanBankBin","splitToanBankName","splitToanBankAcc","splitToanBankOwner","splitToanRoutingActive","btnSaveSplitBankToan"].forEach(id => { if ($(id)) $(id).disabled = (myP !== "toan"); });
+    ["salesBankBin","salesBankName","salesBankAccount","salesBankAccountName","splitDatRoutingActive","btnSaveSplitBankDat"].forEach(id => { if ($(id)) $(id).disabled = (myP !== "dat"); });
+    if ($("splitToanLockHint")) $("splitToanLockHint").textContent = myP === "toan" ? "✏️ Bạn đang mở khoá sửa ô này" : "🔒 Chỉ xem (khoá cứng cho Toàn)"; if ($("splitDatLockHint")) $("splitDatLockHint").textContent = myP === "dat" ? "✏️ Bạn đang mở khoá sửa ô này" : "🔒 Chỉ xem (khoá cứng cho Đạt)"; if ($("btnAddSaleAgent")) $("btnAddSaleAgent").style.display = isOwn ? "" : "none";
+    if ($("splitRoutingStatusTag")) { $("splitRoutingStatusTag").textContent = f.split_routing_enabled ? "🟢 Đang bật xoay QR 60:40" : "⏸️ Chưa bật xoay QR (dồn Đạt)"; $("splitRoutingStatusTag").className = "tag " + (f.split_routing_enabled ? "on" : "admin"); }
+    if ($("splitNetHeldToan")) $("splitNetHeldToan").textContent = formatVndNumber(Number(pos.net_held_toan) || 0); if ($("splitEntitledToanHint")) $("splitEntitledToanHint").textContent = `Được hưởng ${Number(pos.toan_share_percent || 60)}%: ${formatVndNumber(Number(pos.entitled_toan) || 0)} • Thu gộp: ${formatVndNumber(Number(pos.gross_in_toan) || 0)}`;
+    if ($("splitNetHeldDat")) $("splitNetHeldDat").textContent = formatVndNumber(Number(pos.net_held_dat) || 0); if ($("splitEntitledDatHint")) $("splitEntitledDatHint").textContent = `Được hưởng 40% + Quỹ giữ hộ: ${formatVndNumber(Number(pos.entitled_dat) || 0)} • Vốn ICAR: ${formatVndNumber(Number(pos.total_icar_cogs) || 0)}`;
+    const cust = (Number(pos.reseller_wallet_liability) || 0) + (Number(pos.sale_commission_payable) || 0), dT = Number(pos.delta_toan) || 0, provs = Array.isArray(d.provisional_orders) ? d.provisional_orders : [], pBan = $("splitProvisionalBanner"), attrs = Array.isArray(d.pending_attributions) ? d.pending_attributions : [], aEl = $("splitPendingAttributionsList"), apps = Array.isArray(d.pending_approvals) ? d.pending_approvals : [], apEl = $("splitPendingApprovalsList"), led = Array.isArray(d.recent_ledger) ? d.recent_ledger.slice(0, 15) : [], lBody = $("splitRecentLedgerBody");
+    if ($("splitCustodialFund")) $("splitCustodialFund").textContent = formatVndNumber(cust); if ($("splitDeltaSummary")) $("splitDeltaSummary").textContent = (dT < 0 ? `Đạt đang cầm dư của Toàn: ${formatVndNumber(Math.abs(dT))}` : (dT > 0 ? `Toàn đang cầm dư của Đạt: ${formatVndNumber(dT)}` : "Cân bằng 0 ₫")) + ` • Buffer Đạt: ${formatVndNumber(Number(f.buffer_dat) || 0)}`;
+    if (pBan) { if (!provs.length) pBan.style.display = "none"; else { pBan.style.display = ""; pBan.innerHTML = `<b>⏱️ Có ${provs.length} đơn đang DÙNG TẠM 24H chờ chủ TK xác nhận tiền:</b> ` + provs.map(o => `<div style="margin-top:4px; display:flex; gap:8px; align-items:center; flex-wrap:wrap"><code>${esc(o.order_code)}</code> • ${esc(o.owner_name || "")} • <b>${formatVndNumber(Number(o.amount) || 0)}</b> • TK nhận: <b>${esc(String(o.routed_partner || "dat").toUpperCase())}</b> ${myP === (o.routed_partner || "dat") ? `<button class="small" onclick="confirmSplitOrderNow('${esc(o.id)}')">✅ Chốt nhận tiền</button>` : ""} <button class="ghost small danger" onclick="revokeSplitProvisional('${esc(o.id)}')">🚫 Thu hồi tạm</button></div>`).join(""); } }
+    if (aEl) aEl.innerHTML = !attrs.length ? "Chưa có yêu cầu chờ Toàn duyệt." : attrs.map(r => `<div style="border-top:1px dashed var(--border); padding:6px 0"><b>${esc(r.source_type)}</b> • Đơn <code>${esc(r.order_code || r.license_key || "")}</code> • ${esc(r.proof_note || "")} ${r.proof_image_url && /^https?:\/\//i.test(r.proof_image_url) ? `<a href="${esc(r.proof_image_url)}" target="_blank" rel="noopener noreferrer">[Xem ảnh]</a>` : ""}${isOwn ? ` <button class="small" onclick="reviewSplitAttribution('${esc(r.id)}','approved')">✅ Duyệt</button> <button class="ghost small danger" onclick="reviewSplitAttribution('${esc(r.id)}','rejected')">❌ Bác</button>` : " <i>(Chờ Toàn duyệt)</i>"}</div>`).join("");
+    if ($("splitPendingApprovalsCount")) $("splitPendingApprovalsCount").textContent = apps.length + " phiếu"; if (apEl) apEl.innerHTML = !apps.length ? "Không có phiếu chờ duyệt 2 chiều." : apps.map(a => `<div style="border-top:1px dashed var(--border); padding:6px 0"><b>${esc(a.proposal_type)}</b> (${esc(String(a.proposed_by || "").toUpperCase())} đề xuất): ${esc(a.note || "")} <div class="mono hint" style="margin:2px 0; font-size:11px; word-break:break-all">${esc(JSON.stringify(a.payload || {}))}</div>${a.required_approver === myP ? `<button class="small" onclick="reviewSplitFinanceApproval('${esc(a.id)}',true)">✅ Đồng ý</button> <button class="ghost small danger" onclick="reviewSplitFinanceApproval('${esc(a.id)}',false)">❌ Từ chối</button>` : `<i>(Chờ ${esc(String(a.required_approver || "").toUpperCase())} duyệt)</i>`}</div>`).join("");
+    if (lBody) lBody.innerHTML = !led.length ? '<tr><td colspan="8" class="hint" style="text-align:center">Chưa có bút toán sổ cái.</td></tr>' : led.map(x => `<tr><td>${esc(new Date(x.created_at).toLocaleString("vi-VN"))}</td><td><code>${esc(x.event_type)}</code></td><td>${esc((x.paid_partner || "-").toUpperCase())}</td><td class="mono" style="text-align:right">${formatVndNumber(Number(x.delta_cash_toan) || 0)}</td><td class="mono" style="text-align:right">${formatVndNumber(Number(x.delta_cash_dat) || 0)}</td><td class="mono" style="text-align:right">${formatVndNumber(Number(x.delta_profit) || 0)}</td><td class="mono" style="text-align:right">${formatVndNumber((Number(x.delta_reseller_liability) || 0) + (Number(x.delta_sale_payable) || 0))}</td><td>${esc(x.note || "")}</td></tr>`).join("");
+  } catch (e) { console.warn("loadSplit6040Dashboard:", e); }
+}
+async function saveMyPartnerBankAccount(partner) { if (isSplitDemo()) return alert("Chế độ DEMO không lưu STK thật."); const isT = partner === "toan", btn = $(isT ? "btnSaveSplitBankToan" : "btnSaveSplitBankDat"), msg = $(isT ? "splitToanBankMsg" : "splitDatBankMsg"); btn.disabled = true; try { const res = await api("/rest/v1/rpc/admin_save_my_bank_account", { method: "POST", body: JSON.stringify({ p_bank_bin: $(isT ? "splitToanBankBin" : "salesBankBin").value.trim(), p_bank_name: $(isT ? "splitToanBankName" : "salesBankName").value.trim(), p_account_number: $(isT ? "splitToanBankAcc" : "salesBankAccount").value.trim(), p_account_name: $(isT ? "splitToanBankOwner" : "salesBankAccountName").value.trim().toUpperCase(), p_is_active_for_routing: $(isT ? "splitToanRoutingActive" : "splitDatRoutingActive").checked }) }), data = await res.json(); if (!data || !data.success) throw new Error((data && data.message) || (data && data.reason) || "Không lưu được"); showMsg(msg, "ok", "✅ Đã lưu TK " + (isT ? "Toàn" : "Đạt") + " & gửi thông báo Telegram!"); await loadSplit6040Dashboard(); } catch (e) { showMsg(msg, "err", "❌ " + e.message); } finally { btn.disabled = false; } }
+async function proposeToggleSplitRouting() { if (isSplitDemo()) return alert("Chế độ DEMO không gửi phiếu thật."); try { const f = (window._splitDashboard && window._splitDashboard.finance_settings) || {}, nextOn = confirm("Bấm OK để đề xuất BẬT xoay QR 60:40 (Cancel = TẮT xoay QR):"), bufStr = prompt("Mức Quỹ đệm lưu động cho Đạt (BUFFER_DAT, VND):", String(f.buffer_dat || 0)); if (bufStr === null) return; const res = await api("/rest/v1/rpc/admin_propose_finance_action", { method: "POST", body: JSON.stringify({ p_proposal_type: "finance_settings", p_payload: { split_routing_enabled: nextOn, buffer_dat: Math.max(0, parseInt(bufStr.replace(/\D/g, ""), 10) || 0) }, p_note: (nextOn ? "Bật" : "Tắt") + " xoay QR 60:40, BUFFER_DAT=" + bufStr }) }), d = await res.json(); alert(d && d.success ? "✅ Đã gửi yêu cầu duyệt 2 chiều tới đối tác trên Telegram!" : ("❌ " + ((d && (d.message || d.reason)) || "Lỗi"))); await loadSplit6040Dashboard(); } catch (e) { alert("❌ " + e.message); } }
+async function proposeInternalSettlement() { if (isSplitDemo()) return alert("Chế độ DEMO không gửi phiếu thật."); try { const amtStr = prompt("Số tiền chuyển khoản quyết toán giữa Toàn & Đạt (VND):"); if (amtStr === null || !amtStr.trim()) return; const amt = parseInt(amtStr.replace(/\D/g, ""), 10) || 0; if (amt <= 0) return alert("Số tiền không hợp lệ"); const note = prompt("Ghi chú / link ảnh bill chuyển khoản:", "Quyết toán 60:40"); if (note === null) return; const myP = (window._splitDashboard && window._splitDashboard.my_partner) || "dat", res = await api("/rest/v1/rpc/admin_propose_finance_action", { method: "POST", body: JSON.stringify({ p_proposal_type: "internal_settlement", p_payload: { amount: amt, from_partner: myP }, p_note: note }) }), d = await res.json(); alert(d && d.success ? "✅ Đã gửi phiếu quyết toán chờ người nhận xác nhận 1 chạm!" : ("❌ " + ((d && (d.message || d.reason)) || "Lỗi"))); await loadSplit6040Dashboard(); } catch (e) { alert("❌ " + e.message); } }
+async function proposeSplitExpense() { if (isSplitDemo()) return alert("Chế độ DEMO không gửi phiếu thật."); try { const title = prompt("Tên khoản chi phí chung (VD: Server, Apple Dev, Ads):"); if (title === null || !title.trim()) return; const amtStr = prompt("Số tiền đã chi (VND):"); if (amtStr === null || !amtStr.trim()) return; const amt = parseInt(amtStr.replace(/\D/g, ""), 10) || 0; if (amt <= 0) return alert("Số tiền không hợp lệ"); const myP = (window._splitDashboard && window._splitDashboard.my_partner) || "dat", res = await api("/rest/v1/rpc/admin_propose_finance_action", { method: "POST", body: JSON.stringify({ p_proposal_type: "expense", p_payload: { title: title.trim(), amount: amt, paid_by: myP }, p_note: title.trim() }) }), d = await res.json(); alert(d && d.success ? "✅ Đã gửi phiếu chi phí chung chờ đối phương duyệt!" : ("❌ " + ((d && (d.message || d.reason)) || "Lỗi"))); await loadSplit6040Dashboard(); } catch (e) { alert("❌ " + e.message); } }
+async function proposeOpeningBalanceT0() { if (isSplitDemo()) return alert("Chế độ DEMO không gửi phiếu thật."); try { const p1 = prompt("Công nợ lệch ban đầu phía Đạt còn nợ Toàn (nhập số dương nếu Đạt nợ Toàn, 0 nếu đã tất toán sạch):", "0"); if (p1 === null) return; const p2 = prompt("Tổng số dư ví Đại lý tại T0 Đạt đang giữ hộ (VND):", "0"); if (p2 === null) return; const p3 = prompt("Hoa hồng Sale tồn đọng tại T0 Đạt chưa chi (VND):", "0"); if (p3 === null) return; const dToan = parseInt(p1.replace(/[^0-9-]/g, ""), 10) || 0, resLiab = Math.max(0, parseInt(p2.replace(/\D/g, ""), 10) || 0), salePay = Math.max(0, parseInt(p3.replace(/\D/g, ""), 10) || 0); const res = await api("/rest/v1/rpc/admin_propose_finance_action", { method: "POST", body: JSON.stringify({ p_proposal_type: "opening_balance", p_payload: { delta_cash_toan: -dToan, delta_cash_dat: dToan + resLiab + salePay, delta_profit: 0, delta_reseller_liability: resLiab, delta_sale_payable: salePay, enable_split_routing: true }, p_note: "Chốt số dư đầu kỳ T0" }) }), d = await res.json(); alert(d && d.success ? "✅ Đã gửi phiếu Chốt số dư T0 chờ đối phương duyệt!" : ("❌ " + ((d && (d.message || d.reason)) || "Lỗi"))); await loadSplit6040Dashboard(); } catch (e) { alert("❌ " + e.message); } }
+async function reviewSplitFinanceApproval(id, approve) { if (isSplitDemo()) return alert("Chế độ DEMO."); try { const res = await api("/rest/v1/rpc/admin_review_finance_approval", { method: "POST", body: JSON.stringify({ p_approval_id: id, p_approve: approve, p_note: approve ? "Duyệt trên Admin" : "Từ chối trên Admin" }) }), d = await res.json(); alert(d && d.success ? "✅ Đã cập nhật phiếu!" : ("❌ " + ((d && (d.message || d.reason)) || "Lỗi"))); await loadSplit6040Dashboard(); } catch (e) { alert("❌ " + e.message); } }
+async function openSubmitAttributionPrompt() { if (isSplitDemo()) return alert("Chế độ DEMO."); try { const code = prompt("Nhập mã đơn hàng (EX2-XXXX) cần gắn Đại lý / Sale:"); if (!code) return; const ord = ((window._salesData && window._salesData.orders) || []).find(o => String(o.order_code || "").toUpperCase() === code.trim().toUpperCase()); if (!ord) return alert("Không tìm thấy đơn " + code); const src = prompt("Loại nguồn ('reseller', 'sale', hoặc 'convert_to_sale_free'):", "reseller"); if (!src) return; let resId = null, saleId = null; if (src === "reseller") { const rCode = prompt("Nhập mã Đại lý (VD: DL8899):"), rv = (window._resellersList || []).find(x => String(x.reseller_code || "").toUpperCase() === String(rCode || "").trim().toUpperCase()); if (!rv) return alert("Không thấy mã đại lý"); resId = rv.id; } if (src === "sale") { const sCode = prompt("Nhập mã Nhân viên Sale (VD: SALE01):"), sv = ((window._splitDashboard && window._splitDashboard.sales_agents) || []).find(x => String(x.sale_code || "").toUpperCase() === String(sCode || "").trim().toUpperCase()); if (!sv) return alert("Không thấy mã Sale"); saleId = sv.id; } const proof = prompt("Ghi chú bằng chứng khách thuộc Đại lý/Sale này *:"); if (!proof) return; const img = prompt("Link ảnh chứng minh https://... (tùy chọn):", ""); if (img === null) return; const res = await api("/rest/v1/rpc/admin_submit_attribution_request", { method: "POST", body: JSON.stringify({ p_order_id: ord.id, p_license_key: ord.license_key || "", p_source_type: src, p_reseller_id: resId, p_sale_agent_id: saleId, p_proof_note: proof, p_proof_image_url: img.trim() }) }), d = await res.json(); alert(d && d.success ? "✅ Đã gửi yêu cầu kèm bằng chứng sang Telegram của Toàn!" : ("❌ " + ((d && (d.message || d.reason)) || "Lỗi"))); await loadSplit6040Dashboard(); } catch (e) { alert("❌ " + e.message); } }
+async function reviewSplitAttribution(reqId, decision) { if (isSplitDemo()) return alert("Chế độ DEMO."); try { const res = await api("/rest/v1/rpc/admin_review_attribution", { method: "POST", body: JSON.stringify({ p_request_id: reqId, p_decision: decision, p_note: "Toàn duyệt trên Admin" }) }), d = await res.json(); alert(d && d.success ? "✅ Đã xử lý yêu cầu!" : ("❌ " + ((d && (d.message || d.reason)) || "Lỗi"))); await loadSplit6040Dashboard(); } catch (e) { alert("❌ " + e.message); } }
+async function openUpsertSaleAgentPrompt() { if (isSplitDemo()) return alert("Chế độ DEMO."); try { const code = prompt("Mã Nhân viên Sale (VD: SALE01):"); if (!code) return; const name = prompt("Họ tên Nhân viên Sale:"); if (!name) return; const phone = prompt("Số điện thoại Nhân viên Sale:"); if (!phone) return; const rLifeStr = prompt("% hoa hồng gói Trọn đời (0-70):", "15"); if (rLifeStr === null) return; const rYearStr = prompt("% hoa hồng gói 1 Năm (0-70):", "20"); if (rYearStr === null) return; const res = await api("/rest/v1/rpc/admin_upsert_sale_agent", { method: "POST", body: JSON.stringify({ p_sale_code: code, p_full_name: name, p_phone: phone, p_commission_rate_lifetime: parseInt(rLifeStr, 10) || 15, p_commission_rate_yearly: parseInt(rYearStr, 10) || 20 }) }), d = await res.json(); alert(d && d.success ? "✅ Đã lưu Nhân viên Sale " + d.sale_code : ("❌ " + ((d && (d.message || d.reason)) || "Lỗi"))); await loadSplit6040Dashboard(); } catch (e) { alert("❌ " + e.message); } }
+async function confirmSplitOrderNow(orderId) { if (isSplitDemo()) return alert("Chế độ DEMO."); if (!confirm("Xác nhận tiền ĐÃ VÀO tài khoản của chính bạn và chốt nâng cấp mã?")) return; try { const res = await api("/rest/v1/rpc/admin_confirm_order", { method: "POST", body: JSON.stringify({ p_order_id: orderId, p_note: "Chốt nhận tiền từ đơn tạm 24h" }) }), d = await res.json(); alert(d && d.success ? "✅ Đã chốt nhận tiền & nâng cấp mã thành công!" : ("❌ " + ((d && (d.message || d.reason)) || "Lỗi"))); await loadSalesData(); } catch (e) { alert("❌ " + e.message); } }
+async function revokeSplitProvisional(orderId) { if (isSplitDemo()) return alert("Chế độ DEMO."); if (!confirm("Thu hồi & khoá mã tạm 24h này?")) return; try { const res = await api("/rest/v1/rpc/admin_revoke_provisional_order", { method: "POST", body: JSON.stringify({ p_order_id: orderId }) }), d = await res.json(); alert(d && d.success ? "✅ Đã thu hồi mã tạm!" : ("❌ " + ((d && (d.message || d.reason)) || "Lỗi"))); await loadSalesData(); } catch (e) { alert("❌ " + e.message); } }
 // ==================== TELEGRAM BOT CONFIG & CHAT ID LIST ====================
 // 🔴 01/09/2026 — GỠ TOKEN NHÚNG CỨNG.
 //
@@ -5357,6 +5260,7 @@ async function confirmOrder(orderId, orderCode, btnEl) {
       body: JSON.stringify({ p_order_id: orderId, p_admin_by: adminName, p_note: "Xác nhận thủ công" })
     });
     const data = await res.json();
+    if (!data || !data.success) throw new Error((data && (data.message || data.reason)) || "Không duyệt được đơn");
     alert("🎉 Đã duyệt đơn thành công!\nMã license đã cấp: " + data.license_key + "\nXe sẽ tự động kích hoạt và vào app.");
     await loadSalesData();
     loadKeys();
@@ -5398,11 +5302,13 @@ async function refundOrder(orderId, orderCode, licKey, btnEl) {
   if (btnEl) btnEl.disabled = true;
   const adminName = getAdminIdentity();
   try {
-    await api("/rest/v1/rpc/admin_refund_order", {
+    const res = await api("/rest/v1/rpc/admin_refund_order_v2", {
       method: "POST",
-      body: JSON.stringify({ p_order_id: orderId, p_admin_by: adminName, p_reason: reason })
+      body: JSON.stringify({ p_order_id: orderId, p_refund_by_partner: null, p_hardware_returned: true, p_reason: reason })
     });
-    alert("Đã thu hồi mã license và hoàn tất ghi nhận hoàn tiền.");
+    const data = await res.json();
+    if (!data || !data.success) throw new Error((data && (data.message || data.reason)) || "Không hoàn được đơn");
+    alert("Đã thu hồi mã license và hoàn tất ghi nhận hoàn tiền trên sổ cái 60:40.");
     await loadSalesData();
     loadKeys();
   } catch (err) {
@@ -6959,6 +6865,7 @@ function populateTransResellerFilterDropdown() {
   if ([...sel.options].some(o => o.value === currentVal)) sel.value = currentVal;
 }
 function filterResellerTransactions() {
+  if (typeof renderResellerUsersInlineTable === "function") renderResellerUsersInlineTable();
   const resellerCode = ($("fltTransResellerSelect") ? $("fltTransResellerSelect").value : "all");
   const typeFilter = ($("fltTransTypeSelect") ? $("fltTransTypeSelect").value : "all");
   const q = ($("fltTransSearchInput") ? $("fltTransSearchInput").value : "").trim().toLowerCase();
@@ -7082,11 +6989,11 @@ function renderResellersTable(list) {
       '<div style="margin-top:4px"><button type="button" class="small ghost" style="padding:1px 6px; font-size:11px; color:#2563eb" onclick="openResetPinModal(\'' + esc(r.id) + '\')" title="Đặt lại mã PIN mới cho thợ">🔄 Đổi PIN</button></div>' + pinLockHtml + '</td>' +
       '<td><div>Trọn đời: <b>' + discLifetime + '</b></div><div class="hint">1N/3T: <b>' + discYearly + '</b> (Tái tục: ' + commRenewal + ')</div></td>' +
       '<td><div style="font-weight:700; font-size:14px; color:' + (r.wallet_balance < 0 ? 'var(--err)' : 'var(--text)') + '">Ví: ' + balanceFormatted + '</div>' + creditFormatted + totalContribFormatted + spentFormatted + commFormatted + '</td>' +
-      '<td style="text-align:center"><button type="button" class="small ghost" style="font-weight:800; font-size:13px; color:#9333ea; padding:3px 8px; border-color:#d8b4fe" onclick="openResellerLicensesModal(\'' + esc(r.id) + '\')" title="Bấm xem Báo cáo Doanh thu riêng & Danh sách key đã cấp của đại lý này">📊 ' + (r.total_sales_count || 0) + ' key</button><div class="hint" style="font-size:11px; margin-top:2px">Trial: ' + (r.trial_used_this_month || 0) + '/' + (r.trial_quota_monthly ?? 15) + '</div></td>' +
+      '<td style="text-align:center"><button type="button" class="small ghost" style="font-weight:800; font-size:13px; color:#9333ea; padding:3px 8px; border-color:#d8b4fe" onclick="focusResellerUsersInline(\'' + esc(r.id) + '\',\'all\')" title="Xem ngay danh sách user đã đăng ký từ đại lý này bên dưới">👥 ' + Math.max(Number(r.total_sales_count) || 0, Number(r.active_keys_count) || 0) + ' user</button>' + ((Number(r.pending_keys_count) || 0) > 0 ? '<div style="margin-top:3px"><button type="button" class="small" style="padding:1px 6px; font-size:10px; background:#fef3c7; color:#b45309; border:1px solid #f59e0b" onclick="focusResellerUsersInline(\'' + esc(r.id) + '\',\'pending\')">⏳ ' + Number(r.pending_keys_count) + ' chờ duyệt</button></div>' : '') + '<div class="hint" style="font-size:11px; margin-top:2px">Trial: ' + (r.trial_used_this_month || 0) + '/' + (r.trial_quota_monthly ?? 15) + '</div></td>' +
       '<td style="text-align:center">' + statusBadge + '</td>' +
       '<td style="text-align:right"><div style="display:inline-flex; gap:4px; flex-wrap:wrap; justify-content:flex-end">' +
         '<button type="button" class="small" onclick="openTopupModal(\'' + esc(r.id) + '\')" title="Nạp tiền sỉ, cộng thưởng hoặc điều chỉnh ví">💰 Ví</button>' +
-        '<button type="button" class="small ghost" style="color:#9333ea" onclick="openResellerLicensesModal(\'' + esc(r.id) + '\')" title="Xem Báo cáo Doanh thu riêng & các key đã xuất của đại lý này">📊 Doanh thu</button>' +
+        '<button type="button" class="small ghost" style="color:#9333ea" onclick="openResellerLicensesModal(\'' + esc(r.id) + '\')" title="Xem danh sách user đã đăng ký từ đại lý này & Duyệt">👥 Khách &amp; Duyệt</button>' +
         '<button type="button" class="small ghost" onclick="openEditResellerModal(\'' + esc(r.id) + '\')">✏️ Sửa</button>' +
         '<button type="button" class="small ghost" style="color:#0284c7" onclick="copyResellerHandoverMessage(\'' + esc(r.id) + '\')" title="Sao chép toàn bộ thông tin đăng nhập, link Cổng ĐL và mã PIN gửi Zalo cho thợ">📤 Gửi Zalo</button>' +
         (isSuspended ? '<button type="button" class="small ghost" style="color:var(--accent)" onclick="toggleResellerStatus(\'' + esc(r.id) + '\', \'active\')">🔓 Mở</button>' : '<button type="button" class="small ghost" style="color:var(--err)" onclick="toggleResellerStatus(\'' + esc(r.id) + '\', \'suspended\')">🔒 Khoá</button>') +
@@ -7268,7 +7175,38 @@ function focusResellerTransactionsFromModal() {
   $("fltTransResellerSelect").value = r.reseller_code; filterResellerTransactions(); const tbl = $("resellerTransTable"); if (tbl && tbl.scrollIntoView) tbl.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function closeResellerLicensesModal() { $("resellerLicensesMask").style.display = "none"; }
-async function reviewResellerLicense(btn, approve) { const key = btn.dataset.key; btn.disabled = true; try { const data = new URLSearchParams(window.location.search).get("demo") === "1" ? { success: true, status: approve ? "approved" : "rejected" } : await (await api("/rest/v1/rpc/admin_review_license_reseller", { method: "POST", body: JSON.stringify({ p_key: key, p_approve: approve }) })).json(); if (!data || !data.success) throw new Error((data && data.message) || "Không duyệt được mã này"); [window._resellerLicensesModalList || [], window._allRows || []].forEach(l => { const x = l.find(i => i.key === key); if (x) x.reseller_status = data.status; }); filterResellerLicensesModalTable(); loadResellersData(); loadKeys(); } catch (e) { alert("❌ " + e.message); btn.disabled = false; } }
+function renderResellerUsersInlineTable() {
+  const tbody = $("resellerUsersInlineBody"), sel = $("fltResUserResellerSelect"); if (!tbody) return;
+  const resList = window._resellersList || [], resById = new Map(resList.map(x => [x.id, x]));
+  if (sel) { const prev = sel.value || "all"; sel.innerHTML = '<option value="all">🏢 Tất cả đại lý</option>' + resList.map(r => `<option value="${esc(r.id)}">${esc(r.reseller_code)} — ${esc(r.garage_name || r.owner_name)}</option>`).join(""); sel.value = [...sel.options].some(o => o.value === prev) ? prev : "all"; }
+  const resFilter = sel ? sel.value : "all", stFilter = $("fltResUserStatusSelect") ? $("fltResUserStatusSelect").value : "all", q = ($("fltResUserSearchInput") ? $("fltResUserSearchInput").value : "").trim().toLowerCase();
+  const lockMap = new Map((((window._salesData && window._salesData.price_locks) || []).filter(p => p.reseller_id && p.is_active)).map(p => [normalizePhoneJs(p.phone || ""), p.reseller_id]));
+  const ordMap = new Map((((window._salesData && window._salesData.orders) || []).filter(o => o.reseller_id && o.license_key)).map(o => [String(o.license_key).toUpperCase(), o.reseller_id]));
+  const rows = (window._allRows || []).map(r => ({ ...r, _effResId: r.reseller_id || ordMap.get(String(r.key || "").toUpperCase()) || lockMap.get(normalizePhoneJs(r.owner_phone || "")) || null })).filter(r => r._effResId);
+  const filtered = rows.filter(r => {
+    const rvSt = r.reseller_status || (r.issued_by_reseller ? "approved" : "pending");
+    if (resFilter !== "all" && r._effResId !== resFilter) return false;
+    if (stFilter !== "all" && rvSt !== stFilter) return false;
+    if (q && !`${r.key || ""} ${r.owner_name || ""} ${r.owner_phone || ""} ${r.note || ""}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if ($("resellerUsersInlineBadge")) $("resellerUsersInlineBadge").textContent = filtered.length + " user";
+  if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px">Không có user nào khớp bộ lọc đại lý này.</td></tr>'; return; }
+  const isOwner = isSuperAdminToan();
+  tbody.innerHTML = filtered.map(r => {
+    const resObj = resById.get(r._effResId) || {}, rvSt = r.reseller_status || (r.issued_by_reseller ? "approved" : "pending");
+    const devCnt = Array.isArray(r.devices) ? r.devices.length : Number(r.activation_count || 0), actHtml = r.active === false ? '<span class="tag off">Đã thu hồi</span>' : (devCnt > 0 ? `<span class="tag on">${devCnt} máy</span>` : '<span class="tag" style="background:#e0f2fe; color:#0369a1">Chưa gắn xe</span>');
+    const stHtml = ({ approved: '<span class="tag on">✅ Đã duyệt</span>', rejected: '<span class="tag off">⛔ Đã bác</span>' }[rvSt] || '<span class="tag admin">⏳ Chờ Toàn duyệt</span>') + (isOwner && r.reseller_id && !r.issued_by_reseller ? (rvSt !== "approved" ? ' <button type="button" class="small" style="padding:1px 6px; font-size:11px" data-key="' + esc(r.key) + '" onclick="reviewResellerLicense(this, true)">✅ Duyệt</button>' : '') + (rvSt !== "rejected" ? ' <button type="button" class="small ghost danger" style="padding:1px 6px; font-size:11px" data-key="' + esc(r.key) + '" onclick="reviewResellerLicense(this, false)">⛔ Bác</button>' : '') : (!r.reseller_id ? ' <span class="hint" style="font-size:10px">(qua đơn/khoá giá)</span>' : ''));
+    return `<tr><td><div class="mono" style="font-weight:700; color:var(--accent)">${esc(resObj.reseller_code || "ĐL")}</div><div class="hint" style="font-size:11px">${esc(resObj.garage_name || resObj.owner_name || "")}</div></td><td><span class="mono" style="font-weight:700">${esc(r.key)}</span></td><td><b>${esc(r.owner_name || "—")}</b><div class="hint mono">${esc(r.owner_phone || "")}</div></td><td>${getResellerLicensePlanBadgeHtml(r)}</td><td style="text-align:center">${actHtml}</td><td style="text-align:center">${stHtml}</td></tr>`;
+  }).join("");
+}
+function focusResellerUsersInline(resellerId, statusFilter) {
+  if ($("fltResUserResellerSelect")) $("fltResUserResellerSelect").value = resellerId || "all";
+  if ($("fltResUserStatusSelect")) $("fltResUserStatusSelect").value = statusFilter || "all";
+  renderResellerUsersInlineTable();
+  const p = $("resellerUsersInlinePanel"); if (p && p.scrollIntoView) p.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+async function reviewResellerLicense(btn, approve) { const key = btn.dataset.key; btn.disabled = true; try { const data = new URLSearchParams(window.location.search).get("demo") === "1" ? { success: true, status: approve ? "approved" : "rejected" } : await (await api("/rest/v1/rpc/admin_review_license_reseller", { method: "POST", body: JSON.stringify({ p_key: key, p_approve: approve }) })).json(); if (!data || !data.success) throw new Error((data && data.message) || "Không duyệt được mã này"); [window._resellerLicensesModalList || [], window._allRows || []].forEach(l => { const x = l.find(i => i.key === key); if (x) x.reseller_status = data.status; }); filterResellerLicensesModalTable(); if (typeof renderResellerUsersInlineTable === "function") renderResellerUsersInlineTable(); loadResellersData(); loadKeys(); } catch (e) { alert("❌ " + e.message); btn.disabled = false; } }
 function copyResellerHandoverMessage(resellerId) {
   const r = (window._resellersList || []).find(item => item.id === resellerId); if (!r) return;
   const pin = r.pin_plain || "", portalUrl = getResellerPortalUrl(true), balStr = (Number(r.wallet_balance) || 0).toLocaleString("vi-VN") + " ₫";
