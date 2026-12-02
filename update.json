@@ -30,11 +30,11 @@
   },
   "carDev": {
     "type": "update_check",
-    "latestVersionName": "1.5.3",
-    "versionCode": 1503,
+    "latestVersionName": "1.5.4",
+    "versionCode": 1504,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect-dev.apk",
-    "sha256": "48ccedc21e3e01bce4f588f567471278a1ab508718286cbb37f8a132a1724223",
-    "releaseNotes": "- 🐛 Sửa lỗi: Sửa 3 lỗi xe thật (ẩn widget chia đôi, chống cắt chết voice giữa câu, gió trong/ngoài) + hardening vòng 9-13",
+    "sha256": "177d310d14e5efc7e70ebc3334057d3541a327e682309b1e977144ed569e76a2",
+    "releaseNotes": "- ✨ Mới: Nâng cấp kws_v18-20261202 Soft-Fusion chính (v16 + ver_v2_ens3) và xóa hẳn bóng v17\n- ✨ Mới: Tối ưu nhận lệnh thoại < 300 ms trọn kế hoạch v8.0 Đợt 0–3 + prebuilt GEX2 (CHƯA ĐO TRÊN XE THẬT)\n- 🐛 Sửa lỗi: Mở cổng release CarConnect (CoreExpectation 12 service, tối ưu Sub300Ms MAX 251ms, khôi phục filler exact)\n- 🐛 Sửa lỗi: Siết an toàn giọng nói Pha 1 sau audit Opus vs Grok (CHƯA ĐO TRÊN XE)",
     "channel": "develop",
     "minVersionCode": 0,
     "forceRules": []

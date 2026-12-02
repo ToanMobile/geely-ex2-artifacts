@@ -22,6 +22,13 @@ Quy ước:
 - Mục mới thêm lên **trên cùng**.
 - **Đừng xoá mục cũ**: file đã tích luỹ từ 30/08 (đính chính 14/09/2026), `publish-artifacts.sh` dò đúng mục `## <Tên app> <VERSION_NAME>`. Không đụng các mục bản trước đó.
 
+## CarConnect 1.5.4
+
+- ✨ Mới: Nâng cấp kws_v18-20261202 Soft-Fusion chính (v16 + ver_v2_ens3) và xóa hẳn bóng v17
+- ✨ Mới: Tối ưu nhận lệnh thoại < 300 ms trọn kế hoạch v8.0 Đợt 0–3 + prebuilt GEX2 (CHƯA ĐO TRÊN XE THẬT)
+- 🐛 Sửa lỗi: Mở cổng release CarConnect (CoreExpectation 12 service, tối ưu Sub300Ms MAX 251ms, khôi phục filler exact)
+- 🐛 Sửa lỗi: Siết an toàn giọng nói Pha 1 sau audit Opus vs Grok (CHƯA ĐO TRÊN XE)
+
 ## CarConnect 1.5.3
 
 - 🐛 Sửa lỗi: Sửa 3 lỗi xe thật (ẩn widget chia đôi, chống cắt chết voice giữa câu, gió trong/ngoài) + hardening vòng 9-13
