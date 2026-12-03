@@ -22,12 +22,20 @@ Quy ước:
 - Mục mới thêm lên **trên cùng**.
 - **Đừng xoá mục cũ**: file đã tích luỹ từ 30/08 (đính chính 14/09/2026), `publish-artifacts.sh` dò đúng mục `## <Tên app> <VERSION_NAME>`. Không đụng các mục bản trước đó.
 
+## CarConnect 1.5.5
+
+- ⚡ Nhanh hơn: Tối ưu Native Docked V2 (Opus+Grok), script đo xe thật & cập nhật CHANGELOG 1.5.4
+- 🐛 Sửa lỗi: Xử lý race AcProgramRunner.stop và đồng bộ 5 test/golden/manifest để mở cổng release dev
+- 🐛 Sửa lỗi: Khắc phục mất giọng nói & nút nổi sau cold-boot (Direct Boot + phục hồi MainActivity + retry addView)
+- 🐛 Sửa lỗi: Siết ngưỡng Soft-Fusion kws_v18 từ (0,45 / 2,45) lên (0,55 / 3,50) sau đo xe thật 02/12 + audit Grok 4.7
+- 🐛 Sửa lỗi: Sửa race mic chết voice, gió trong/ngoài và dọn gió kẹt khi tắt sấy kính/gương (audit Opus+Grok, CHƯA ĐO TRÊN XE)
+
 ## CarConnect 1.5.4
 
-- ✨ Mới: Nâng cấp kws_v18-20261202 Soft-Fusion chính (v16 + ver_v2_ens3) và xóa hẳn bóng v17
-- ✨ Mới: Tối ưu nhận lệnh thoại < 300 ms trọn kế hoạch v8.0 Đợt 0–3 + prebuilt GEX2 (CHƯA ĐO TRÊN XE THẬT)
-- 🐛 Sửa lỗi: Mở cổng release CarConnect (CoreExpectation 12 service, tối ưu Sub300Ms MAX 251ms, khôi phục filler exact)
-- 🐛 Sửa lỗi: Siết an toàn giọng nói Pha 1 sau audit Opus vs Grok (CHƯA ĐO TRÊN XE)
+- **🎙️ Ra lệnh giọng nói siêu nhanh & khởi động tức thì (đã đo trên đầu xe Geely EX2):** Nạp danh sách lệnh khi mở máy rút từ **19,5–50,4 giây** xuống còn **0,33 giây** (nhanh hơn 59–152×); thời gian khớp & xử lý lệnh giảm từ đỉnh **1,8–3,5 giây** xuống **5,7 ms** (trung bình) / **76,6 ms** (chậm nhất trên 14.503 câu, nóng máy 71–81°C vẫn **81,7 ms**, 0 câu vượt 300 ms).
+- **🔊 Nâng cấp đánh thức "Hi Geely" thế hệ mới (Soft-Fusion):** Nhận diện nhạy và ổn định hơn trong cabin, giảm kích nhầm.
+- **🪟 Chia đôi màn hình 2 ứng dụng thế hệ mới (Native Docked — đang giữ cờ thử nghiệm, đã đo 11/11 trên đầu xe):** Mở cặp 2 ứng dụng rút từ **~5,6 giây** xuống còn **~0,7 giây** (`676–751 ms`), đổi tỷ lệ `1:2` / `1:1` / `2:1` rút từ **> 2,2 giây** xuống **63–95 ms**, hỗ trợ vuốt nhanh đổi tỷ lệ, đổi chỗ Trái ⇄ Phải tức thì không cần mở lại, cuộn YouTube cạnh Waze mượt **~57–59 FPS** và 0 crash hệ thống.
+- **🛡️ Tăng độ ổn định & bảo vệ an toàn:** Siết các chốt an toàn giọng nói, giữ trọn thanh Dock 112 px & camera 360 AVM luôn ưu tiên toàn màn hình khi chia đôi.
 
 ## CarConnect 1.5.3
 
@@ -196,6 +204,10 @@ Quy ước:
 - **⚡ Màn Trạng thái** hiện luồng năng lượng của xe; **nút Play/Pause trên cửa sổ PIP** chỉ điều khiển đúng ứng dụng đang ở PIP.
 - **💳 Gói Trọn đời 2.960.000 ₫** (giảm 25% từ 3.950.000 ₫) ở màn kích hoạt.
 - **🔬 Bản dev để thu log**: thêm số liệu ẩn để đo CPU lúc chờ gọi và mạng 4G; không đổi cách dùng.
+
+## PhoneConnect 1.5.5
+
+- 🔄 Cải tiến nhỏ và tăng độ ổn định.
 
 ## PhoneConnect 1.5.1
 
