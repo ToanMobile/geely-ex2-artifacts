@@ -20,11 +20,11 @@
   "phone": {
     "packageName": "com.techlead.app.geely.phone",
     "name": "PhoneConnect",
-    "latestVersionName": "1.5.1",
-    "versionCode": 1501,
+    "latestVersionName": "1.6.0",
+    "versionCode": 1600,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/PhoneConnect.apk",
-    "sha256": "55349587fb4c0f56d6e96c97a072f83131dc1a2b7497bd4a7a5408e17ed68940",
-    "releaseNotes": "- 🔄 Đồng bộ phiên bản 1.5.1 với đầu xe CarConnect: Cập nhật danh mục câu lệnh giọng nói mặc định mới nhất (điều hoà theo cảm giác nóng/lạnh, lấy gió trong/ngoài, sấy kính & sấy gương) đồng bộ cùng đầu xe.",
+    "sha256": "b42010aeff74c4b617d1eec01fc39e2ffbc313d77620ccef0547378fb8a110be",
+    "releaseNotes": "- 🖼️ Quản lý & gửi hình nền động lên xe: Hỗ trợ gửi hình nền ảnh/video trực tiếp sang màn hình xe, tự chuyển đổi định dạng ảnh trên iPhone và sửa lỗi hiển thị danh sách hình nền động.\n- ⚡ Đồng bộ mức tiêu thụ điện (kWh): Hiển thị lượng điện đã dùng từ mốc sạc gần nhất đồng nhất trên cả Android và iOS.\n- 🎁 Dùng thử 7 ngày & ổn định kết nối: Hỗ trợ kích hoạt dùng thử 7 ngày, tối ưu bộ nhớ khi xử lý ảnh/tệp trên iOS và cải thiện độ ổn định đồng bộ dữ liệu với đầu xe.",
     "minVersionCode": 0,
     "forceRules": []
   },
@@ -64,11 +64,11 @@
     {
       "packageName": "com.techlead.app.geely.phone",
       "name": "PhoneConnect",
-      "latestVersionName": "1.5.1",
-      "versionCode": 1501,
+      "latestVersionName": "1.6.0",
+      "versionCode": 1600,
       "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/PhoneConnect.apk",
-      "sha256": "55349587fb4c0f56d6e96c97a072f83131dc1a2b7497bd4a7a5408e17ed68940",
-      "releaseNotes": "- 🔄 Đồng bộ phiên bản 1.5.1 với đầu xe CarConnect: Cập nhật danh mục câu lệnh giọng nói mặc định mới nhất (điều hoà theo cảm giác nóng/lạnh, lấy gió trong/ngoài, sấy kính & sấy gương) đồng bộ cùng đầu xe."
+      "sha256": "b42010aeff74c4b617d1eec01fc39e2ffbc313d77620ccef0547378fb8a110be",
+      "releaseNotes": "- 🖼️ Quản lý & gửi hình nền động lên xe: Hỗ trợ gửi hình nền ảnh/video trực tiếp sang màn hình xe, tự chuyển đổi định dạng ảnh trên iPhone và sửa lỗi hiển thị danh sách hình nền động.\n- ⚡ Đồng bộ mức tiêu thụ điện (kWh): Hiển thị lượng điện đã dùng từ mốc sạc gần nhất đồng nhất trên cả Android và iOS.\n- 🎁 Dùng thử 7 ngày & ổn định kết nối: Hỗ trợ kích hoạt dùng thử 7 ngày, tối ưu bộ nhớ khi xử lý ảnh/tệp trên iOS và cải thiện độ ổn định đồng bộ dữ liệu với đầu xe."
     }
   ],
   "minVersionCode": 1100,
@@ -96,10 +96,10 @@
     "releaseNotes": "- Đồng bộ phiên bản 1.2.0 với xe: Đồng bộ toàn diện hệ thống điều khiển và danh mục ứng dụng cài nhanh mới nhất với màn hình xe.\n- Cải thiện kết nối và trải nghiệm người dùng: Tối ưu hóa phản hồi lệnh điều khiển từ xa và nâng cao độ mượt mà khi tương tác."
   },
   "phoneIosPending": {
-    "latestVersionName": "1.5.1",
-    "versionCode": 1501,
-    "releaseNotes": "- 🔄 Đồng bộ phiên bản 1.5.1 với đầu xe CarConnect: Cập nhật danh mục câu lệnh giọng nói mặc định mới nhất (điều hoà theo cảm giác nóng/lạnh, lấy gió trong/ngoài, sấy kính & sấy gương) đồng bộ cùng đầu xe.",
+    "latestVersionName": "1.6.0",
+    "versionCode": 1600,
+    "releaseNotes": "- 🖼️ Quản lý & gửi hình nền động lên xe: Hỗ trợ gửi hình nền ảnh/video trực tiếp sang màn hình xe, tự chuyển đổi định dạng ảnh trên iPhone và sửa lỗi hiển thị danh sách hình nền động.\n- ⚡ Đồng bộ mức tiêu thụ điện (kWh): Hiển thị lượng điện đã dùng từ mốc sạc gần nhất đồng nhất trên cả Android và iOS.\n- 🎁 Dùng thử 7 ngày & ổn định kết nối: Hỗ trợ kích hoạt dùng thử 7 ngày, tối ưu bộ nhớ khi xử lý ảnh/tệp trên iOS và cải thiện độ ổn định đồng bộ dữ liệu với đầu xe.",
     "testflight": "ok",
-    "builtAt": "2026-11-30T13:08:58Z"
+    "builtAt": "2026-12-04T15:18:09Z"
   }
 }
