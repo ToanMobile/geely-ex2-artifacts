@@ -30,11 +30,11 @@
   },
   "carDev": {
     "type": "update_check",
-    "latestVersionName": "1.5.5",
-    "versionCode": 1505,
+    "latestVersionName": "1.5.6",
+    "versionCode": 1506,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect-dev.apk",
-    "sha256": "b29a60fea4f2910654ba27d2c90c64b305f24419093566d023bcd603a0ac0f58",
-    "releaseNotes": "- ⚡ Nhanh hơn: Tối ưu Native Docked V2 (Opus+Grok), script đo xe thật & cập nhật CHANGELOG 1.5.4\n- 🐛 Sửa lỗi: Xử lý race AcProgramRunner.stop và đồng bộ 5 test/golden/manifest để mở cổng release dev\n- 🐛 Sửa lỗi: Khắc phục mất giọng nói & nút nổi sau cold-boot (Direct Boot + phục hồi MainActivity + retry addView)\n- 🐛 Sửa lỗi: Siết ngưỡng Soft-Fusion kws_v18 từ (0,45 / 2,45) lên (0,55 / 3,50) sau đo xe thật 02/12 + audit Grok 4.7\n- 🐛 Sửa lỗi: Sửa race mic chết voice, gió trong/ngoài và dọn gió kẹt khi tắt sấy kính/gương (audit Opus+Grok, CHƯA ĐO TRÊN XE)",
+    "sha256": "1b6511336225c45693b1f437401753a9b07e1fac832dcf4e09509a0ef01c157f",
+    "releaseNotes": "- ✨ Mới: Chặn trên chờ bảng mỗi lượt và bắn telemetry cảnh báo voice_table_wait khi > 2 s (#479-2)\n- ✨ Mới: Nối usedSinceChargeKwh sang CarStatusMessage.usedKwh và đồng bộ ChargeStore (#409-s2)\n- ⚡ Nhanh hơn: Single-flight bảng parser & GrammarSnap (=1 bản dựng) và mồi parser trước snap (#479-1)\n- 🐛 Sửa lỗi: Siết thêm 3 chốt fail-closed từ audit đối kháng cho lenhHeCuaMacDinh\n- 🐛 Sửa lỗi: Dẫn xuất từ vị trí từ SLOT_WINDOW_SPOTS, kiểm dấu đầy đủ và gắn parserTier\n- 🐛 Sửa lỗi: Thu hẹp chốt veto lenhHeCuaMacDinh và cập nhật ảnh đối chiếu + bảng prebuilt\n- 🐛 Sửa lỗi: Mặc định lệnh hé cửa không nói phần trăm là hé 10%\n- 🐛 Sửa lỗi: Nối luật nghe 'bỏ …' vào phiên KWS, lệnh kép và cổng xác nhận (#477 2/3)",
     "channel": "develop",
     "minVersionCode": 0,
     "forceRules": []

@@ -22,6 +22,17 @@ Quy ước:
 - Mục mới thêm lên **trên cùng**.
 - **Đừng xoá mục cũ**: file đã tích luỹ từ 30/08 (đính chính 14/09/2026), `publish-artifacts.sh` dò đúng mục `## <Tên app> <VERSION_NAME>`. Không đụng các mục bản trước đó.
 
+## CarConnect 1.5.6
+
+- ✨ Mới: Chặn trên chờ bảng mỗi lượt và bắn telemetry cảnh báo voice_table_wait khi > 2 s (#479-2)
+- ✨ Mới: Nối usedSinceChargeKwh sang CarStatusMessage.usedKwh và đồng bộ ChargeStore (#409-s2)
+- ⚡ Nhanh hơn: Single-flight bảng parser & GrammarSnap (=1 bản dựng) và mồi parser trước snap (#479-1)
+- 🐛 Sửa lỗi: Siết thêm 3 chốt fail-closed từ audit đối kháng cho lenhHeCuaMacDinh
+- 🐛 Sửa lỗi: Dẫn xuất từ vị trí từ SLOT_WINDOW_SPOTS, kiểm dấu đầy đủ và gắn parserTier
+- 🐛 Sửa lỗi: Thu hẹp chốt veto lenhHeCuaMacDinh và cập nhật ảnh đối chiếu + bảng prebuilt
+- 🐛 Sửa lỗi: Mặc định lệnh hé cửa không nói phần trăm là hé 10%
+- 🐛 Sửa lỗi: Nối luật nghe 'bỏ …' vào phiên KWS, lệnh kép và cổng xác nhận (#477 2/3)
+
 ## CarConnect 1.5.5
 
 - ⚡ Nhanh hơn: Tối ưu Native Docked V2 (Opus+Grok), script đo xe thật & cập nhật CHANGELOG 1.5.4
@@ -204,6 +215,10 @@ Quy ước:
 - **⚡ Màn Trạng thái** hiện luồng năng lượng của xe; **nút Play/Pause trên cửa sổ PIP** chỉ điều khiển đúng ứng dụng đang ở PIP.
 - **💳 Gói Trọn đời 2.960.000 ₫** (giảm 25% từ 3.950.000 ₫) ở màn kích hoạt.
 - **🔬 Bản dev để thu log**: thêm số liệu ẩn để đo CPU lúc chờ gọi và mạng 4G; không đổi cách dùng.
+
+## PhoneConnect 1.5.6
+
+- ✨ Mới: Ưu tiên hiển thị usedKwh từ mốc sạc trên Android & iOS (#409-s2)
 
 ## PhoneConnect 1.5.5
 
