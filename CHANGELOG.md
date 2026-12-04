@@ -22,6 +22,15 @@ Quy ước:
 - Mục mới thêm lên **trên cùng**.
 - **Đừng xoá mục cũ**: file đã tích luỹ từ 30/08 (đính chính 14/09/2026), `publish-artifacts.sh` dò đúng mục `## <Tên app> <VERSION_NAME>`. Không đụng các mục bản trước đó.
 
+## CarConnect 1.5.7
+
+- **🎙️ Ra lệnh giọng nói nhanh và ổn định hơn:** Khởi động bộ nhận lệnh gần như tức thì sau khi mở xe, phản hồi lệnh nhanh hơn rõ rệt và cải thiện khả năng đánh thức *"Hi Geely"* ổn định trong cabin.
+- **🪟 Hiểu lệnh tự nhiên và an toàn hơn:** Nói *"hé cửa kính"* (không cần nói số phần trăm) xe tự hé 10%; nói *"bỏ …"* để loại trừ hoặc huỷ nhanh; chặn nhầm khi nghe méo giữa nâng/hạ kính và giữ yên lặng khi không chắc chắn.
+- **🖼️ Hình nền động từ điện thoại:** Hỗ trợ nhận video hình nền động từ PhoneConnect và tự trả về hình nền gốc khi tắt hoặc vào Chế độ bảo dưỡng.
+- **⚡ Dải năng lượng & dùng thử 7 ngày:** Đồng bộ lượng điện tiêu thụ (kWh) từ mốc sạc gần nhất lên widget nổi và điện thoại; mở gói dùng thử 7 ngày cho chủ xe mới.
+- **👆 Cử chỉ vuốt viền màn hình (tuỳ chọn):** Bật/tắt chủ động trong phần Cài đặt (mặc định tắt khi cập nhật để không ảnh hưởng thao tác vuốt gốc của xe).
+- **🛡️ Tăng độ ổn định khởi động & vận hành:** Khắc phục tình trạng mất giọng nói hoặc nút nổi sau khi khởi động lạnh, tối ưu chia đôi 2 ứng dụng và hoàn thiện bảo vệ trong Chế độ bảo dưỡng.
+
 ## CarConnect 1.5.6
 
 - ✨ Mới: Chặn trên chờ bảng mỗi lượt và bắn telemetry cảnh báo voice_table_wait khi > 2 s (#479-2)
@@ -215,6 +224,12 @@ Quy ước:
 - **⚡ Màn Trạng thái** hiện luồng năng lượng của xe; **nút Play/Pause trên cửa sổ PIP** chỉ điều khiển đúng ứng dụng đang ở PIP.
 - **💳 Gói Trọn đời 2.960.000 ₫** (giảm 25% từ 3.950.000 ₫) ở màn kích hoạt.
 - **🔬 Bản dev để thu log**: thêm số liệu ẩn để đo CPU lúc chờ gọi và mạng 4G; không đổi cách dùng.
+
+## PhoneConnect 1.5.7
+
+- **🖼️ Quản lý & gửi hình nền động lên xe:** Hỗ trợ gửi hình nền ảnh/video trực tiếp sang màn hình xe, tự chuyển đổi định dạng ảnh trên iPhone và sửa lỗi hiển thị danh sách hình nền động.
+- **⚡ Đồng bộ mức tiêu thụ điện (kWh):** Hiển thị lượng điện đã dùng từ mốc sạc gần nhất đồng nhất trên cả Android và iOS.
+- **🎁 Dùng thử 7 ngày & ổn định kết nối:** Hỗ trợ kích hoạt dùng thử 7 ngày, tối ưu bộ nhớ khi xử lý ảnh/tệp trên iOS và cải thiện độ ổn định đồng bộ dữ liệu với đầu xe.
 
 ## PhoneConnect 1.5.6
 
