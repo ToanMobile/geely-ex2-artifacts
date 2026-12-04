@@ -1832,7 +1832,7 @@ function eventSummary(e) {
     case "steering_key_flood": return s(`phím vô lăng spam ${p.count || "?"} lần/s (code=${p.key_code || ""})`);
     case "drive_restore_skipped": return s(`bỏ qua khôi phục lái: ${p.reason || ""} (v=${p.speed_kmh ?? "?"}km/h)`);
     case "qr_paired": return s(`ghép đôi QR thành công: ${p.peer || ""}`);
-    case "gesture_input_filter": return s(p.state === "installed" ? `lọc cử chỉ đang chạy (${p.manager || ""})` : `lọc cử chỉ bị từ chối${p.verify_delay_ms ? ` sau ${p.verify_delay_ms} ms` : ""}`);
+    case "gesture_input_filter": return s(p.state === "installed" ? `lọc cử chỉ đang chạy (${p.manager || ""})` : p.state === "unavailable" ? "lọc cử chỉ không khả dụng trên ROM" : `lọc cử chỉ bị từ chối${p.verify_delay_ms ? ` sau ${p.verify_delay_ms} ms` : ""}`);
     case "vhal_callbacks_registered": return s(`đăng ký ${Number.isFinite(p.count) ? p.count : "?"} callback VHAL`);
     case "media_key_rejected": return s(`từ chối phím media: key=${p.key || ""} (${p.reason || ""})`);
     case "pip_rescue": return s(`cứu kẹt PIP: ${p.state || ""}`);
