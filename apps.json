@@ -30,11 +30,11 @@
   },
   "carDev": {
     "type": "update_check",
-    "latestVersionName": "1.5.7",
-    "versionCode": 1507,
+    "latestVersionName": "1.6.1",
+    "versionCode": 1601,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect-dev.apk",
-    "sha256": "3a9c852245812544c5d29217692e661c729496f14b7dd430d82a29c0dd7c6101",
-    "releaseNotes": "- 🎙️ Ra lệnh giọng nói nhanh và ổn định hơn: Khởi động bộ nhận lệnh gần như tức thì sau khi mở xe, phản hồi lệnh nhanh hơn rõ rệt và cải thiện khả năng đánh thức \"Hi Geely\" ổn định trong cabin.\n- 🪟 Hiểu lệnh tự nhiên và an toàn hơn: Nói \"hé cửa kính\" (không cần nói số phần trăm) xe tự hé 10%; nói \"bỏ …\" để loại trừ hoặc huỷ nhanh; chặn nhầm khi nghe méo giữa nâng/hạ kính và giữ yên lặng khi không chắc chắn.\n- 🖼️ Hình nền động từ điện thoại: Hỗ trợ nhận video hình nền động từ PhoneConnect và tự trả về hình nền gốc khi tắt hoặc vào Chế độ bảo dưỡng.\n- ⚡ Dải năng lượng & dùng thử 7 ngày: Đồng bộ lượng điện tiêu thụ (kWh) từ mốc sạc gần nhất lên widget nổi và điện thoại; mở gói dùng thử 7 ngày cho chủ xe mới.\n- 👆 Cử chỉ vuốt viền màn hình (tuỳ chọn): Bật/tắt chủ động trong phần Cài đặt (mặc định tắt khi cập nhật để không ảnh hưởng thao tác vuốt gốc của xe).\n- 🛡️ Tăng độ ổn định khởi động & vận hành: Khắc phục tình trạng mất giọng nói hoặc nút nổi sau khi khởi động lạnh, tối ưu chia đôi 2 ứng dụng và hoàn thiện bảo vệ trong Chế độ bảo dưỡng.",
+    "sha256": "bd45c7e7760ac5fef8fdf7b42a428a4c7043bce09c21ccf34224efd043a04d54",
+    "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
     "channel": "develop",
     "minVersionCode": 0,
     "forceRules": []

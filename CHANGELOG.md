@@ -22,9 +22,13 @@ Quy ước:
 - Mục mới thêm lên **trên cùng**.
 - **Đừng xoá mục cũ**: file đã tích luỹ từ 30/08 (đính chính 14/09/2026), `publish-artifacts.sh` dò đúng mục `## <Tên app> <VERSION_NAME>`. Không đụng các mục bản trước đó.
 
+## CarConnect 1.6.1
+
+- 🔄 Cải tiến nhỏ và tăng độ ổn định.
+
 ## CarConnect 1.6.0
 
-- **🎙️ Ra lệnh giọng nói nhanh và chính xác hơn:** Khởi động bộ nhận lệnh gần như tức thì sau khi mở xe, cải thiện nhận diện đánh thức *"Hi Geely"* ổn định trong cabin và chuẩn hoá thêm nhiều biến thể giọng vùng miền.
+- **🎙️ Ra lệnh giọng nói siêu nhanh & chính xác hơn (đã đo trên xe Geely EX2):** Khởi động bộ nhận lệnh gần như tức thì khi mở xe — nạp kho lệnh rút từ **19,5–50,4 giây** xuống còn **0,33 giây** (**nhanh hơn 59–152×**); khớp & xử lý lệnh chỉ còn **5,7 ms** trung bình / **76,6 ms** chậm nhất (so với đỉnh **1,8–3,5 giây** trước đây, nhanh hơn **23–45×**); đồng thời cải thiện đánh thức *"Hi Geely"* ổn định trong cabin và chuẩn hoá thêm nhiều biến thể giọng vùng miền.
 - **🪟 Hé kính & hướng gió chuẩn xác hơn:** Nói *"hé kính"* / *"hé kính bên tài"* mở đúng 10% (không còn mở nhầm 100% khi nghe méo); hiểu tự nhiên *"lấy gió mặt"*, *"gió mặt và chân"*, *"lấy gió trong"*, lệnh loại trừ *"bỏ …"*, chặn kéo nhầm sấy kính sang mở kính và mở Google Maps chính xác hơn khi cabin có tiếng trò chuyện.
 - **🖼️ Hình nền động từ điện thoại:** Hỗ trợ nhận video hình nền động từ PhoneConnect và tự trả về hình nền gốc khi tắt hoặc vào Chế độ bảo dưỡng.
 - **⚡ Dải năng lượng & dùng thử 7 ngày:** Đồng bộ lượng điện tiêu thụ (kWh) từ mốc sạc gần nhất lên widget nổi và điện thoại; mở gói dùng thử 7 ngày cho chủ xe mới.
@@ -233,6 +237,10 @@ Quy ước:
 - **⚡ Màn Trạng thái** hiện luồng năng lượng của xe; **nút Play/Pause trên cửa sổ PIP** chỉ điều khiển đúng ứng dụng đang ở PIP.
 - **💳 Gói Trọn đời 2.960.000 ₫** (giảm 25% từ 3.950.000 ₫) ở màn kích hoạt.
 - **🔬 Bản dev để thu log**: thêm số liệu ẩn để đo CPU lúc chờ gọi và mạng 4G; không đổi cách dùng.
+
+## PhoneConnect 1.6.1
+
+- 🔄 Cải tiến nhỏ và tăng độ ổn định.
 
 ## PhoneConnect 1.6.0
 
