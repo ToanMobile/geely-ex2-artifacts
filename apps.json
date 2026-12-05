@@ -42,11 +42,11 @@
   "phoneDev": {
     "packageName": "com.techlead.app.geely.phone",
     "name": "PhoneConnect",
-    "latestVersionName": "1.5.7",
-    "versionCode": 1507,
+    "latestVersionName": "1.6.1",
+    "versionCode": 1601,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/PhoneConnect-dev.apk",
-    "sha256": "37e22a6f9a0b04412042c72e2b7698c988cb21a096251340069bacb3801561e2",
-    "releaseNotes": "- 🖼️ Quản lý & gửi hình nền động lên xe: Hỗ trợ gửi hình nền ảnh/video trực tiếp sang màn hình xe, tự chuyển đổi định dạng ảnh trên iPhone và sửa lỗi hiển thị danh sách hình nền động.\n- ⚡ Đồng bộ mức tiêu thụ điện (kWh): Hiển thị lượng điện đã dùng từ mốc sạc gần nhất đồng nhất trên cả Android và iOS.\n- 🎁 Dùng thử 7 ngày & ổn định kết nối: Hỗ trợ kích hoạt dùng thử 7 ngày, tối ưu bộ nhớ khi xử lý ảnh/tệp trên iOS và cải thiện độ ổn định đồng bộ dữ liệu với đầu xe.",
+    "sha256": "b849d03c6821a67241e32d82598d8bd066ca64b5a2d56fbf8be60703dd0dcb48",
+    "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
     "minVersionCode": 0,
     "forceRules": []
   },
