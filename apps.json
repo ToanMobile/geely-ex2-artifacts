@@ -1,18 +1,18 @@
 {
   "type": "update_check",
-  "latestVersionName": "1.6.0",
-  "versionCode": 1600,
+  "latestVersionName": "1.6.1",
+  "versionCode": 1601,
   "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect.apk",
-  "sha256": "9a5152bc9e2f3a0d2a4c3ab47ca00f538a2d6ffbfcfea4668793efe26021e37b",
-  "releaseNotes": "- 🎙️ Ra lệnh giọng nói nhanh và chính xác hơn: Khởi động bộ nhận lệnh gần như tức thì sau khi mở xe, cải thiện nhận diện đánh thức \"Hi Geely\" ổn định trong cabin và chuẩn hoá thêm nhiều biến thể giọng vùng miền.\n- 🪟 Hé kính & hướng gió chuẩn xác hơn: Nói \"hé kính\" / \"hé kính bên tài\" mở đúng 10% (không còn mở nhầm 100% khi nghe méo); hiểu tự nhiên \"lấy gió mặt\", \"gió mặt và chân\", \"lấy gió trong\", lệnh loại trừ \"bỏ …\", chặn kéo nhầm sấy kính sang mở kính và mở Google Maps chính xác hơn khi cabin có tiếng trò chuyện.\n- 🖼️ Hình nền động từ điện thoại: Hỗ trợ nhận video hình nền động từ PhoneConnect và tự trả về hình nền gốc khi tắt hoặc vào Chế độ bảo dưỡng.\n- ⚡ Dải năng lượng & dùng thử 7 ngày: Đồng bộ lượng điện tiêu thụ (kWh) từ mốc sạc gần nhất lên widget nổi và điện thoại; mở gói dùng thử 7 ngày cho chủ xe mới.\n- 👆 Cử chỉ vuốt viền màn hình (tuỳ chọn): Bật/tắt chủ động trong phần Cài đặt (mặc định tắt khi cập nhật để không ảnh hưởng thao tác vuốt gốc của xe).\n- 🛡️ Tăng độ ổn định nút nổi, chia đôi & khởi động: Nút nổi tự phục hồi ngay khi xe thức dậy hoặc bị hệ thống gỡ tạm thời, thanh chia đôi ẩn/hiện tức thì đúng theo màn hình chia đôi, khắc phục mất giọng nói/nút nổi sau khởi động lạnh và hoàn thiện bảo vệ trong Chế độ bảo dưỡng.",
+  "sha256": "0e90e5f628cd76a7297ff2f83bc8148cec23d69f52283c46de5c5a24ae88ed31",
+  "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
   "channel": "stable",
   "car": {
     "type": "update_check",
-    "latestVersionName": "1.6.0",
-    "versionCode": 1600,
+    "latestVersionName": "1.6.1",
+    "versionCode": 1601,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect.apk",
-    "sha256": "9a5152bc9e2f3a0d2a4c3ab47ca00f538a2d6ffbfcfea4668793efe26021e37b",
-    "releaseNotes": "- 🎙️ Ra lệnh giọng nói nhanh và chính xác hơn: Khởi động bộ nhận lệnh gần như tức thì sau khi mở xe, cải thiện nhận diện đánh thức \"Hi Geely\" ổn định trong cabin và chuẩn hoá thêm nhiều biến thể giọng vùng miền.\n- 🪟 Hé kính & hướng gió chuẩn xác hơn: Nói \"hé kính\" / \"hé kính bên tài\" mở đúng 10% (không còn mở nhầm 100% khi nghe méo); hiểu tự nhiên \"lấy gió mặt\", \"gió mặt và chân\", \"lấy gió trong\", lệnh loại trừ \"bỏ …\", chặn kéo nhầm sấy kính sang mở kính và mở Google Maps chính xác hơn khi cabin có tiếng trò chuyện.\n- 🖼️ Hình nền động từ điện thoại: Hỗ trợ nhận video hình nền động từ PhoneConnect và tự trả về hình nền gốc khi tắt hoặc vào Chế độ bảo dưỡng.\n- ⚡ Dải năng lượng & dùng thử 7 ngày: Đồng bộ lượng điện tiêu thụ (kWh) từ mốc sạc gần nhất lên widget nổi và điện thoại; mở gói dùng thử 7 ngày cho chủ xe mới.\n- 👆 Cử chỉ vuốt viền màn hình (tuỳ chọn): Bật/tắt chủ động trong phần Cài đặt (mặc định tắt khi cập nhật để không ảnh hưởng thao tác vuốt gốc của xe).\n- 🛡️ Tăng độ ổn định nút nổi, chia đôi & khởi động: Nút nổi tự phục hồi ngay khi xe thức dậy hoặc bị hệ thống gỡ tạm thời, thanh chia đôi ẩn/hiện tức thì đúng theo màn hình chia đôi, khắc phục mất giọng nói/nút nổi sau khởi động lạnh và hoàn thiện bảo vệ trong Chế độ bảo dưỡng.",
+    "sha256": "0e90e5f628cd76a7297ff2f83bc8148cec23d69f52283c46de5c5a24ae88ed31",
+    "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
     "channel": "stable",
     "minVersionCode": 1100,
     "forceRules": []
@@ -54,11 +54,11 @@
     {
       "packageName": "com.techlead.app.geely.car",
       "name": "CarConnect",
-      "latestVersionName": "1.6.0",
-      "versionCode": 1600,
+      "latestVersionName": "1.6.1",
+      "versionCode": 1601,
       "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect.apk",
-      "sha256": "9a5152bc9e2f3a0d2a4c3ab47ca00f538a2d6ffbfcfea4668793efe26021e37b",
-      "releaseNotes": "- 🎙️ Ra lệnh giọng nói nhanh và chính xác hơn: Khởi động bộ nhận lệnh gần như tức thì sau khi mở xe, cải thiện nhận diện đánh thức \"Hi Geely\" ổn định trong cabin và chuẩn hoá thêm nhiều biến thể giọng vùng miền.\n- 🪟 Hé kính & hướng gió chuẩn xác hơn: Nói \"hé kính\" / \"hé kính bên tài\" mở đúng 10% (không còn mở nhầm 100% khi nghe méo); hiểu tự nhiên \"lấy gió mặt\", \"gió mặt và chân\", \"lấy gió trong\", lệnh loại trừ \"bỏ …\", chặn kéo nhầm sấy kính sang mở kính và mở Google Maps chính xác hơn khi cabin có tiếng trò chuyện.\n- 🖼️ Hình nền động từ điện thoại: Hỗ trợ nhận video hình nền động từ PhoneConnect và tự trả về hình nền gốc khi tắt hoặc vào Chế độ bảo dưỡng.\n- ⚡ Dải năng lượng & dùng thử 7 ngày: Đồng bộ lượng điện tiêu thụ (kWh) từ mốc sạc gần nhất lên widget nổi và điện thoại; mở gói dùng thử 7 ngày cho chủ xe mới.\n- 👆 Cử chỉ vuốt viền màn hình (tuỳ chọn): Bật/tắt chủ động trong phần Cài đặt (mặc định tắt khi cập nhật để không ảnh hưởng thao tác vuốt gốc của xe).\n- 🛡️ Tăng độ ổn định nút nổi, chia đôi & khởi động: Nút nổi tự phục hồi ngay khi xe thức dậy hoặc bị hệ thống gỡ tạm thời, thanh chia đôi ẩn/hiện tức thì đúng theo màn hình chia đôi, khắc phục mất giọng nói/nút nổi sau khởi động lạnh và hoàn thiện bảo vệ trong Chế độ bảo dưỡng.",
+      "sha256": "0e90e5f628cd76a7297ff2f83bc8148cec23d69f52283c46de5c5a24ae88ed31",
+      "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
       "minVersionCode": 1100
     },
     {
