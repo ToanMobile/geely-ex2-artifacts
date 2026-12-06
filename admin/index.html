@@ -535,7 +535,7 @@
       <div id="salesOrdersMsg" class="msg"></div>
       <div style="overflow-x:auto; margin-top:8px">
         <table id="salesOrdersTable">
-          <thead><tr><th style="width:36px; text-align:center">#</th><th>Mã đơn</th><th>Thời gian</th><th>Khách hàng</th><th>SĐT (Zalo)</th><th>Gói</th><th style="text-align:right">Số tiền</th><th>Trạng thái</th><th>Mã License đã cấp</th><th style="text-align:right">Thao tác</th></tr></thead>
+          <thead><tr><th style="width:36px; text-align:center">#</th><th>Mã đơn</th><th>Thời gian</th><th>Khách hàng</th><th>SĐT (Zalo)</th><th>Gói</th><th style="text-align:right">Số tiền</th><th>Trạng thái</th><th>TK nhận / Người xử lý</th><th>Mã License đã cấp</th><th style="text-align:right">Thao tác</th></tr></thead>
           <tbody></tbody>
         </table></div></div>
     <!-- Panel 4: Khách hàng đang Khoá giá 5 năm & Nhật ký Audit -->
@@ -4663,19 +4663,41 @@ function renderSalesOrdersTable() {
     );
   }
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="10" class="hint" style="text-align:center; padding:24px">Không tìm thấy đơn hàng nào phù hợp.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="11" class="hint" style="text-align:center; padding:24px">Không tìm thấy đơn hàng nào phù hợp.</td></tr>';
     return;
   }
+  const _sess = typeof getSession === "function" ? getSession() : null, _sph = _sess && _sess.admin_phone && typeof normalizePhoneJs === "function" ? normalizePhoneJs(_sess.admin_phone) : "", myPartner = (window._splitDashboard && window._splitDashboard.my_partner) || (isSuperAdminToan() ? "toan" : (_sph === "0762629292" ? "dat" : null));
+  const partnerLabel = p => p === "toan" ? "Toàn" : (p === "dat" ? "Đạt" : (p || "Hệ thống"));
+  const channelLabel = c => c === "telegram" ? "Telegram" : (c === "admin_web" ? "Web Admin" : (c === "webhook" ? "Webhook" : (c || "")));
   filtered.forEach((o, idx) => {
     const tr = document.createElement("tr");
     const displayAmount = Number(o.amount || o.final_amount) || 0, d = o.paid_at ? new Date(o.paid_at) : new Date(o.created_at);
     const isAppleOutlay = (displayAmount === 2400000 || displayAmount === 2299000 || (o.note && o.note.toLowerCase().includes("apple"))) && ((d >= new Date("2026-09-11") && d <= new Date("2026-09-14")) || (o.note && o.note.toLowerCase().includes("apple")));
     let statusBadge = isAppleOutlay ? '<span class="tag admin" style="background:#fef3c7; color:#92400e; font-weight:700">🧾 Toàn ứng Apple (Đã chuyển Chi phí)</span>' : (o.status === "pending" ? '<span class="tag admin">⏳ Chờ thanh toán</span>' : (o.status === "paid" ? '<span class="tag on">🟢 Đã thanh toán</span>' : (o.status === "provisional_unlocked" ? '<span class="tag admin">⏱️ Dùng tạm 24h</span>' : (o.status === "provisional_revoked" ? '<span class="tag off">🚫 Thu hồi tạm</span>' : (o.status === "superseded" ? '<span class="tag hidden">🔁 Đã thay đơn mới</span>' : (o.status === "refund_pending_payout" ? '<span class="tag prereq">⏳ Chờ chi hoàn</span>' : (o.status === "payment_mismatch" ? '<span class="tag prereq">⚠️ Lệch tiền</span>' : (o.status === "expired" ? '<span class="tag hidden">⚪ Hết hạn</span>' : (o.status === "refunded" ? '<span class="tag off">🔴 Đã hoàn tiền</span>' : '<span class="tag off">⚪ Đã huỷ</span>')))))))));
     const planBadge = o.plan_id === "quarter" ? '<span class="tag" style="background:rgba(168,85,247,0.15);color:#a855f7;border:1px solid rgba(168,85,247,0.3)">⚡ 3 Tháng</span>' : (o.plan_id === "yearly" ? '<span class="tag phone">12 Tháng</span>' : (o.plan_id === "combo_icar" ? '<span class="tag" style="background:rgba(245,158,11,0.15);color:#d97706;border:1px solid rgba(245,158,11,0.3)">🎁 Combo ICAR</span>' : (o.plan_id === "icar_discount" ? '<span class="tag" style="background:rgba(16,185,129,0.15);color:#059669;border:1px solid rgba(16,185,129,0.3)">🏷️ Giảm ICAR</span>' : '<span class="tag car">Trọn đời</span>')));
-    let actionsHtml = (o.status === "pending" || o.status === "payment_mismatch") ? '<button class="small" data-order-id="' + esc(o.id) + '" data-order-code="' + esc(o.order_code) + '" onclick="confirmOrder(this.dataset.orderId, this.dataset.orderCode, this)">✅ Duyệt</button> <button class="ghost small danger" data-order-id="' + esc(o.id) + '" data-order-code="' + esc(o.order_code) + '" onclick="cancelOrder(this.dataset.orderId, this.dataset.orderCode, this)">❌ Huỷ</button>' : (o.status === "provisional_unlocked" ? '<button class="small" onclick="confirmSplitOrderNow(\'' + esc(o.id) + '\')">✅ Chốt nhận tiền</button> <button class="ghost small danger" onclick="revokeSplitProvisional(\'' + esc(o.id) + '\')">🚫 Thu hồi tạm</button>' : '<span style="color:var(--muted)">-</span>');
+    const routedP = o.routed_partner || null, isOtherPartnerOrder = Boolean(myPartner && routedP && myPartner !== routedP), targetName = partnerLabel(routedP || "dat");
+    const bankLineHtml = routedP ? '<div style="font-size:11px; font-weight:600">🏦 TK ' + esc(targetName.toUpperCase()) + (o.routed_bank_name ? ' <span style="color:var(--muted); font-weight:400">(' + esc(o.routed_bank_name) + ')</span>' : '') + '</div>' : '';
+    const nudgeHint = o.last_nudged_at ? '<div class="hint" style="font-size:10px; color:var(--warn)">🔔 ' + esc(partnerLabel(o.last_nudged_by)) + ' hối ' + formatIsoTime(o.last_nudged_at) + '</div>' : '';
+    let actorLineHtml = '<div class="hint" style="font-size:11px">—</div>';
+    if (o.status === "paid") actorLineHtml = '<div style="font-size:11px; color:var(--ok); font-weight:600">✅ ' + esc(o.confirmed_channel === "webhook" ? "Hệ thống" : partnerLabel(o.confirmed_by_partner || o.paid_partner || routedP)) + (channelLabel(o.confirmed_channel) ? ' <span style="color:var(--muted); font-weight:400">(' + esc(channelLabel(o.confirmed_channel)) + ')</span>' : '') + '</div>';
+    else if (o.status === "cancelled") actorLineHtml = '<div style="font-size:11px; color:var(--err); font-weight:600">❌ ' + esc(partnerLabel(o.cancelled_by)) + (channelLabel(o.cancelled_channel) ? ' <span style="color:var(--muted); font-weight:400">(' + esc(channelLabel(o.cancelled_channel)) + (o.cancelled_at ? ' · ' + formatIsoTime(o.cancelled_at) : '') + ')</span>' : '') + '</div>';
+    else if (o.status === "provisional_unlocked") actorLineHtml = '<div style="font-size:11px; color:#6366f1; font-weight:600">⏱️ ' + esc(partnerLabel(o.provisional_unlocked_by)) + ' mở tạm · chờ ' + esc(targetName) + '</div>' + nudgeHint;
+    else if (o.status === "provisional_revoked") actorLineHtml = '<div style="font-size:11px; color:var(--err); font-weight:600">🚫 ' + esc(partnerLabel(o.provisional_revoked_by)) + ' thu hồi' + (o.provisional_revoked_at ? ' · ' + formatIsoTime(o.provisional_revoked_at) : '') + '</div>';
+    else if (o.status === "pending" || o.status === "payment_mismatch") actorLineHtml = '<div class="hint" style="font-size:11px">⏳ Chờ <b>' + esc(targetName) + '</b> duyệt</div>' + nudgeHint;
+    const actorCellHtml = bankLineHtml + actorLineHtml;
+    const dataAttrs = 'data-order-id="' + esc(o.id) + '" data-order-code="' + esc(o.order_code) + '"';
+    let actionsHtml = '<span style="color:var(--muted)">-</span>';
+    if (o.status === "pending" || o.status === "payment_mismatch") {
+      actionsHtml = isOtherPartnerOrder
+        ? '<button class="small" ' + dataAttrs + ' onclick="nudgeOrder(this.dataset.orderId, this.dataset.orderCode, this)">🔔 Hối ' + esc(targetName) + '</button>' + (o.status === "pending" ? ' <button class="ghost small" ' + dataAttrs + ' onclick="provisionalUnlockOrder(this.dataset.orderId, this.dataset.orderCode, this)">⏱️ Tạm 24h</button>' : '') + ' <button class="ghost small danger" ' + dataAttrs + ' onclick="cancelOrder(this.dataset.orderId, this.dataset.orderCode, this)">❌ Huỷ</button>'
+        : '<button class="small" ' + dataAttrs + ' onclick="confirmOrder(this.dataset.orderId, this.dataset.orderCode, this)">✅ Duyệt</button> <button class="ghost small danger" ' + dataAttrs + ' onclick="cancelOrder(this.dataset.orderId, this.dataset.orderCode, this)">❌ Huỷ</button>';
+    } else if (o.status === "provisional_unlocked") {
+      actionsHtml = (isOtherPartnerOrder ? '<button class="small" ' + dataAttrs + ' onclick="nudgeOrder(this.dataset.orderId, this.dataset.orderCode, this)">🔔 Hối ' + esc(targetName) + '</button>' : '<button class="small" onclick="confirmSplitOrderNow(\'' + esc(o.id) + '\')">✅ Chốt nhận tiền</button>') + (!isOtherPartnerOrder || o.provisional_unlocked_by === myPartner ? ' <button class="ghost small danger" onclick="revokeSplitProvisional(\'' + esc(o.id) + '\')">🚫 Thu hồi tạm</button>' : '');
+    }
     const delBtn = isSuperAdminToan() ? '<button class="ghost small danger" onclick="deleteSalesOrder(\'' + esc(o.id) + '\', \'' + esc(o.order_code || '') + '\', \'' + esc(o.license_key || '') + '\')" title="Xoá đơn hàng khỏi bảng">🗑️ Xoá</button>' : '';
     if (delBtn) actionsHtml = actionsHtml === '<span style="color:var(--muted)">-</span>' ? delBtn : actionsHtml + ' ' + delBtn;
-    const mismatchNotice = (o.status === "payment_mismatch" && o.metadata && o.metadata.actual_amount) ? '<div class="hint mono" style="color:var(--warn); font-size:11px">Nhận: ' + formatVndNumber(o.metadata.actual_amount) + '</div>' : '';
+    const misAmt = o.status === "payment_mismatch" && o.metadata && (o.metadata.received_amount || o.metadata.actual_amount);
+    const mismatchNotice = misAmt ? '<div class="hint mono" style="color:var(--warn); font-size:11px">Nhận: ' + formatVndNumber(misAmt) + '</div>' : '';
     const orderCodeDisp = esc(o.order_code || (o.license_key ? "EX2-" + o.license_key.replace(/[^A-Z0-9]/gi, "").slice(-6).toUpperCase() : "EX2-AUTO"));
     const custName = esc(o.owner_name || o.customer_name || "Khách Car"), custNote = o.note || (o.metadata && o.metadata.note) || "";
     const noteHtml = custNote ? '<div class="hint" style="font-size:11px">' + esc(custNote.slice(0, 35)) + '</div>' : '', custPhone = esc(o.owner_phone || o.customer_phone || "—");
@@ -4700,7 +4722,7 @@ function renderSalesOrdersTable() {
       '<td class="nowrap" style="font-size:12px; color:var(--muted)">' + formatIsoTime(o.created_at) + (o.paid_at ? '<div class="hint" style="font-size:10px">Trả: ' + formatIsoTime(o.paid_at) + '</div>' : '') + '</td>' +
       '<td class="nowrap"><b>' + custName + '</b>' + noteHtml + '</td><td class="mono nowrap">' + custPhone + '</td><td class="nowrap">' + planBadge + '</td>' +
       '<td class="mono nowrap" style="font-weight:600; text-align:right">' + amountCellHtml + '</td>' +
-      '<td class="nowrap">' + statusBadge + '</td><td class="mono nowrap">' + licHtml + '</td>' +
+      '<td class="nowrap">' + statusBadge + '</td><td class="nowrap">' + actorCellHtml + '</td><td class="mono nowrap">' + licHtml + '</td>' +
       '<td style="text-align:right; min-width:140px"><div class="actions" style="justify-content:flex-end">' + actionsHtml + '</div></td>';
     tbody.appendChild(tr);
   });
@@ -4848,6 +4870,7 @@ async function loadSplit6040Dashboard() {
     if (aEl) aEl.innerHTML = !attrs.length ? "Chưa có yêu cầu chờ Toàn duyệt." : attrs.map(r => `<div style="border-top:1px dashed var(--border); padding:6px 0"><b>${esc(r.source_type)}</b> • Đơn <code>${esc(r.order_code || r.license_key || "")}</code> • ${esc(r.proof_note || "")} ${r.proof_image_url && /^https?:\/\//i.test(r.proof_image_url) ? `<a href="${esc(r.proof_image_url)}" target="_blank" rel="noopener noreferrer">[Xem ảnh]</a>` : ""}${isOwn ? ` <button class="small" onclick="reviewSplitAttribution('${esc(r.id)}','approved')">✅ Duyệt</button> <button class="ghost small danger" onclick="reviewSplitAttribution('${esc(r.id)}','rejected')">❌ Bác</button>` : " <i>(Chờ Toàn duyệt)</i>"}</div>`).join("");
     if ($("splitPendingApprovalsCount")) $("splitPendingApprovalsCount").textContent = apps.length + " phiếu"; if (apEl) apEl.innerHTML = !apps.length ? "Không có phiếu chờ duyệt 2 chiều." : apps.map(a => `<div style="border-top:1px dashed var(--border); padding:6px 0"><b>${esc(a.proposal_type)}</b> (${esc(String(a.proposed_by || "").toUpperCase())} đề xuất): ${esc(a.note || "")} <div class="mono hint" style="margin:2px 0; font-size:11px; word-break:break-all">${esc(JSON.stringify(a.payload || {}))}</div>${a.required_approver === myP ? `<button class="small" onclick="reviewSplitFinanceApproval('${esc(a.id)}',true)">✅ Đồng ý</button> <button class="ghost small danger" onclick="reviewSplitFinanceApproval('${esc(a.id)}',false)">❌ Từ chối</button>` : `<i>(Chờ ${esc(String(a.required_approver || "").toUpperCase())} duyệt)</i>`}</div>`).join("");
     if (lBody) lBody.innerHTML = !led.length ? '<tr><td colspan="8" class="hint" style="text-align:center">Chưa có bút toán sổ cái.</td></tr>' : led.map(x => `<tr><td>${esc(new Date(x.created_at).toLocaleString("vi-VN"))}</td><td><code>${esc(x.event_type)}</code></td><td>${esc((x.paid_partner || "-").toUpperCase())}</td><td class="mono" style="text-align:right">${formatVndNumber(Number(x.delta_cash_toan) || 0)}</td><td class="mono" style="text-align:right">${formatVndNumber(Number(x.delta_cash_dat) || 0)}</td><td class="mono" style="text-align:right">${formatVndNumber(Number(x.delta_profit) || 0)}</td><td class="mono" style="text-align:right">${formatVndNumber((Number(x.delta_reseller_liability) || 0) + (Number(x.delta_sale_payable) || 0))}</td><td>${esc(x.note || "")}</td></tr>`).join("");
+    if (typeof renderSalesOrdersTable === "function") renderSalesOrdersTable();
   } catch (e) { console.warn("loadSplit6040Dashboard:", e); }
 }
 async function saveMyPartnerBankAccount(partner) { if (isSplitDemo()) return alert("Chế độ DEMO không lưu STK thật."); const isT = partner === "toan", btn = $(isT ? "btnSaveSplitBankToan" : "btnSaveSplitBankDat"), msg = $(isT ? "splitToanBankMsg" : "splitDatBankMsg"); btn.disabled = true; try { const res = await api("/rest/v1/rpc/admin_save_my_bank_account", { method: "POST", body: JSON.stringify({ p_bank_bin: $(isT ? "splitToanBankBin" : "salesBankBin").value.trim(), p_bank_name: $(isT ? "splitToanBankName" : "salesBankName").value.trim(), p_account_number: $(isT ? "splitToanBankAcc" : "salesBankAccount").value.trim(), p_account_name: $(isT ? "splitToanBankOwner" : "salesBankAccountName").value.trim().toUpperCase(), p_is_active_for_routing: $(isT ? "splitToanRoutingActive" : "splitDatRoutingActive").checked }) }), data = await res.json(); if (!data || !data.success) throw new Error((data && data.message) || (data && data.reason) || "Không lưu được"); showMsg(msg, "ok", "✅ Đã lưu TK " + (isT ? "Toàn" : "Đạt") + " & gửi thông báo Telegram!"); await loadSplit6040Dashboard(); } catch (e) { showMsg(msg, "err", "❌ " + e.message); } finally { btn.disabled = false; } }
@@ -5113,10 +5136,10 @@ async function testTelegramNoti() {
               text: text,
               parse_mode: "HTML",
               reply_markup: {
-                inline_keyboard: [[
-                  { text: "✅ Duyệt & Cấp mã (Test)", callback_data: "test_approve" },
-                  { text: "❌ Huỷ đơn (Test)", callback_data: "test_cancel" }
-                ]]
+                inline_keyboard: [
+                  [{ text: "✅ Duyệt & Cấp mã (Test)", callback_data: "test_approve" }],
+                  [{ text: "❌ Huỷ đơn (Test)", callback_data: "test_cancel" }]
+                ]
               }
             })
           });
@@ -5149,10 +5172,10 @@ async function testTelegramNoti() {
               chat_id: m.chatId,
               message_id: m.msgId,
               reply_markup: {
-                inline_keyboard: [[
-                  { text: "✅ Duyệt & Cấp mã (Test)", callback_data: "test_approve:" + compactTriples },
-                  { text: "❌ Huỷ đơn (Test)", callback_data: "test_cancel:" + compactTriples }
-                ]]
+                inline_keyboard: [
+                  [{ text: "✅ Duyệt & Cấp mã (Test)", callback_data: "test_approve:" + compactTriples }],
+                  [{ text: "❌ Huỷ đơn (Test)", callback_data: "test_cancel:" + compactTriples }]
+                ]
               }
             })
           }).catch(() => {})
@@ -5284,6 +5307,29 @@ async function cancelOrder(orderId, orderCode, btnEl) {
     orderActionBusy = false;
     if (btnEl) btnEl.disabled = false;
   }
+}
+async function nudgeOrder(orderId, orderCode, btnEl) {
+  if (orderActionBusy) return;
+  if (isSplitDemo()) return alert("Chế độ DEMO không bắn tin nhắc thật.");
+  orderActionBusy = true; if (btnEl) btnEl.disabled = true;
+  try {
+    const res = await api("/rest/v1/rpc/admin_nudge_order", { method: "POST", body: JSON.stringify({ p_order_id: orderId }) }), data = await res.json();
+    if (!data || !data.success) throw new Error((data && (data.message || data.reason)) || "Không hối được đơn");
+    alert("🔔 Đã gửi tin nhắc sang Telegram của " + (data.target_partner === "toan" ? "TOÀN" : "ĐẠT") + " cho đơn " + orderCode + "!");
+    await loadSalesData();
+  } catch (err) { alert("⏳ " + err.message); } finally { orderActionBusy = false; if (btnEl) btnEl.disabled = false; }
+}
+async function provisionalUnlockOrder(orderId, orderCode, btnEl) {
+  if (orderActionBusy) return;
+  if (isSplitDemo()) return alert("Chế độ DEMO không mở mã tạm thật.");
+  if (!confirm('Cấp mã dùng tạm 24h cho đơn "' + orderCode + '"?\n\nKhách sẽ dùng được ngay 24h trong lúc chờ chủ TK xác nhận (chưa ghi sổ doanh thu).')) return;
+  orderActionBusy = true; if (btnEl) btnEl.disabled = true;
+  try {
+    const res = await api("/rest/v1/rpc/admin_provisional_unlock_order", { method: "POST", body: JSON.stringify({ p_order_id: orderId }) }), data = await res.json();
+    if (!data || !data.success) throw new Error((data && (data.message || data.reason)) || "Không mở được mã tạm 24h");
+    alert("⏱️ Đã cấp mã tạm 24h: " + data.license_key + "\nĐã gửi tin nhắn cho chủ TK kiểm tra tiền và chốt chính thức.");
+    await loadSalesData(); loadKeys();
+  } catch (err) { alert("❌ " + err.message); } finally { orderActionBusy = false; if (btnEl) btnEl.disabled = false; }
 }
 async function refundOrder(orderId, orderCode, licKey, btnEl) {
   if (orderActionBusy) return;
