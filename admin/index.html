@@ -1386,14 +1386,6 @@
         </div>
         <div style="grid-column: 1 / -1">
         </div></div>
-      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border)">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px">
-          <div>
-            <div style="font-weight:600; color:var(--err)">🧹 Dọn sạch đơn hàng kiểm thử (Reset trước khi bán)</div>
-            <div class="hint">Chỉ xoá các đơn hàng test & quyền khoá giá test. <b>Bảo toàn 100% mã License tạo tay ở Tab 1.</b></div>
-          </div>
-          <button class="danger small" onclick="purgeTestData('orders_only')">Xoá đơn hàng test</button>
-        </div></div>
       <div class="actions">
         <button onclick="saveSettings()">Lưu cấu hình</button>
         <button class="ghost" onclick="resetDefaultSettings()">Khôi phục mặc định</button>
@@ -1821,6 +1813,7 @@ async function verifyLoginOtp() {
     // Đăng nhập thành công!
     clearInterval(otpCountdownInterval);
     setSession(data);
+    startSessionTouchTimer();
     showMsg(msgEl, "ok", "🎉 Xác thực thành công! Đang tải dữ liệu Quản trị...");
     setTimeout(() => {
       checkAuthUI();
@@ -1844,8 +1837,33 @@ async function handleLogout() {
   try {
     await api("/rest/v1/rpc/admin_logout", { method: "POST" });
   } catch (_) {}
+  stopSessionTouchTimer();
   clearSession();
   checkAuthUI();
+}
+// Giữ phiên đăng nhập sống (rolling session 3 ngày) cho cả phiên sẵn có và phiên mới login OTP (A09-9)
+let _sessionTouchTimer = null;
+function stopSessionTouchTimer() {
+  if (_sessionTouchTimer) {
+    clearInterval(_sessionTouchTimer);
+    _sessionTouchTimer = null;
+  }
+}
+function startSessionTouchTimer() {
+  stopSessionTouchTimer();
+  if (!getSession()) return;
+  touchClientSession();
+  api('/rest/v1/rpc/admin_session_touch', { method: 'POST' }).catch(() => {});
+  _sessionTouchTimer = setInterval(() => {
+    if (!getSession()) {
+      stopSessionTouchTimer();
+      return;
+    }
+    if (!document.hidden) {
+      touchClientSession();
+      api('/rest/v1/rpc/admin_session_touch', { method: 'POST' }).catch(() => {});
+    }
+  }, 10 * 60 * 1000);
 }
 // ==================== SETTINGS MODAL ====================
 function openSettingsModal() {
@@ -1933,16 +1951,9 @@ window.addEventListener("DOMContentLoaded", () => {
   applyTheme(localStorage.getItem("geely_admin_theme") || "light");
   try { localStorage.removeItem("geely_ota_priv_key_pem"); } catch (e) {}
   document.addEventListener("keydown", e => { if (e.key === "Escape") [closeEdit, closeQiModal, closeFuRuleModal, closeSettingsModal, closeOtaUnsignedModal, closeSavePricesConfirmModal, closeSimulateWebhookModal, closeDevices, closeExpenseReceiptModal, closeResellerModal, closeResetPinModal, closeResellerLicensesModal, closeTopupModal].forEach(fn => { try { if (typeof fn === "function") fn(); } catch (_) {} }); });
-  // T0024: Touch session on load and every 10 mins (Rolling session 3 ngày)
+  // T0024 + A09-9: Touch session on load and every 10 mins (Rolling session 3 ngày)
   if (getSession()) {
-    touchClientSession();
-    api('/rest/v1/rpc/admin_session_touch', { method: 'POST' }).catch(() => {});
-    setInterval(() => {
-      if (getSession()) {
-        touchClientSession();
-        api('/rest/v1/rpc/admin_session_touch', { method: 'POST' }).catch(() => {});
-      }
-    }, 10 * 60 * 1000);
+    startSessionTouchTimer();
   }
   renderAppUpdateConfigUI(); applyUrlQueryParams();
   if (checkAuthUI()) {
@@ -2353,6 +2364,7 @@ function rowHtml(r) {
     ? '<button class="ghost small" data-act="extendTrial" data-days="1" title="Gia hạn thêm 1 ngày">+1 ngày</button><button class="ghost small" data-act="extendTrial" data-days="3" title="Gia hạn thêm 3 ngày">+3 ngày</button><button class="ghost small" data-act="extendTrial" data-days="7" title="Gia hạn thêm 7 ngày">+7 ngày</button>' : '';
   const createdStr = r.created_at ? '<div class="hint mono" style="font-size:11px; margin-top:2px;" title="Ngày tạo: ' + esc(r.created_at) + '">🕒 ' + formatIsoTime(r.created_at) + '</div>' : '';
   const noteHtml = r.note ? '<div class="note-clamp" title="' + esc(r.note) + '">' + esc(r.note) + '</div>' : '<span style="color:var(--muted)">—</span>';
+  const delBtnHtml = isRecordAdmin(r) ? '' : '<button class="danger small" data-act="del">Xoá</button>';
   return '<td class="mono nowrap"><b>' + esc(r.key) + '</b>' + createdStr + '</td>' +
     '<td><div class="owner-name">' + esc(r.owner_name) + '</div>' + (ownerMeta ? '<div class="owner-meta">' + ownerMeta + '</div>' : '') + '</td>' +
     '<td class="mono nowrap">' + esc(r.owner_phone) + '</td>' +
@@ -2363,7 +2375,7 @@ function rowHtml(r) {
     '<td class="mono nowrap">' + expiryHtml + '</td>' +
     '<td class="nowrap"><span class="tag ' + (r.active ? "on" : "off") + '">' + (r.active ? "Đang dùng" : "Đã thu hồi") + '</span></td>' +
     '<td style="min-width:225px"><div class="actions">' + trialExtendBtns +
-      '<button class="ghost small" data-act="edit">Sửa</button><button class="ghost small" data-act="devices">Máy (' + (r.devices || []).length + ')</button><button class="ghost small" data-act="test">Kiểm tra</button><button class="ghost small" data-act="toggle">' + (r.active ? "Thu hồi" : "Mở lại") + '</button><button class="danger small" data-act="del">Xoá</button></div></td>';
+      '<button class="ghost small" data-act="edit">Sửa</button><button class="ghost small" data-act="devices">Máy (' + (r.devices || []).length + ')</button><button class="ghost small" data-act="test">Kiểm tra</button><button class="ghost small" data-act="toggle">' + (r.active ? "Thu hồi" : "Mở lại") + '</button>' + delBtnHtml + '</div></td>';
 }
 function renderTable() {
   if (typeof renderResellerUsersInlineTable === "function") renderResellerUsersInlineTable();
@@ -2419,12 +2431,14 @@ function renderTable() {
     tbody.appendChild(tr);
     return;
   }
+  const frag = typeof document.createDocumentFragment === "function" ? document.createDocumentFragment() : null;
   filtered.forEach((r, idx) => {
     window._editData[r.key] = r; const tr = document.createElement("tr"); tr.dataset.key = r.key;
     if (isRecordAdmin(r)) tr.classList.add("admin-row");
     tr.innerHTML = '<td class="mono nowrap" style="color:var(--muted); text-align:center; font-weight:600">' + (idx + 1) + '</td>' + rowHtml(r);
-    tbody.appendChild(tr);
+    (frag || tbody).appendChild(tr);
   });
+  if (frag) tbody.appendChild(frag);
 }
 function setFilter(filter, btn) {
   if (filter === "all") { selectedFilters.clear(); selectedFilters.add("all"); currentFilter = "all"; }
@@ -2437,9 +2451,11 @@ function setFilter(filter, btn) {
   document.querySelectorAll(".filters button[data-filter]").forEach(b => b.classList.toggle("active", selectedFilters.has(b.getAttribute("data-filter"))));
   renderTable();
 }
+let _searchDebounceTimer = null;
 function onSearchChange() {
   searchKeyword = $("searchInput").value.trim();
-  renderTable();
+  clearTimeout(_searchDebounceTimer);
+  _searchDebounceTimer = setTimeout(() => { renderTable(); }, 200);
 }
 async function extendTrialKey(key, days) {
   const r = window._editData[key];
@@ -2467,8 +2483,18 @@ async function loadKeys() {
   const msg = $("listMsg");
   msg.textContent = "";
   try {
-    const res = await api("/rest/v1/licenses?select=key,owner_name,owner_phone,note,active,max_devices,max_pc_devices,activation_count,max_activations,last_activated_at,expires_at,created_at,role,is_trial,reseller_id,reseller_price,issued_by_reseller,reseller_status,devices(id,machine_id,phone,ip,hostname,os,app_version,use_count,first_seen,last_seen,kicked_at,kick_attempts,last_kick_attempt_at)&order=created_at.desc&limit=500");
-    window._allRows = await res.json();
+    // Phân trang phía server (limit=500 mỗi trang) tránh cắt cụt danh sách khi vượt 500 mã (A09-9)
+    const selectCols = "key,owner_name,owner_phone,note,active,max_devices,max_pc_devices,activation_count,max_activations,last_activated_at,expires_at,created_at,role,is_trial,reseller_id,reseller_price,issued_by_reseller,reseller_status,devices(id,machine_id,phone,ip,hostname,os,app_version,use_count,first_seen,last_seen,kicked_at,kick_attempts,last_kick_attempt_at)";
+    const pageSize = 500;
+    const allRows = [];
+    for (let offset = 0; offset < 5000; offset += pageSize) {
+      const res = await api("/rest/v1/licenses?select=" + selectCols + "&order=created_at.desc&limit=" + pageSize + "&offset=" + offset);
+      const batch = await res.json();
+      if (!Array.isArray(batch) || batch.length === 0) break;
+      allRows.push(...batch);
+      if (batch.length < pageSize) break;
+    }
+    window._allRows = allRows;
     // Gom phiên bản đội xe đang chạy thật cho tab Ép cập nhật (bảng danh mục không còn danh sách cứng).
     const fleet = { car: {}, phone: {}, ios: {} };
     for (const r of window._allRows) {
@@ -2684,8 +2710,13 @@ $("devTable").addEventListener("click", async (e) => {
       "Muốn cấm hẳn thì bấm \"Đá ra\" chứ đừng xoá.")) return;
   btn.disabled = true;
   try {
-    await api("/rest/v1/devices?license_key=eq." + encodeURIComponent(key) +
-      "&machine_id=eq." + encodeURIComponent(machineId), { method: "DELETE" });
+    // Gỡ thiết bị qua RPC đơn lẻ có audit thay vì REST DELETE trực tiếp (V05-NEW-1)
+    const delRes = await api("/rest/v1/rpc/admin_delete_device", {
+      method: "POST",
+      body: JSON.stringify({ p_license_key: key, p_machine_id: machineId })
+    });
+    const delData = await delRes.json();
+    if (!delData || !delData.success) throw new Error((delData && (delData.message || delData.reason)) || "Không gỡ được thiết bị");
     await loadKeys();
     openDevices(key);
   } catch (err) {
@@ -2714,8 +2745,10 @@ const REASONS_VI = {
 function makeAdminMachineId() { return "admin-check-" + Math.random().toString(36).slice(2, 10); }
 async function dropAdminProbe(key, machineId) {
   try {
-    await api("/rest/v1/devices?license_key=eq." + encodeURIComponent(key) +
-      "&machine_id=eq." + encodeURIComponent(machineId), { method: "DELETE" });
+    await api("/rest/v1/rpc/admin_delete_device", {
+      method: "POST",
+      body: JSON.stringify({ p_license_key: key, p_machine_id: machineId })
+    });
     return "";
   } catch (e) { return "\n\n⚠️ Không xoá được máy ảo kiểm tra."; }
 }
@@ -2907,8 +2940,13 @@ async function toggleActive(key, active) {
 async function delKey(key) {
   if (!confirm("Xoá vĩnh viễn mã " + key + "?\nMọi thiết bị đã kích hoạt bằng mã này cũng sẽ bị thu hồi.")) return;
   try {
-    await api("/rest/v1/licenses?key=eq." + encodeURIComponent(key), { method: "DELETE" });
-    try { await api("/rest/v1/orders?license_key=eq." + encodeURIComponent(key), { method: "DELETE" }); } catch (_) {}
+    // Xoá đơn lẻ qua RPC có kiểm tra đơn phát sinh tiền & ghi audit_logs (V05-NEW-1)
+    const res = await api("/rest/v1/rpc/admin_delete_license", {
+      method: "POST",
+      body: JSON.stringify({ p_key: key })
+    });
+    const data = await res.json();
+    if (!data || !data.success) throw new Error((data && (data.message || data.reason)) || "Không xoá được mã");
     if (window._salesData && Array.isArray(window._salesData.orders)) {
       window._salesData.orders = window._salesData.orders.filter(o => o.license_key !== key);
     }
@@ -2918,22 +2956,28 @@ async function delKey(key) {
 }
 async function cleanupRevokedOrExpiredKeys() {
   const rows = window._allRows || [];
-  const candidates = rows.filter(r => !r.active || (r.is_trial && r.expires_at && new Date(r.expires_at) < new Date()));
+  const candidates = rows.filter(r => !isRecordAdmin(r) && (!r.active || (r.is_trial && r.expires_at && new Date(r.expires_at) < new Date())));
   if (!candidates.length) { alert("Không có mã nào ở trạng thái đã thu hồi hoặc dùng thử hết hạn để dọn dẹp."); return; }
   if (!confirm("⚠️ XÁC NHẬN DỌN DẸP:\n\nTìm thấy " + candidates.length + " mã đã thu hồi hoặc dùng thử hết hạn.\nBạn có chắc chắn muốn xoá vĩnh viễn các mã này?")) return;
   let deleted = 0;
+  const deletedKeys = new Set();
   for (const c of candidates) {
     try {
-      await api("/rest/v1/licenses?key=eq." + encodeURIComponent(c.key), { method: "DELETE" });
-      try { await api("/rest/v1/orders?license_key=eq." + encodeURIComponent(c.key), { method: "DELETE" }); } catch (_) {}
-      deleted++;
+      const res = await api("/rest/v1/rpc/admin_delete_license", {
+        method: "POST",
+        body: JSON.stringify({ p_key: c.key })
+      });
+      const data = await res.json();
+      if (data && data.success) {
+        deleted++;
+        deletedKeys.add(c.key);
+      }
     } catch (_) {}
   }
   if (window._salesData && Array.isArray(window._salesData.orders)) {
-    const delKeys = new Set(candidates.map(c => c.key));
-    window._salesData.orders = window._salesData.orders.filter(o => !delKeys.has(o.license_key));
+    window._salesData.orders = window._salesData.orders.filter(o => !deletedKeys.has(o.license_key));
   }
-  alert("Đã xoá dọn dẹp " + deleted + "/" + candidates.length + " mã thành công.");
+  alert("Đã xoá dọn dẹp " + deleted + "/" + candidates.length + " mã thành công (mã gắn đơn đã thanh toán được bảo vệ giữ lại).");
   await loadKeys();
   if (window._salesData) await loadSalesData();
 }
@@ -3689,6 +3733,55 @@ function fillDefaultBankInfo() {
 window._analyticsData = null;
 async function loadAnalytics() {
   const stats = computeClientSideStats();
+  // A09-9 & REV09-3: Chỉ đồng bộ KPI tổng từ server khi đơn hàng thực sự bị cắt trang (orders_truncated === true),
+  // so sánh đúng đơn vị sau trừ vốn ICAR (srvGross vs gross_incl_agents) và KHÔNG trộn lãi ròng sổ cái (sau chi phí) vào doanh thu gộp.
+  const srv = window._salesData && window._salesData.stats;
+  if (srv && srv.sales && stats && stats.sales) {
+    const sSales = srv.sales;
+    const truncatedOrders = window._salesData.orders_truncated === true;
+    if (truncatedOrders) {
+      stats.sales.total_orders = Number(sSales.total_orders) || stats.sales.total_orders;
+      stats.sales.paid_orders = Number(sSales.paid_orders) || stats.sales.paid_orders;
+      stats.sales.pending_orders = Number(sSales.pending_orders) || stats.sales.pending_orders;
+      stats.sales.mismatch_orders = Number(sSales.mismatch_orders) || stats.sales.mismatch_orders;
+      stats.sales.refunded_orders = Number(sSales.refunded_orders) || stats.sales.refunded_orders;
+      stats.sales.cancelled_orders = Number(sSales.cancelled_orders) || stats.sales.cancelled_orders;
+      stats.sales.conversion_rate = Number(sSales.conversion_rate) || stats.sales.conversion_rate;
+      stats.sales.unique_paid_customers = Number(sSales.unique_paid_customers) || stats.sales.unique_paid_customers;
+      stats.sales.price_locks_count = Number(sSales.price_locks_count) || stats.sales.price_locks_count;
+      const icarUnitCost = Number(stats.sales.icar_unit_cost) || 2730000;
+      const srvComboCount = Number(sSales.combo_icar_paid_count) || 0;
+      const srvIcarDiscCount = Number(sSales.icar_discount_paid_count) || 0;
+      const srvIcarCost = (srvComboCount + srvIcarDiscCount) * icarUnitCost;
+      const srvRev = Number(sSales.total_revenue) || 0;
+      const srvGross = Math.max(0, srvRev - srvIcarCost);
+      if (srvGross > (Number(stats.sales.gross_incl_agents) || 0)) {
+        stats.sales.gross_incl_agents = srvGross;
+        stats.sales.total_icar_cost = srvIcarCost;
+        stats.sales.total_revenue = Math.max(0, srvGross - (Number(stats.sales.agent_commission_total) || 0));
+        stats.sales.net_revenue_after_icar = stats.sales.total_revenue;
+        stats.sales.lifetime_revenue = Number(sSales.lifetime_revenue) || stats.sales.lifetime_revenue;
+        stats.sales.lifetime_paid_count = Number(sSales.lifetime_paid_count) || stats.sales.lifetime_paid_count;
+        stats.sales.yearly_revenue = Number(sSales.yearly_revenue) || stats.sales.yearly_revenue;
+        stats.sales.yearly_paid_count = Number(sSales.yearly_paid_count) || stats.sales.yearly_paid_count;
+        stats.sales.quarter_revenue = Number(sSales.quarter_revenue) || stats.sales.quarter_revenue;
+        stats.sales.quarter_paid_count = Number(sSales.quarter_paid_count) || stats.sales.quarter_paid_count;
+        stats.sales.combo_icar_paid_count = srvComboCount;
+        stats.sales.combo_icar_revenue = Math.max(0, (Number(sSales.combo_icar_revenue) || 0) - srvComboCount * icarUnitCost);
+        stats.sales.icar_discount_paid_count = srvIcarDiscCount;
+        stats.sales.icar_discount_revenue = Math.max(0, (Number(sSales.icar_discount_revenue) || 0) - srvIcarDiscCount * icarUnitCost);
+        stats.sales.revenue_today = Number(sSales.revenue_today) || stats.sales.revenue_today;
+        stats.sales.revenue_last_7d = Number(sSales.revenue_last_7d) || stats.sales.revenue_last_7d;
+        stats.sales.revenue_last_30d = Number(sSales.revenue_last_30d) || stats.sales.revenue_last_30d;
+      }
+    }
+    if (srv.licenses && (Number(srv.licenses.total_licenses) || 0) > (Number(stats.licenses.total_licenses) || 0)) {
+      stats.licenses = Object.assign({}, stats.licenses, srv.licenses);
+    }
+    if (srv.devices && (Number(srv.devices.total_devices) || 0) > (Number(stats.devices.total_devices) || 0)) {
+      stats.devices = Object.assign({}, stats.devices, srv.devices);
+    }
+  }
   window._analyticsData = stats;
   renderAnalyticsUI(stats);
 }
@@ -4049,10 +4142,32 @@ function renderProfitSharingUI(totalRevenue) {
   if ($("psExpenseTableTotal")) $("psExpenseTableTotal").textContent = formatVndNumber(totalExpenses);
   const tbody = $("psExpenseTableBody");
   if (tbody) {
+    // A09-7: Gắn event delegation 1 lần trên tbody, bỏ hoàn toàn onclick/onchange nối chuỗi ${expId}
+    if (!tbody._expDelegated && typeof tbody.addEventListener === "function") {
+      tbody._expDelegated = true;
+      tbody.addEventListener("click", (ev) => {
+        const el = ev.target && typeof ev.target.closest === "function" ? ev.target.closest("[data-exp-action]") : null;
+        if (!el || !tbody.contains(el)) return;
+        const id = el.dataset.expId;
+        const act = el.dataset.expAction;
+        if (act === "payer") toggleProfitSharingExpensePayer(id);
+        else if (act === "preview") previewExpenseReceipt(id);
+        else if (act === "upload") triggerRowReceiptUpload(id);
+        else if (act === "note") editProfitSharingExpenseNote(id);
+        else if (act === "delete") deleteProfitSharingExpense(id);
+      });
+      tbody.addEventListener("change", (ev) => {
+        const el = ev.target && typeof ev.target.closest === "function" ? ev.target.closest("input[data-exp-action='paid']") : null;
+        if (!el || !tbody.contains(el)) return;
+        toggleProfitSharingExpensePaid(el.dataset.expId, Boolean(el.checked));
+      });
+    }
     tbody.innerHTML = "";
     if (!expenses.length) {
       tbody.innerHTML = '<tr><td colspan="8" class="hint" style="text-align:center; padding:12px">🎉 Chưa có khoản chi phí nào. Nhập khoản chi, ghi chú & số tiền phía trên để khai báo.</td></tr>';
     } else {
+      const safeImgRe = /^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/i;
+      const frag = typeof document.createDocumentFragment === "function" ? document.createDocumentFragment() : null;
       expenses.forEach((exp, idx) => {
         const tr = document.createElement("tr");
         const expId = esc(exp.id || ("exp_" + idx));
@@ -4060,32 +4175,34 @@ function renderProfitSharingUI(totalRevenue) {
         const isPaidByToan = (exp.paid_by === 'toan');
         let payerHtml = '', statusHtml = '';
         if (isPaidByToan) {
-          payerHtml = `<button type="button" class="tag admin" style="cursor:pointer; border:1px solid #7dd3fc; background:#e0f2fe; color:#0369a1; font-weight:700; padding:2px 7px; border-radius:4px" onclick="toggleProfitSharingExpensePayer('${expId}')" title="Bấm để đổi người chi trả">👑 Toàn trả</button>`;
-          statusHtml = isPaid ? `<label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-weight:600; color:#16a34a; font-size:12px" title="Đã thanh toán"><input type="checkbox" checked onchange="toggleProfitSharingExpensePaid('${expId}', this.checked)" style="cursor:pointer; width:15px; height:15px"> <span>✅ Đã thanh toán</span></label>` : `<label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-weight:700; color:#dc2626; font-size:12px" title="Chưa thanh toán"><input type="checkbox" onchange="toggleProfitSharingExpensePaid('${expId}', this.checked)" style="cursor:pointer; width:15px; height:15px"> <span>⏳ Chưa thanh toán</span></label>`;
+          payerHtml = `<button type="button" class="tag admin" style="cursor:pointer; border:1px solid #7dd3fc; background:#e0f2fe; color:#0369a1; font-weight:700; padding:2px 7px; border-radius:4px" data-exp-action="payer" data-exp-id="${expId}" title="Bấm để đổi người chi trả">👑 Toàn trả</button>`;
+          statusHtml = isPaid ? `<label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-weight:600; color:#16a34a; font-size:12px" title="Đã thanh toán"><input type="checkbox" checked data-exp-action="paid" data-exp-id="${expId}" style="cursor:pointer; width:15px; height:15px"> <span>✅ Đã thanh toán</span></label>` : `<label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-weight:700; color:#dc2626; font-size:12px" title="Chưa thanh toán"><input type="checkbox" data-exp-action="paid" data-exp-id="${expId}" style="cursor:pointer; width:15px; height:15px"> <span>⏳ Chưa thanh toán</span></label>`;
         } else {
-          payerHtml = `<button type="button" class="tag" style="cursor:pointer; border:1px solid var(--border); background:var(--panel); color:var(--text); font-weight:600; padding:2px 7px; border-radius:4px" onclick="toggleProfitSharingExpensePayer('${expId}')" title="Bấm để đổi người chi trả">💼 Đạt trả</button>`;
-          statusHtml = isPaid ? `<label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-weight:600; color:#16a34a; font-size:12px" title="Đã thanh toán"><input type="checkbox" checked onchange="toggleProfitSharingExpensePaid('${expId}', this.checked)" style="cursor:pointer; width:15px; height:15px"> <span>✅ Đã thanh toán</span></label>` : `<label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-weight:600; color:#d97706; font-size:12px" title="Chưa thanh toán"><input type="checkbox" onchange="toggleProfitSharingExpensePaid('${expId}', this.checked)" style="cursor:pointer; width:15px; height:15px"> <span>⏳ Chưa thanh toán</span></label>`;
+          payerHtml = `<button type="button" class="tag" style="cursor:pointer; border:1px solid var(--border); background:var(--panel); color:var(--text); font-weight:600; padding:2px 7px; border-radius:4px" data-exp-action="payer" data-exp-id="${expId}" title="Bấm để đổi người chi trả">💼 Đạt trả</button>`;
+          statusHtml = isPaid ? `<label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-weight:600; color:#16a34a; font-size:12px" title="Đã thanh toán"><input type="checkbox" checked data-exp-action="paid" data-exp-id="${expId}" style="cursor:pointer; width:15px; height:15px"> <span>✅ Đã thanh toán</span></label>` : `<label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-weight:600; color:#d97706; font-size:12px" title="Chưa thanh toán"><input type="checkbox" data-exp-action="paid" data-exp-id="${expId}" style="cursor:pointer; width:15px; height:15px"> <span>⏳ Chưa thanh toán</span></label>`;
         }
         const noteHtml = exp.note
           ? esc(exp.note)
           : '<span style="color:var(--muted)">—</span>';
-        const receiptHtml = exp.receipt_img
+        const validReceiptUrl = typeof exp.receipt_img === "string" && safeImgRe.test(exp.receipt_img.trim()) ? exp.receipt_img.trim() : "";
+        const receiptHtml = validReceiptUrl
           ? `<div style="display:inline-flex; align-items:center; gap:4px">` +
-            `<img src="${esc(exp.receipt_img)}" style="width:30px; height:30px; object-fit:cover; border-radius:4px; border:1px solid var(--border); cursor:pointer; vertical-align:middle; transition:transform 0.15s" onclick="previewExpenseReceipt('${expId}')" title="Bấm để xem ảnh nghiệm thu / bill xác thực" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">` +
-            `<button type="button" class="small ghost" style="padding:1px 5px; font-size:10px; height:24px" onclick="triggerRowReceiptUpload('${expId}')" title="Đổi ảnh nghiệm thu khác">🔄</button>` +
+            `<img src="${esc(validReceiptUrl)}" style="width:30px; height:30px; object-fit:cover; border-radius:4px; border:1px solid var(--border); cursor:pointer; vertical-align:middle; transition:transform 0.15s" data-exp-action="preview" data-exp-id="${expId}" title="Bấm để xem ảnh nghiệm thu / bill xác thực">` +
+            `<button type="button" class="small ghost" style="padding:1px 5px; font-size:10px; height:24px" data-exp-action="upload" data-exp-id="${expId}" title="Đổi ảnh nghiệm thu khác">🔄</button>` +
             `</div>`
-          : `<button type="button" class="small ghost" style="padding:2px 6px; font-size:11px; border:1px dashed var(--border); white-space:nowrap" onclick="triggerRowReceiptUpload('${expId}')" title="Tải ảnh bill chuyển khoản, hoá đơn hoặc biên bản nghiệm thu">📷 + Ảnh</button>`;
+          : `<button type="button" class="small ghost" style="padding:2px 6px; font-size:11px; border:1px dashed var(--border); white-space:nowrap" data-exp-action="upload" data-exp-id="${expId}" title="Tải ảnh bill chuyển khoản, hoá đơn hoặc biên bản nghiệm thu">📷 + Ảnh</button>`;
         tr.innerHTML =
           `<td><b>${esc(exp.title || "Chi phí")}</b></td>` +
-          `<td class="note-cell" style="cursor:pointer" onclick="editProfitSharingExpenseNote('${expId}')" title="Bấm để sửa ghi chú (note)">${noteHtml} <span style="font-size:11px; opacity:0.4; margin-left:3px">✏️</span></td>` +
+          `<td class="note-cell" style="cursor:pointer" data-exp-action="note" data-exp-id="${expId}" title="Bấm để sửa ghi chú (note)">${noteHtml} <span style="font-size:11px; opacity:0.4; margin-left:3px">✏️</span></td>` +
           `<td style="text-align:center">${payerHtml}</td>` +
           `<td style="text-align:center">${receiptHtml}</td>` +
           `<td class="mono" style="text-align:right; font-weight:600; color:${isPaid ? 'var(--danger)' : '#d97706'}">${formatVndNumber(exp.amount || 0)}</td>` +
           `<td style="text-align:center">${statusHtml}</td>` +
           `<td class="mono" style="text-align:center; font-size:12px; color:var(--muted)">${formatIsoTime(exp.created_at)}</td>` +
-          `<td style="text-align:right"><button class="danger small" style="padding:2px 8px" onclick="deleteProfitSharingExpense('${expId}')" title="Xoá khoản chi này">🗑️</button></td>`;
-        tbody.appendChild(tr);
+          `<td style="text-align:right"><button class="danger small" style="padding:2px 8px" data-exp-action="delete" data-exp-id="${expId}" title="Xoá khoản chi này">🗑️</button></td>`;
+        (frag || tbody).appendChild(tr);
       });
+      if (frag) tbody.appendChild(frag);
     }
   }
   // 10. Ghi chú chung
@@ -4521,14 +4638,17 @@ function bridgeCarUsersToOrders() {
       existing.add(k);
     }
   });
+  // A09-9: Dùng Map O(1) thay .find() O(N*M)
+  const rowByKeyMap = new Map((window._allRows || []).map(r => [String(r.key || "").toUpperCase(), r]));
+  const resellerByIdMap = new Map((window._resellersList || []).map(x => [x.id, x]));
   window._salesData.orders.forEach(o => {
     if (o.license_key) {
-      const matchKey = (window._allRows || []).find(r => (r.key || "").toUpperCase() === o.license_key.toUpperCase());
+      const matchKey = rowByKeyMap.get(String(o.license_key).toUpperCase());
       if (matchKey) {
         if (o.id && o.id.startsWith("auto-") && matchKey.active === false) o.status = "cancelled";
         if ((matchKey.issued_by_reseller || matchKey.reseller_id) && Number(matchKey.reseller_price) > 0) {
           o.amount = Number(matchKey.reseller_price); o.price_rule_applied = "reseller_wholesale"; o.reseller_id = matchKey.reseller_id || o.reseller_id;
-        } else { if (o.gross_amount == null) o.gross_amount = Number(o.amount) || 0; /* 16/11: chỉ mã Toàn ĐÃ DUYỆT mới trừ % hoa hồng đại lý; tính từ gross nên chạy lặp không trừ chồng, bác thì trả lại đủ */ if (matchKey.reseller_id && (matchKey.reseller_status === "approved" || Number(o.commission_amount) > 0)) { const rv = (window._resellersList || []).find(x => x.id === matchKey.reseller_id) || {}, life = o.plan_id === "lifetime" || (o.plan_id === "icar_discount" && o.gross_amount >= 5000000), rate = Number(life ? (rv.discount_rate_lifetime ?? 35) : (rv.discount_rate_yearly ?? 40)), base = /icar/.test(o.plan_id || "") ? Math.max(0, o.gross_amount - 2730000) : o.gross_amount, comm = Number(o.commission_amount) > 0 ? Number(o.commission_amount) : Math.round(base * rate / 100); o.amount = o.gross_amount - comm; o.reseller_commission = comm; o.commission_reseller_id = matchKey.reseller_id; o.price_rule_applied = "reseller_commission"; } else if (o.price_rule_applied === "reseller_commission") { o.amount = o.gross_amount; o.reseller_commission = 0; o.commission_reseller_id = null; o.price_rule_applied = "standard"; } }
+        } else { if (o.gross_amount == null) o.gross_amount = Number(o.amount) || 0; /* 16/11: chỉ mã Toàn ĐÃ DUYỆT mới trừ % hoa hồng đại lý; tính từ gross nên chạy lặp không trừ chồng, bác thì trả lại đủ */ if (matchKey.reseller_id && (matchKey.reseller_status === "approved" || Number(o.commission_amount) > 0)) { const rv = resellerByIdMap.get(matchKey.reseller_id) || {}, life = o.plan_id === "lifetime" || (o.plan_id === "icar_discount" && o.gross_amount >= 5000000), rate = Number(life ? (rv.discount_rate_lifetime ?? 35) : (rv.discount_rate_yearly ?? 40)), base = /icar/.test(o.plan_id || "") ? Math.max(0, o.gross_amount - 2730000) : o.gross_amount, comm = Number(o.commission_amount) > 0 ? Number(o.commission_amount) : Math.round(base * rate / 100); o.amount = o.gross_amount - comm; o.reseller_commission = comm; o.commission_reseller_id = matchKey.reseller_id; o.price_rule_applied = "reseller_commission"; } else if (o.price_rule_applied === "reseller_commission") { o.amount = o.gross_amount; o.reseller_commission = 0; o.commission_reseller_id = null; o.price_rule_applied = "standard"; } }
       }
     }
   });
@@ -4542,6 +4662,30 @@ async function loadSalesData() {
   try {
     const res = await api("/rest/v1/rpc/admin_get_sales_data", { method: "POST", body: "{}" });
     const data = await res.json();
+    // A09-9: Tự động tải tiếp các trang đơn hàng phía server nếu tổng đơn vượt LIMIT 150
+    if (data && data.orders_truncated && Array.isArray(data.orders)) {
+      const totalOrd = Number(data.orders_total) || 0;
+      const seenIds = new Set(data.orders.map(o => o.id));
+      for (let off = data.orders.length; off < Math.min(totalOrd, 1500); off += 150) {
+        try {
+          const pRes = await api("/rest/v1/rpc/admin_get_orders_page", {
+            method: "POST",
+            body: JSON.stringify({ p_limit: 150, p_offset: off })
+          });
+          const page = await pRes.json();
+          const batch = (page && Array.isArray(page.orders)) ? page.orders : [];
+          if (!batch.length) break;
+          for (const item of batch) {
+            if (!seenIds.has(item.id)) {
+              seenIds.add(item.id);
+              data.orders.push(item);
+            }
+          }
+          if (batch.length < 150) break;
+        } catch (_) { break; }
+      }
+      data.orders_truncated = data.orders.length < totalOrd;
+    }
     window._salesData = data;
     bridgeCarUsersToOrders();
     if (typeof renderTable === "function") renderTable();
@@ -4562,7 +4706,8 @@ async function loadSalesData() {
     $("salesReconMode").value = s.reconciliation_mode || "both"; $("salesWebhookProvider").value = s.webhook_provider || "sepay";
     setTelegramChatIdsToUI(s.telegram_chat_id || "5218387973, 1641294365");
     $("salesTelegramNotiEnabled").checked = (s.telegram_noti_enabled !== false); $("salesTelegramBotToken").value = "";
-    $("salesTelegramBotTokenHint").textContent = s.telegram_bot_token ? "✅ Máy chủ đã có token. Để trống nếu không muốn đổi." : "⚠️ Máy chủ CHƯA có token — Telegram sẽ không chạy tới khi dán token vào đây rồi bấm Lưu.";
+    const hasBotTok = Boolean(s.has_telegram_bot_token || s.telegram_bot_token);
+    $("salesTelegramBotTokenHint").textContent = hasBotTok ? "✅ Máy chủ đã có token (ẩn an toàn ở server). Để trống nếu không muốn đổi." : "⚠️ Máy chủ CHƯA có token — Telegram sẽ không chạy tới khi dán token vào đây rồi bấm Lưu.";
     if (s.profit_sharing && typeof s.profit_sharing === "object") window._profitSharingData = s.profit_sharing;
     else { try { const local = localStorage.getItem("geely_profit_sharing"); if (local) window._profitSharingData = JSON.parse(local); } catch (e) {} }
     if (!window._profitSharingData) window._profitSharingData = { toan_received: 0, general_note: "", expenses: [] };
@@ -4572,14 +4717,16 @@ async function loadSalesData() {
     showMsg(orderMsg, "err", "Lỗi tải dữ liệu bán hàng: " + err.message);
   }
 }
-let salesOrderCodeKeyword = "", salesOrderFromTime = null, salesOrderToTime = null;
+let salesOrderCodeKeyword = "", salesOrderFromTime = null, salesOrderToTime = null, _salesSearchDebounce = null;
 function onSalesOrderSearchChange() {
   salesOrderSearchKeyword = $("salesOrderSearchInput").value.trim().toLowerCase();
-  renderSalesOrdersTable();
+  clearTimeout(_salesSearchDebounce);
+  _salesSearchDebounce = setTimeout(() => { renderSalesOrdersTable(); }, 200);
 }
 function onSalesOrderCodeChange() {
   salesOrderCodeKeyword = ($("salesOrderCodeInput") ? $("salesOrderCodeInput").value : "").trim().toLowerCase();
-  renderSalesOrdersTable();
+  clearTimeout(_salesSearchDebounce);
+  _salesSearchDebounce = setTimeout(() => { renderSalesOrdersTable(); }, 200);
 }
 function onSalesOrderDateTimeChange() {
   const fVal = $("salesOrderFromDate") ? $("salesOrderFromDate").value : "", tVal = $("salesOrderToDate") ? $("salesOrderToDate").value : "";
@@ -4669,6 +4816,7 @@ function renderSalesOrdersTable() {
   const _sess = typeof getSession === "function" ? getSession() : null, _sph = _sess && _sess.admin_phone && typeof normalizePhoneJs === "function" ? normalizePhoneJs(_sess.admin_phone) : "", myPartner = (window._splitDashboard && window._splitDashboard.my_partner) || (isSuperAdminToan() ? "toan" : (_sph === "0762629292" ? "dat" : null));
   const partnerLabel = p => p === "toan" ? "Toàn" : (p === "dat" ? "Đạt" : (p || "Hệ thống"));
   const channelLabel = c => c === "telegram" ? "Telegram" : (c === "admin_web" ? "Web Admin" : (c === "webhook" ? "Webhook" : (c || "")));
+  const frag = typeof document.createDocumentFragment === "function" ? document.createDocumentFragment() : null;
   filtered.forEach((o, idx) => {
     const tr = document.createElement("tr");
     const displayAmount = Number(o.amount || o.final_amount) || 0, d = o.paid_at ? new Date(o.paid_at) : new Date(o.created_at);
@@ -4685,16 +4833,16 @@ function renderSalesOrdersTable() {
     else if (o.status === "provisional_revoked") actorLineHtml = '<div style="font-size:11px; color:var(--err); font-weight:600">🚫 ' + esc(partnerLabel(o.provisional_revoked_by)) + ' thu hồi' + (o.provisional_revoked_at ? ' · ' + formatIsoTime(o.provisional_revoked_at) : '') + '</div>';
     else if (o.status === "pending" || o.status === "payment_mismatch") actorLineHtml = '<div class="hint" style="font-size:11px">⏳ Chờ <b>' + esc(targetName) + '</b> duyệt</div>' + nudgeHint;
     const actorCellHtml = bankLineHtml + actorLineHtml;
-    const dataAttrs = 'data-order-id="' + esc(o.id) + '" data-order-code="' + esc(o.order_code) + '"';
+    const dataAttrs = 'data-order-id="' + esc(o.id) + '" data-order-code="' + esc(o.order_code || '') + '" data-license-key="' + esc(o.license_key || '') + '"';
     let actionsHtml = '<span style="color:var(--muted)">-</span>';
     if (o.status === "pending" || o.status === "payment_mismatch") {
       actionsHtml = isOtherPartnerOrder
         ? '<button class="small" ' + dataAttrs + ' onclick="nudgeOrder(this.dataset.orderId, this.dataset.orderCode, this)">🔔 Hối ' + esc(targetName) + '</button>' + (o.status === "pending" ? ' <button class="ghost small" ' + dataAttrs + ' onclick="provisionalUnlockOrder(this.dataset.orderId, this.dataset.orderCode, this)">⏱️ Tạm 24h</button>' : '') + ' <button class="ghost small danger" ' + dataAttrs + ' onclick="cancelOrder(this.dataset.orderId, this.dataset.orderCode, this)">❌ Huỷ</button>'
         : '<button class="small" ' + dataAttrs + ' onclick="confirmOrder(this.dataset.orderId, this.dataset.orderCode, this)">✅ Duyệt</button> <button class="ghost small danger" ' + dataAttrs + ' onclick="cancelOrder(this.dataset.orderId, this.dataset.orderCode, this)">❌ Huỷ</button>';
     } else if (o.status === "provisional_unlocked") {
-      actionsHtml = (isOtherPartnerOrder ? '<button class="small" ' + dataAttrs + ' onclick="nudgeOrder(this.dataset.orderId, this.dataset.orderCode, this)">🔔 Hối ' + esc(targetName) + '</button>' : '<button class="small" onclick="confirmSplitOrderNow(\'' + esc(o.id) + '\')">✅ Chốt nhận tiền</button>') + (!isOtherPartnerOrder || o.provisional_unlocked_by === myPartner ? ' <button class="ghost small danger" onclick="revokeSplitProvisional(\'' + esc(o.id) + '\')">🚫 Thu hồi tạm</button>' : '');
+      actionsHtml = (isOtherPartnerOrder ? '<button class="small" ' + dataAttrs + ' onclick="nudgeOrder(this.dataset.orderId, this.dataset.orderCode, this)">🔔 Hối ' + esc(targetName) + '</button>' : '<button class="small" ' + dataAttrs + ' onclick="confirmSplitOrderNow(this.dataset.orderId)">✅ Chốt nhận tiền</button>') + (!isOtherPartnerOrder || o.provisional_unlocked_by === myPartner ? ' <button class="ghost small danger" ' + dataAttrs + ' onclick="revokeSplitProvisional(this.dataset.orderId)">🚫 Thu hồi tạm</button>' : '');
     }
-    const delBtn = isSuperAdminToan() ? '<button class="ghost small danger" onclick="deleteSalesOrder(\'' + esc(o.id) + '\', \'' + esc(o.order_code || '') + '\', \'' + esc(o.license_key || '') + '\')" title="Xoá đơn hàng khỏi bảng">🗑️ Xoá</button>' : '';
+    const delBtn = isSuperAdminToan() ? '<button class="ghost small danger" ' + dataAttrs + ' onclick="deleteSalesOrder(this.dataset.orderId, this.dataset.orderCode, this.dataset.licenseKey)" title="Xoá đơn hàng khỏi bảng">🗑️ Xoá</button>' : '';
     if (delBtn) actionsHtml = actionsHtml === '<span style="color:var(--muted)">-</span>' ? delBtn : actionsHtml + ' ' + delBtn;
     const misAmt = o.status === "payment_mismatch" && o.metadata && (o.metadata.received_amount || o.metadata.actual_amount);
     const mismatchNotice = misAmt ? '<div class="hint mono" style="color:var(--warn); font-size:11px">Nhận: ' + formatVndNumber(misAmt) + '</div>' : '';
@@ -4724,14 +4872,25 @@ function renderSalesOrdersTable() {
       '<td class="mono nowrap" style="font-weight:600; text-align:right">' + amountCellHtml + '</td>' +
       '<td class="nowrap">' + statusBadge + '</td><td class="nowrap">' + actorCellHtml + '</td><td class="mono nowrap">' + licHtml + '</td>' +
       '<td style="text-align:right; min-width:140px"><div class="actions" style="justify-content:flex-end">' + actionsHtml + '</div></td>';
-    tbody.appendChild(tr);
+    (frag || tbody).appendChild(tr);
   });
+  if (frag) tbody.appendChild(frag);
 }
 async function deleteSalesOrder(orderId, orderCode, licenseKey) {
   if (!isSuperAdminToan()) { alert("Chỉ tài khoản Admin Toàn (0333332093) mới có quyền xoá đơn hàng."); return; }
   if (!confirm("Xoá đơn hàng " + (orderCode || orderId) + "?")) return;
   try {
-    if (orderId && !orderId.startsWith("auto-")) await api("/rest/v1/orders?id=eq." + encodeURIComponent(orderId), { method: "DELETE" });
+    // V05-NEW-1: Xoá đơn lẻ qua RPC admin_delete_order (kiểm tra owner & chống xoá đơn đã phát sinh tiền)
+    if (orderId && !orderId.startsWith("auto-")) {
+      const delRes = await api("/rest/v1/rpc/admin_delete_order", {
+        method: "POST",
+        body: JSON.stringify({ p_order_id: orderId })
+      });
+      const delData = await delRes.json();
+      if (!delData || !delData.success) {
+        throw new Error((delData && (delData.message || delData.reason)) || "Không thể xoá đơn hàng");
+      }
+    }
     if (orderId) _deletedOrders.add(orderId);
     if (licenseKey) _deletedOrders.add(licenseKey.toUpperCase());
     try { localStorage.setItem("geely_deleted_orders", JSON.stringify(Array.from(_deletedOrders))); } catch (_) {}
@@ -4866,9 +5025,9 @@ async function loadSplit6040Dashboard() {
     if ($("splitNetHeldDat")) $("splitNetHeldDat").textContent = formatVndNumber(Number(pos.net_held_dat) || 0); if ($("splitEntitledDatHint")) $("splitEntitledDatHint").textContent = `Được hưởng 40% + Quỹ giữ hộ: ${formatVndNumber(Number(pos.entitled_dat) || 0)} • Vốn ICAR: ${formatVndNumber(Number(pos.total_icar_cogs) || 0)}`;
     const cust = (Number(pos.reseller_wallet_liability) || 0) + (Number(pos.sale_commission_payable) || 0), dT = Number(pos.delta_toan) || 0, provs = Array.isArray(d.provisional_orders) ? d.provisional_orders : [], pBan = $("splitProvisionalBanner"), attrs = Array.isArray(d.pending_attributions) ? d.pending_attributions : [], aEl = $("splitPendingAttributionsList"), apps = Array.isArray(d.pending_approvals) ? d.pending_approvals : [], apEl = $("splitPendingApprovalsList"), led = Array.isArray(d.recent_ledger) ? d.recent_ledger.slice(0, 15) : [], lBody = $("splitRecentLedgerBody");
     if ($("splitCustodialFund")) $("splitCustodialFund").textContent = formatVndNumber(cust); if ($("splitDeltaSummary")) $("splitDeltaSummary").textContent = (dT < 0 ? `Đạt đang cầm dư của Toàn: ${formatVndNumber(Math.abs(dT))}` : (dT > 0 ? `Toàn đang cầm dư của Đạt: ${formatVndNumber(dT)}` : "Cân bằng 0 ₫")) + ` • Buffer Đạt: ${formatVndNumber(Number(f.buffer_dat) || 0)}`;
-    if (pBan) { if (!provs.length) pBan.style.display = "none"; else { pBan.style.display = ""; pBan.innerHTML = `<b>⏱️ Có ${provs.length} đơn đang DÙNG TẠM 24H chờ chủ TK xác nhận tiền:</b> ` + provs.map(o => `<div style="margin-top:4px; display:flex; gap:8px; align-items:center; flex-wrap:wrap"><code>${esc(o.order_code)}</code> • ${esc(o.owner_name || "")} • <b>${formatVndNumber(Number(o.amount) || 0)}</b> • TK nhận: <b>${esc(String(o.routed_partner || "dat").toUpperCase())}</b> ${myP === (o.routed_partner || "dat") ? `<button class="small" onclick="confirmSplitOrderNow('${esc(o.id)}')">✅ Chốt nhận tiền</button>` : ""} <button class="ghost small danger" onclick="revokeSplitProvisional('${esc(o.id)}')">🚫 Thu hồi tạm</button></div>`).join(""); } }
-    if (aEl) aEl.innerHTML = !attrs.length ? "Chưa có yêu cầu chờ Toàn duyệt." : attrs.map(r => `<div style="border-top:1px dashed var(--border); padding:6px 0"><b>${esc(r.source_type)}</b> • Đơn <code>${esc(r.order_code || r.license_key || "")}</code> • ${esc(r.proof_note || "")} ${r.proof_image_url && /^https?:\/\//i.test(r.proof_image_url) ? `<a href="${esc(r.proof_image_url)}" target="_blank" rel="noopener noreferrer">[Xem ảnh]</a>` : ""}${isOwn ? ` <button class="small" onclick="reviewSplitAttribution('${esc(r.id)}','approved')">✅ Duyệt</button> <button class="ghost small danger" onclick="reviewSplitAttribution('${esc(r.id)}','rejected')">❌ Bác</button>` : " <i>(Chờ Toàn duyệt)</i>"}</div>`).join("");
-    if ($("splitPendingApprovalsCount")) $("splitPendingApprovalsCount").textContent = apps.length + " phiếu"; if (apEl) apEl.innerHTML = !apps.length ? "Không có phiếu chờ duyệt 2 chiều." : apps.map(a => `<div style="border-top:1px dashed var(--border); padding:6px 0"><b>${esc(a.proposal_type)}</b> (${esc(String(a.proposed_by || "").toUpperCase())} đề xuất): ${esc(a.note || "")} <div class="mono hint" style="margin:2px 0; font-size:11px; word-break:break-all">${esc(JSON.stringify(a.payload || {}))}</div>${a.required_approver === myP ? `<button class="small" onclick="reviewSplitFinanceApproval('${esc(a.id)}',true)">✅ Đồng ý</button> <button class="ghost small danger" onclick="reviewSplitFinanceApproval('${esc(a.id)}',false)">❌ Từ chối</button>` : `<i>(Chờ ${esc(String(a.required_approver || "").toUpperCase())} duyệt)</i>`}</div>`).join("");
+    if (pBan) { if (!provs.length) pBan.style.display = "none"; else { pBan.style.display = ""; pBan.innerHTML = `<b>⏱️ Có ${provs.length} đơn đang DÙNG TẠM 24H chờ chủ TK xác nhận tiền:</b> ` + provs.map(o => `<div style="margin-top:4px; display:flex; gap:8px; align-items:center; flex-wrap:wrap"><code>${esc(o.order_code)}</code> • ${esc(o.owner_name || "")} • <b>${formatVndNumber(Number(o.amount) || 0)}</b> • TK nhận: <b>${esc(String(o.routed_partner || "dat").toUpperCase())}</b> ${myP === (o.routed_partner || "dat") ? `<button class="small" data-id="${esc(o.id)}" onclick="confirmSplitOrderNow(this.dataset.id)">✅ Chốt nhận tiền</button>` : ""} <button class="ghost small danger" data-id="${esc(o.id)}" onclick="revokeSplitProvisional(this.dataset.id)">🚫 Thu hồi tạm</button></div>`).join(""); } }
+    if (aEl) aEl.innerHTML = !attrs.length ? "Chưa có yêu cầu chờ Toàn duyệt." : attrs.map(r => `<div style="border-top:1px dashed var(--border); padding:6px 0"><b>${esc(r.source_type)}</b> • Đơn <code>${esc(r.order_code || r.license_key || "")}</code> • ${esc(r.proof_note || "")} ${r.proof_image_url && /^https?:\/\//i.test(r.proof_image_url) ? `<a href="${esc(r.proof_image_url)}" target="_blank" rel="noopener noreferrer">[Xem ảnh]</a>` : ""}${isOwn ? ` <button class="small" data-id="${esc(r.id)}" onclick="reviewSplitAttribution(this.dataset.id,'approved')">✅ Duyệt</button> <button class="ghost small danger" data-id="${esc(r.id)}" onclick="reviewSplitAttribution(this.dataset.id,'rejected')">❌ Bác</button>` : " <i>(Chờ Toàn duyệt)</i>"}</div>`).join("");
+    if ($("splitPendingApprovalsCount")) $("splitPendingApprovalsCount").textContent = apps.length + " phiếu"; if (apEl) apEl.innerHTML = !apps.length ? "Không có phiếu chờ duyệt 2 chiều." : apps.map(a => `<div style="border-top:1px dashed var(--border); padding:6px 0"><b>${esc(a.proposal_type)}</b> (${esc(String(a.proposed_by || "").toUpperCase())} đề xuất): ${esc(a.note || "")} <div class="mono hint" style="margin:2px 0; font-size:11px; word-break:break-all">${esc(JSON.stringify(a.payload || {}))}</div>${a.required_approver === myP ? `<button class="small" data-id="${esc(a.id)}" onclick="reviewSplitFinanceApproval(this.dataset.id,true)">✅ Đồng ý</button> <button class="ghost small danger" data-id="${esc(a.id)}" onclick="reviewSplitFinanceApproval(this.dataset.id,false)">❌ Từ chối</button>` : `<i>(Chờ ${esc(String(a.required_approver || "").toUpperCase())} duyệt)</i>`}</div>`).join("");
     if (lBody) lBody.innerHTML = !led.length ? '<tr><td colspan="8" class="hint" style="text-align:center">Chưa có bút toán sổ cái.</td></tr>' : led.map(x => `<tr><td>${esc(new Date(x.created_at).toLocaleString("vi-VN"))}</td><td><code>${esc(x.event_type)}</code></td><td>${esc((x.paid_partner || "-").toUpperCase())}</td><td class="mono" style="text-align:right">${formatVndNumber(Number(x.delta_cash_toan) || 0)}</td><td class="mono" style="text-align:right">${formatVndNumber(Number(x.delta_cash_dat) || 0)}</td><td class="mono" style="text-align:right">${formatVndNumber(Number(x.delta_profit) || 0)}</td><td class="mono" style="text-align:right">${formatVndNumber((Number(x.delta_reseller_liability) || 0) + (Number(x.delta_sale_payable) || 0))}</td><td>${esc(x.note || "")}</td></tr>`).join("");
     if (typeof renderSalesOrdersTable === "function") renderSalesOrdersTable();
   } catch (e) { console.warn("loadSplit6040Dashboard:", e); }
@@ -4885,44 +5044,8 @@ async function openUpsertSaleAgentPrompt() { if (isSplitDemo()) return alert("Ch
 async function confirmSplitOrderNow(orderId) { if (isSplitDemo()) return alert("Chế độ DEMO."); if (!confirm("Xác nhận tiền ĐÃ VÀO tài khoản của chính bạn và chốt nâng cấp mã?")) return; try { const res = await api("/rest/v1/rpc/admin_confirm_order", { method: "POST", body: JSON.stringify({ p_order_id: orderId, p_note: "Chốt nhận tiền từ đơn tạm 24h" }) }), d = await res.json(); alert(d && d.success ? "✅ Đã chốt nhận tiền & nâng cấp mã thành công!" : ("❌ " + ((d && (d.message || d.reason)) || "Lỗi"))); await loadSalesData(); } catch (e) { alert("❌ " + e.message); } }
 async function revokeSplitProvisional(orderId) { if (isSplitDemo()) return alert("Chế độ DEMO."); if (!confirm("Thu hồi & khoá mã tạm 24h này?")) return; try { const res = await api("/rest/v1/rpc/admin_revoke_provisional_order", { method: "POST", body: JSON.stringify({ p_order_id: orderId }) }), d = await res.json(); alert(d && d.success ? "✅ Đã thu hồi mã tạm!" : ("❌ " + ((d && (d.message || d.reason)) || "Lỗi"))); await loadSalesData(); } catch (e) { alert("❌ " + e.message); } }
 // ==================== TELEGRAM BOT CONFIG & CHAT ID LIST ====================
-// 🔴 01/09/2026 — GỠ TOKEN NHÚNG CỨNG.
-//
-// Token bot thật từng nằm plaintext ngay tại đây và được dùng ở 4 chỗ bên dưới. Mà chính file
-// này được **deploy CÔNG KHAI** (toanmobile.github.io/geely-ex2-artifacts/admin/, repo artifacts
-// là PUBLIC) ⇒ ai mở trang cũng đọc được token, tức là **làm chủ con bot**: cướp webhook duyệt
-// đơn, đọc mọi tin nhắn gửi tới bot. Đo 01/09/2026: token đó còn sống trên trang public từ
-// 28/08/2026 cho tới lúc chủ xe /revoke.
-//
-// Máy chủ đã có sẵn chỗ đúng từ bản siết 31/08: cột `sales_settings.telegram_bot_token`
-// (mặc định RỖNG). Nay client lấy lúc chạy qua `admin_get_sales_data` — RPC phải đăng nhập —
-// đúng khuôn mẫu đã dùng cho `telegram_webhook_secret`.
-//
-// ⚠️ ĐỪNG đặt lại giá trị mặc định ở đây, kể cả "token test". Trang này là trang CÔNG KHAI.
-async function getTelegramBotToken() {
-  const fromUi = ($("salesTelegramBotToken") || {}).value;
-  if (fromUi && fromUi.trim()) return fromUi.trim();
-  let t = ((window._salesData || {}).settings || {}).telegram_bot_token || "";
-  if (!t) {
-    try {
-      const res = await api("/rest/v1/rpc/admin_get_sales_data", { method: "POST", body: "{}" });
-      const data = await res.json();
-      window._salesData = data;
-      t = ((data || {}).settings || {}).telegram_bot_token || "";
-    } catch (e) {
-      // để rỗng — mọi nơi gọi đều fail-closed và nói rõ lý do
-    }
-  }
-  return t;
-}
-/** Fail-closed dùng chung cho 3 nút gọi thẳng api.telegram.org. */
-async function requireTelegramBotToken() {
-  const t = await getTelegramBotToken();
-  if (!t) {
-    showMsg($("salesTelegramSaveMsg"), "err",
-      "Chưa có token bot — dán token (@BotFather) vào ô 'Token bot Telegram' rồi bấm Lưu cấu hình.");
-  }
-  return t;
-}
+// A09-7: Tuyệt đối KHÔNG tải hay đọc plaintext telegram_bot_token / telegram_webhook_secret xuống trình duyệt.
+// Toàn bộ thao tác gửi test & đăng ký webhook đều thực hiện phía máy chủ qua RPC PostgreSQL (pg_net).
 function getTelegramChatItemsFromUI() {
   const container = $("telegramChatListContainer");
   if (!container) return [];
@@ -5051,215 +5174,65 @@ async function saveTelegramBotConfig() {
   }
 }
 async function fetchTelegramChatId() {
-  const token = await requireTelegramBotToken();
-  if (!token) return;
-  const tokens = String(token).split(/[\s,;\n\r]+/).filter(Boolean);
-  if (tokens.length === 0) return;
-  showMsg($("salesTelegramSaveMsg"), "", "⏳ Đang quét tin nhắn mới nhất từ Bot...");
-  try {
-    let foundChat = null;
-    for (const t of tokens) {
-      try {
-        const res = await fetch("https://api.telegram.org/bot" + t + "/getUpdates?offset=-10&limit=10");
-        const data = await res.json();
-        if (data && data.ok && data.result && data.result.length > 0) {
-          const lastUpdate = data.result[data.result.length - 1];
-          const msg = lastUpdate.message || (lastUpdate.callback_query && lastUpdate.callback_query.message);
-          const chat = (msg && msg.chat) || (lastUpdate.callback_query && lastUpdate.callback_query.from);
-          if (chat && chat.id) {
-            foundChat = { id: String(chat.id), name: chat.first_name || chat.title || chat.username || "Admin" };
-            break;
-          }
-        }
-      } catch (inner) {}
-    }
-    if (foundChat) {
-      const currentItems = getTelegramChatItemsFromUI();
-      if (!currentItems.some(x => x.id === foundChat.id)) {
-        addTelegramChatRow(foundChat.id, foundChat.name);
-        showMsg($("salesTelegramSaveMsg"), "ok", "✅ Đã thêm: " + foundChat.name + " (" + foundChat.id + "). Hãy bấm [Lưu Cấu hình Telegram].");
-        alert("🎉 Đã thêm thành công!\nTên: " + foundChat.name + "\nChat ID: " + foundChat.id + "\n\nHãy bấm [Lưu Cấu hình Telegram] để hoàn tất.");
-      } else {
-        alert("ℹ️ Chat ID: " + foundChat.id + " (" + foundChat.name + ") đã có sẵn trong danh sách.");
-      }
-    } else {
-      alert("⚠️ Chưa tìm thấy tin nhắn mới nào!\n\nVui lòng mở ứng dụng Telegram, tìm bot @ToanAgent1993Bot (hoặc bấm link t.me/ToanAgent1993Bot), bấm START (hoặc gửi tin nhắn /start) rồi bấm lại nút này.");
-      showMsg($("salesTelegramSaveMsg"), "err", "Chưa có tin nhắn nào tới bot. Hãy mở bot và bấm Start.");
-    }
-  } catch (err) {
-    showMsg($("salesTelegramSaveMsg"), "err", "Lỗi kết nối Telegram: " + err.message);
-    alert("❌ Lỗi gọi API Telegram: " + err.message);
-  }
+  // A09-7: Không gọi getUpdates bằng token trên trình duyệt (lộ token & xung đột với webhook đang bật).
+  // Webhook phía server tự trả về Chat ID ngay khi người dùng nhắn /start cho bot.
+  const msg = "🔒 Để bảo mật token Bot (không đưa token xuống trình duyệt) và tránh xung đột Webhook:\n\n"
+    + "1. Mở Telegram và tìm bot @ToanAgent1993Bot (hoặc @TranDatGeelyAppbot).\n"
+    + "2. Bấm nút START (hoặc gửi lệnh /start).\n"
+    + "3. Bot sẽ tự động trả lời ngay lập tức kèm Chat ID của bạn — sao chép số đó dán vào danh sách trên rồi bấm [Lưu Cấu hình Telegram].";
+  showMsg($("salesTelegramSaveMsg"), "ok", "ℹ️ Mở bot Telegram và gửi /start — bot sẽ tự trả về Chat ID ngay lập tức.");
+  alert(msg);
 }
 async function testTelegramNoti() {
   const items = getTelegramChatItemsFromUI();
   if (items.length === 0) {
-    alert("⚠️ Vui lòng nhập ít nhất một Chat ID hoặc bấm [🔍 Quét tự động (/start)] trước khi thử nghiệm.");
+    alert("⚠️ Vui lòng nhập ít nhất một Chat ID rồi bấm [Lưu Cấu hình Telegram] trước khi thử nghiệm.");
     return;
   }
-  const token = await requireTelegramBotToken();
-  if (!token) return;
-  const tokens = String(token).split(/[\s,;\n\r]+/).map(s => s.trim()).filter(Boolean);
-  if (tokens.length === 0) return;
-  showMsg($("salesTelegramSaveMsg"), "", "⏳ Đang gửi tin nhắn test (" + tokens.length + " Bot) tới " + items.length + " Chat ID...");
+  showMsg($("salesTelegramSaveMsg"), "", "⏳ Đang gửi tin nhắn test phía máy chủ (RPC admin_test_telegram_noti)...");
   try {
-    const successList = [];
-    const failList = [];
-    const sampleTime = new Date().toLocaleString("vi-VN");
-    const sampleCode = "ORD-TEST-" + Math.floor(1000 + Math.random() * 9000);
-    const text = "🚗 <b>CÓ ĐƠN HÀNG MỚI ĐỢI DUYỆT (MẪU THỬ NGHIỆM)!</b>\n"
-      + "━━━━━━━━━━━━━━━━━━━\n"
-      + "📦 <b>Mã đơn:</b> <code>" + sampleCode + "</code>\n"
-      + "👤 <b>Khách hàng:</b> Nguyễn Văn A (<code>0987654321</code>)\n"
-      + "💎 <b>Gói:</b> Gói Trọn Đời (Lifetime)\n"
-      + "💰 <b>Số tiền:</b> <b>1,500,000 đ</b>\n"
-      + "🎁 <b>Ưu đãi:</b> Giảm 10% (Áp mã khuyến mãi)\n"
-      + "📱 <b>Thiết bị:</b> Đầu xe Geely EX2 (IHU629G - Flyme Auto)\n"
-      + "⏰ <b>Thời gian:</b> " + sampleTime + "\n"
-      + "━━━━━━━━━━━━━━━━━━━\n"
-      + "👉 <i>Bấm nút [✅ Duyệt & Cấp mã] hoặc [❌ Huỷ đơn] bên dưới để kiểm tra tính năng duyệt tức thì:</i>";
-    const sentMsgs = [];
-    for (let bi = 0; bi < tokens.length; bi++) {
-      const tk = tokens[bi];
-      const botShort = tk.split(":")[0] || "Bot";
-      for (let ci = 0; ci < items.length; ci++) {
-        const it = items[ci];
-        const c = it.id;
-        const baseLabel = it.name ? `${it.name} (${c})` : c;
-        const label = tokens.length > 1 ? `${baseLabel} [Bot ${botShort}]` : baseLabel;
-        try {
-          const res = await fetch("https://api.telegram.org/bot" + tk + "/sendMessage", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              chat_id: c,
-              text: text,
-              parse_mode: "HTML",
-              reply_markup: {
-                inline_keyboard: [
-                  [{ text: "✅ Duyệt & Cấp mã (Test)", callback_data: "test_approve" }],
-                  [{ text: "❌ Huỷ đơn (Test)", callback_data: "test_cancel" }]
-                ]
-              }
-            })
-          });
-          const data = await res.json();
-          if (data.ok) {
-            successList.push(label);
-            if (data.result && data.result.message_id) {
-              sentMsgs.push({ tk, bi: bi + 1, ci: ci + 1, chatId: c, msgId: data.result.message_id });
-            }
-          } else {
-            let reason = data.description || "Lỗi gửi";
-            if (reason.includes("chat not found") || reason.includes("initiate conversation") || data.error_code === 400 || data.error_code === 403) {
-              reason = "Chưa bấm Start bot (Mở t.me/ToanAgent1993Bot hoặc t.me/TranDatGeelyAppbot bấm START)";
-            }
-            failList.push({ label, error: reason });
-          }
-        } catch (e) {
-          failList.push({ label, error: e.message });
-        }
-      }
-    }
-    if (sentMsgs.length > 1) {
-      const compactTriples = sentMsgs.map(m => `${m.bi}.${m.ci}.${m.msgId}`).join(",");
-      if (("test_approve:" + compactTriples).length <= 64) {
-        await Promise.all(sentMsgs.map(m =>
-          fetch("https://api.telegram.org/bot" + m.tk + "/editMessageReplyMarkup", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              chat_id: m.chatId,
-              message_id: m.msgId,
-              reply_markup: {
-                inline_keyboard: [
-                  [{ text: "✅ Duyệt & Cấp mã (Test)", callback_data: "test_approve:" + compactTriples }],
-                  [{ text: "❌ Huỷ đơn (Test)", callback_data: "test_cancel:" + compactTriples }]
-                ]
-              }
-            })
-          }).catch(() => {})
-        ));
-      }
-    }
-    const totalTargets = items.length * tokens.length;
-    if (failList.length === 0) {
-      const okMsg = "🎉 Đã gửi thành công tới toàn bộ " + successList.length + "/" + totalTargets + " lượt nhận:\n• " + successList.join("\n• ");
-      showMsg($("salesTelegramSaveMsg"), "ok", "✅ Đã gửi thành công tới toàn bộ " + successList.length + " lượt nhận!");
-      alert(okMsg);
-    } else if (successList.length > 0) {
-      const warnMsg = "⚠️ Đã gửi " + successList.length + "/" + totalTargets + " lượt nhận thành công:\n\n"
-        + "✅ THÀNH CÔNG (" + successList.length + "):\n• " + successList.join("\n• ") + "\n\n"
-        + "❌ THẤT BẠI (" + failList.length + "):\n"
-        + failList.map(f => "• " + f.label + ": " + f.error).join("\n")
-        + "\n\n👉 Lưu ý: Người chưa nhận được cần mở bot (@ToanAgent1993Bot / @TranDatGeelyAppbot) và bấm nút [START] một lần duy nhất để cho phép bot gửi tin nhắn.";
-      showMsg($("salesTelegramSaveMsg"), "warn", "⚠️ Gửi được " + successList.length + "/" + totalTargets + " lượt nhận. Xem chi tiết lỗi.");
-      alert(warnMsg);
+    const res = await api("/rest/v1/rpc/admin_test_telegram_noti", {
+      method: "POST",
+      body: "{}"
+    });
+    const data = await res.json();
+    if (data && data.success) {
+      const sent = Number(data.sent_count) || 0;
+      showMsg($("salesTelegramSaveMsg"), "ok", "✅ Máy chủ đã đẩy " + sent + " tin nhắn test tới các Bot & Chat ID đã lưu!");
+      alert("🎉 Máy chủ đã gửi " + sent + " tin nhắn thử nghiệm (kèm nút Duyệt/Huỷ Test) tới Telegram!\n\nKiểm tra ứng dụng Telegram trên máy Toàn & Đạt để bấm thử nút.");
     } else {
-      const errMsg = "❌ Gửi thất bại tới tất cả " + failList.length + " lượt nhận:\n\n"
-        + failList.map(f => "• " + f.label + ": " + f.error).join("\n")
-        + "\n\n👉 Lưu ý: Telegram yêu cầu tài khoản phải mở bot (@ToanAgent1993Bot / @TranDatGeelyAppbot) và bấm nút [START] thì bot mới có quyền gửi tin nhắn thông báo.";
-      showMsg($("salesTelegramSaveMsg"), "err", "Không gửi được tin nhắn test nào.");
-      alert(errMsg);
+      throw new Error((data && (data.message || data.reason)) || "Máy chủ chưa cấu hình token bot hoặc chưa có Chat ID");
     }
   } catch (err) {
-    showMsg($("salesTelegramSaveMsg"), "err", "Lỗi gửi: " + err.message);
-    alert("❌ Lỗi: " + err.message);
+    showMsg($("salesTelegramSaveMsg"), "err", "Lỗi gửi test: " + err.message);
+    alert("❌ Lỗi gửi test Telegram phía máy chủ: " + err.message);
   }
 }
 async function registerTelegramWebhook() {
-  const token = await requireTelegramBotToken();
-  if (!token) return;
-  const sbUrl = CONFIG.supabaseUrl.replace(/\/$/, "");
-  const defaultWebhook = sbUrl + "/rest/v1/rpc/handle_telegram_webhook?apikey=" + encodeURIComponent(CONFIG.supabaseAnonKey || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqaXB1eHVzcXVqaHF1bnZqdXhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU4NDU1MDksImV4cCI6MjEwMTQyMTUwOX0.xWjaeFbf0SLZhN0CGoXPrrfkVU8GNbDGxxXPF1w6fZ8");
-  const webhookUrl = prompt("Nhập Webhook URL cho Telegram Bot (Mặc định gọi thẳng REST RPC Supabase 24/7):", defaultWebhook);
-  if (!webhookUrl) return;
-  let webhookSecret = ((window._salesData || {}).settings || {}).telegram_webhook_secret || "";
-  if (!webhookSecret) {
-    try {
-      const cfgRes = await api("/rest/v1/rpc/admin_get_sales_data", { method: "POST", body: "{}" });
-      const cfgData = await cfgRes.json();
-      window._salesData = cfgData;
-      webhookSecret = ((cfgData || {}).settings || {}).telegram_webhook_secret || "";
-    } catch (e) {}
-  }
-  if (!webhookSecret) {
-    showMsg($("salesTelegramSaveMsg"), "err", "Chưa có telegram_webhook_secret — không đăng ký webhook");
-    alert("❌ Chưa lấy được bí mật webhook (telegram_webhook_secret).\n\nHãy dán lại supabase/schema.sql rồi bấm Tải lại dữ liệu bán hàng.");
+  if (!isSuperAdminToan()) {
+    alert("⛔ Chỉ tài khoản Admin Toàn (0333332093) mới có quyền đăng ký Webhook Telegram.");
     return;
   }
-  const tokens = String(token).split(/[\s,;\n\r]+/).filter(Boolean);
-  showMsg($("salesTelegramSaveMsg"), "", "⏳ Đang đăng ký Webhook cho " + tokens.length + " bot...");
-  let successCount = 0;
-  let failCount = 0;
-  let lastErr = "";
-
-  for (const t of tokens) {
-    try {
-      const res = await fetch("https://api.telegram.org/bot" + t + "/setWebhook", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: webhookUrl, secret_token: webhookSecret })
-      });
-      const data = await res.json();
-      if (data && data.ok) {
-        successCount++;
-      } else {
-        failCount++;
-        lastErr = (data && data.description) || "Lỗi bot";
-      }
-    } catch (err) {
-      failCount++;
-      lastErr = err.message;
+  const sbUrl = CONFIG.supabaseUrl.replace(/\/$/, "");
+  const defaultWebhook = sbUrl + "/rest/v1/rpc/handle_telegram_webhook?apikey=" + encodeURIComponent(CONFIG.supabaseAnonKey);
+  const webhookUrl = prompt("Nhập Webhook URL cho Telegram Bot (bắt đầu bằng https://):", defaultWebhook);
+  if (!webhookUrl || !webhookUrl.trim()) return;
+  showMsg($("salesTelegramSaveMsg"), "", "⏳ Đang đăng ký Webhook phía máy chủ (RPC admin_register_telegram_webhook)...");
+  try {
+    const res = await api("/rest/v1/rpc/admin_register_telegram_webhook", {
+      method: "POST",
+      body: JSON.stringify({ p_url: webhookUrl.trim() })
+    });
+    const data = await res.json();
+    if (data && data.success) {
+      showMsg($("salesTelegramSaveMsg"), "ok", "✅ Máy chủ đã gửi lệnh đăng ký Webhook cho " + (data.queued_count || 0) + "/" + (data.bot_count || 0) + " bot!");
+      alert("🎉 Máy chủ đã đăng ký Webhook an toàn (dùng secret_token nội bộ) cho " + (data.queued_count || 0) + "/" + (data.bot_count || 0) + " bot!\nURL: " + webhookUrl.trim());
+    } else {
+      throw new Error((data && (data.message || data.reason)) || "Không thể đăng ký webhook");
     }
-  }
-
-  if (successCount > 0) {
-    showMsg($("salesTelegramSaveMsg"), "ok", "✅ Đã đăng ký Webhook thành công (" + successCount + "/" + tokens.length + " bot)!");
-    alert("🎉 Đã đăng ký Webhook thành công cho " + successCount + " bot!\nURL: " + webhookUrl + "\n\nKhi bạn bấm Duyệt/Huỷ trên Telegram, Telegram sẽ tự động gọi tới Supabase để xử lý cấp mã tức thì 24/7.");
-  } else {
-    showMsg($("salesTelegramSaveMsg"), "err", "Lỗi đăng ký webhook: " + lastErr);
-    alert("❌ Lỗi đăng ký webhook: " + lastErr + "\n\n💡 Lưu ý: Nếu mạng của bạn tại Việt Nam bị nhà mạng chặn kết nối api.telegram.org (Failed to fetch), hệ thống đã đăng ký sẵn từ máy chủ rồi, bạn không cần bấm lại nút này.");
+  } catch (err) {
+    showMsg($("salesTelegramSaveMsg"), "err", "Lỗi đăng ký webhook: " + err.message);
+    alert("❌ Lỗi đăng ký webhook: " + err.message);
   }
 }
 // ==================== ACTIONS: DUYỆT / HUỶ / HOÀN TIỀN ĐƠN ====================
@@ -5397,72 +5370,6 @@ async function runSimulateWebhook() {
     }
   } catch (err) {
     showMsg(out, "err", "Lỗi gọi webhook: " + err.message);
-  }
-}
-// ==================== ACTIONS: DỌN SẠCH DỮ LIỆU KIỂM THỬ ====================
-async function purgeTestData(mode = "orders_only") {
-  let promptMsg = "";
-  if (mode === "orders_only") {
-    promptMsg = '⚠️ XÁC NHẬN XOÁ ĐƠN HÀNG KIỂM THỬ:\n\nThao tác này sẽ:\n1. Xoá toàn bộ 11 đơn hàng test (orders)\n2. Xoá toàn bộ quyền khoá giá test (price_locks)\n3. Xoá mã license sinh tự động từ các đơn test này\n\n🛡️ BẢO VỆ NGUYÊN VẸN: Các mã License tạo tay ở Tab 1 KHÔNG BỊ ẢNH HƯỞNG.\n\nGõ "XOA DON" để xác nhận thực hiện:';
-  } else {
-    promptMsg = '🚨 CẢNH BÁO: XOÁ TRẮNG TOÀN BỘ HỆ THỐNG:\n\nThao tác này sẽ XOÁ SẠCH:\n- Toàn bộ đơn hàng\n- Toàn bộ mã license (trừ admin)\n- Toàn bộ thiết bị đã kích hoạt\n\nGõ "XOA HET" để xác nhận thực hiện:';
-  }
-  const expectedInput = (mode === "orders_only") ? "XOA DON" : "XOA HET";
-  const confirmText = prompt(promptMsg);
-  if (confirmText !== expectedInput) {
-    if (confirmText !== null) alert("Mã xác nhận không khớp. Đã huỷ thao tác.");
-    return;
-  }
-  try {
-    try {
-      const res = await api("/rest/v1/rpc/admin_purge_test_data", {
-        method: "POST",
-        body: JSON.stringify({ p_admin_by: getAdminIdentity(), p_mode: mode })
-      });
-      const data = await res.json();
-      if (data && data.success) {
-        alert("🎉 ĐÃ DỌN SẠCH DỮ LIỆU THÀNH CÔNG!\n\n- Đơn hàng đã xoá: " + data.deleted_orders + "\n- Khoá giá đã xoá: " + data.deleted_price_locks + "\n- Thiết bị test đã xoá: " + data.deleted_devices + "\n- Mã license test đã xoá: " + data.deleted_licenses);
-      }
-    } catch (rpcErr) {
-      if (mode === "orders_only") {
-        // 1. Tìm các mã license được sinh tự động từ đơn hàng để dọn sạch
-        try {
-          const resOrders = await api("/rest/v1/orders?select=license_key&license_key=not.is.null");
-          const orderList = await resOrders.json();
-          const keysToDelete = (orderList || []).map(o => o.license_key).filter(Boolean);
-          for (const k of keysToDelete) {
-            try { await api("/rest/v1/devices?license_key=eq." + encodeURIComponent(k), { method: "DELETE" }); } catch (_) {}
-            try { await api("/rest/v1/licenses?key=eq." + encodeURIComponent(k), { method: "DELETE" }); } catch (_) {}
-          }
-        } catch (_) {}
-        // Dọn dẹp thêm các test phone nếu có tạo mã test
-        try {
-          await api("/rest/v1/licenses?owner_phone=in.(0988123456,0912345678,0911111111)", { method: "DELETE" });
-        } catch (_) {}
-        // 2. Xoá toàn bộ đơn hàng, quyền khoá giá test và nhật ký test (mục 5)
-        await api("/rest/v1/orders?id=not.is.null", { method: "DELETE" });
-        await api("/rest/v1/price_locks?phone=not.is.null", { method: "DELETE" });
-        try { await api("/rest/v1/sales_config_logs?id=not.is.null", { method: "DELETE" }); } catch (_) {}
-        try { await api("/rest/v1/audit_logs?id=not.is.null", { method: "DELETE" }); } catch (_) {}
-        try { await api("/rest/v1/login_attempts?id=not.is.null", { method: "DELETE" }); } catch (_) {}
-        alert("🎉 ĐÃ DỌN SẠCH TOÀN BỘ ĐƠN HÀNG, KHOÁ GIÁ VÀ NHẬT KÝ TEST THÀNH CÔNG!\n\n🛡️ Toàn bộ mã License tạo tay ở Tab 1 vẫn còn nguyên vẹn.");
-      } else {
-        await api("/rest/v1/devices?id=not.is.null", { method: "DELETE" });
-        await api("/rest/v1/orders?id=not.is.null", { method: "DELETE" });
-        await api("/rest/v1/price_locks?phone=not.is.null", { method: "DELETE" });
-        try { await api("/rest/v1/sales_config_logs?id=not.is.null", { method: "DELETE" }); } catch (_) {}
-        try { await api("/rest/v1/audit_logs?id=not.is.null", { method: "DELETE" }); } catch (_) {}
-        await api("/rest/v1/login_attempts?id=not.is.null", { method: "DELETE" });
-        await api("/rest/v1/licenses?role=neq.admin", { method: "DELETE" });
-        alert("🎉 Đã xoá trắng toàn bộ hệ thống!");
-      }
-    }
-    closeSettingsModal();
-    await loadKeys();
-    await loadSalesData();
-    await loadAnalytics();
-  } catch (err) {
-    alert("❌ Lỗi khi dọn dữ liệu: " + err.message);
   }
 }
 // ==================== TAB 5: ÉP CẬP NHẬT (FORCE UPDATE / OTA) ====================
@@ -7013,29 +6920,30 @@ function renderResellersTable(list) {
     let pinLockHtml = "";
     if (r.locked_until && new Date(r.locked_until) > now) {
       const timeStr = new Date(r.locked_until).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
-      pinLockHtml = `<div style="margin-top:4px"><span class="tag off" style="font-size:10px; color:#dc2626; background:#fee2e2; padding:1px 5px">🔒 Khóa tới ${timeStr}</span> <button type="button" class="small ghost" style="padding:1px 6px; font-size:11px; color:var(--accent); font-weight:700; margin-top:2px" onclick="adminUnlockReseller('${esc(r.id)}')">🔓 Mở khóa</button></div>`;
+      pinLockHtml = `<div style="margin-top:4px"><span class="tag off" style="font-size:10px; color:#dc2626; background:#fee2e2; padding:1px 5px">🔒 Khóa tới ${timeStr}</span> <button type="button" class="small ghost" style="padding:1px 6px; font-size:11px; color:var(--accent); font-weight:700; margin-top:2px" data-reseller-id="${esc(r.id)}" onclick="adminUnlockReseller(this.dataset.resellerId)">🔓 Mở khóa</button></div>`;
     } else if (r.failed_attempts > 0) {
-      pinLockHtml = `<div style="margin-top:3px; font-size:11px; color:#d97706">⚠️ Sai ${r.failed_attempts}/5 lần <button type="button" class="small ghost" style="padding:0 4px; font-size:10px" onclick="adminUnlockReseller('${esc(r.id)}')">Xoá</button></div>`;
+      pinLockHtml = `<div style="margin-top:3px; font-size:11px; color:#d97706">⚠️ Sai ${r.failed_attempts}/5 lần <button type="button" class="small ghost" style="padding:0 4px; font-size:10px" data-reseller-id="${esc(r.id)}" onclick="adminUnlockReseller(this.dataset.resellerId)">Xoá</button></div>`;
     }
-    // 31/10/2026 (#131): STK / PIN qua data-* + this.dataset, KHÔNG nối vào chuỗi JS của onclick (parser HTML giải mã &#39; về ' trước khi JS chạy ⇒ esc() không chặn được).
+    // 31/10/2026 (#131) + A09-7: Mọi tham số truyền qua data-* + this.dataset, không nối vào chuỗi JS của onclick.
     const bankInfoHtml = r.bank_account ? `<div class="hint" style="color:#0369a1; font-size:11px; margin-top:3px; display:flex; align-items:center; gap:4px">🏦 <b>${esc(r.bank_bin || "")}</b>: <span class="mono">${esc(r.bank_account)}</span> (${esc(r.bank_account_name || "")}) <span style="cursor:pointer" data-copy="${esc(r.bank_account)}" data-copy-msg="Đã chép số tài khoản ${esc(r.bank_account)}" onclick="copyToClipboard(this.dataset.copy, this.dataset.copyMsg)" title="Sao chép STK">📋</span></div>` : "";
+    const ridAttr = 'data-reseller-id="' + esc(r.id) + '"';
     html += '<tr><td><div class="mono" style="font-weight:800; font-size:13px; color:var(--accent)">' + esc(r.reseller_code) + '</div><div class="hint" style="font-size:11px">' + (r.created_at ? new Date(r.created_at).toLocaleDateString("vi-VN") : '') + '</div></td>' +
       '<td><div style="font-weight:700; color:var(--text); font-size:14px">' + esc(r.garage_name) + '</div><div class="hint">' + esc(r.owner_name) + (r.address ? ' • ' + esc(r.address) : '') + '</div>' + bankInfoHtml + (r.note ? '<div class="hint" style="font-size:11px; font-style:italic; margin-top:2px">📝 ' + esc(r.note) + '</div>' : '') + '</td>' +
       '<td><div class="mono" style="font-weight:600">' + esc(r.phone) + '</div><div class="hint"><a href="https://zalo.me/' + esc(r.phone) + '" target="_blank" style="color:#0068ff; text-decoration:none; font-weight:600">💬 Zalo</a></div></td>' +
       '<td style="text-align:center; background:rgba(37,99,235,0.02)"><div style="display:inline-flex; align-items:center; gap:6px; background:var(--panel); border:1px solid var(--border); padding:3px 8px; border-radius:6px">' + pinDisplay +
-      '<button type="button" class="ghost" style="padding:1px 4px; font-size:12px; border:0; background:transparent" onclick="togglePinRow(\'' + esc(r.id) + '\')" title="Hiện / Ẩn PIN">' + (isRevealed ? '🙈' : '👁️') + '</button>' +
+      '<button type="button" class="ghost" style="padding:1px 4px; font-size:12px; border:0; background:transparent" ' + ridAttr + ' onclick="togglePinRow(this.dataset.resellerId)" title="Hiện / Ẩn PIN">' + (isRevealed ? '🙈' : '👁️') + '</button>' +
       '<button type="button" class="ghost" style="padding:1px 4px; font-size:12px; border:0; background:transparent" data-copy="' + esc(pin) + '" data-copy-msg="Đã chép mã PIN ' + esc(pin) + '" onclick="copyToClipboard(this.dataset.copy, this.dataset.copyMsg)" title="Sao chép PIN">📋</button></div>' +
-      '<div style="margin-top:4px"><button type="button" class="small ghost" style="padding:1px 6px; font-size:11px; color:#2563eb" onclick="openResetPinModal(\'' + esc(r.id) + '\')" title="Đặt lại mã PIN mới cho thợ">🔄 Đổi PIN</button></div>' + pinLockHtml + '</td>' +
+      '<div style="margin-top:4px"><button type="button" class="small ghost" style="padding:1px 6px; font-size:11px; color:#2563eb" ' + ridAttr + ' onclick="openResetPinModal(this.dataset.resellerId)" title="Đặt lại mã PIN mới cho thợ">🔄 Đổi PIN</button></div>' + pinLockHtml + '</td>' +
       '<td><div>Trọn đời: <b>' + discLifetime + '</b></div><div class="hint">1N/3T: <b>' + discYearly + '</b> (Tái tục: ' + commRenewal + ')</div></td>' +
       '<td><div style="font-weight:700; font-size:14px; color:' + (r.wallet_balance < 0 ? 'var(--err)' : 'var(--text)') + '">Ví: ' + balanceFormatted + '</div>' + creditFormatted + totalContribFormatted + spentFormatted + commFormatted + '</td>' +
-      '<td style="text-align:center"><button type="button" class="small ghost" style="font-weight:800; font-size:13px; color:#9333ea; padding:3px 8px; border-color:#d8b4fe" onclick="focusResellerUsersInline(\'' + esc(r.id) + '\',\'all\')" title="Xem ngay danh sách user đã đăng ký từ đại lý này bên dưới">👥 ' + Math.max(Number(r.total_sales_count) || 0, Number(r.active_keys_count) || 0) + ' user</button>' + ((Number(r.pending_keys_count) || 0) > 0 ? '<div style="margin-top:3px"><button type="button" class="small" style="padding:1px 6px; font-size:10px; background:#fef3c7; color:#b45309; border:1px solid #f59e0b" onclick="focusResellerUsersInline(\'' + esc(r.id) + '\',\'pending\')">⏳ ' + Number(r.pending_keys_count) + ' chờ duyệt</button></div>' : '') + '<div class="hint" style="font-size:11px; margin-top:2px">Trial: ' + (r.trial_used_this_month || 0) + '/' + (r.trial_quota_monthly ?? 15) + '</div></td>' +
+      '<td style="text-align:center"><button type="button" class="small ghost" style="font-weight:800; font-size:13px; color:#9333ea; padding:3px 8px; border-color:#d8b4fe" ' + ridAttr + ' onclick="focusResellerUsersInline(this.dataset.resellerId,\'all\')" title="Xem ngay danh sách user đã đăng ký từ đại lý này bên dưới">👥 ' + Math.max(Number(r.total_sales_count) || 0, Number(r.active_keys_count) || 0) + ' user</button>' + ((Number(r.pending_keys_count) || 0) > 0 ? '<div style="margin-top:3px"><button type="button" class="small" style="padding:1px 6px; font-size:10px; background:#fef3c7; color:#b45309; border:1px solid #f59e0b" ' + ridAttr + ' onclick="focusResellerUsersInline(this.dataset.resellerId,\'pending\')">⏳ ' + Number(r.pending_keys_count) + ' chờ duyệt</button></div>' : '') + '<div class="hint" style="font-size:11px; margin-top:2px">Trial: ' + (r.trial_used_this_month || 0) + '/' + (r.trial_quota_monthly ?? 15) + '</div></td>' +
       '<td style="text-align:center">' + statusBadge + '</td>' +
       '<td style="text-align:right"><div style="display:inline-flex; gap:4px; flex-wrap:wrap; justify-content:flex-end">' +
-        '<button type="button" class="small" onclick="openTopupModal(\'' + esc(r.id) + '\')" title="Nạp tiền sỉ, cộng thưởng hoặc điều chỉnh ví">💰 Ví</button>' +
-        '<button type="button" class="small ghost" style="color:#9333ea" onclick="openResellerLicensesModal(\'' + esc(r.id) + '\')" title="Xem danh sách user đã đăng ký từ đại lý này & Duyệt">👥 Khách &amp; Duyệt</button>' +
-        '<button type="button" class="small ghost" onclick="openEditResellerModal(\'' + esc(r.id) + '\')">✏️ Sửa</button>' +
-        '<button type="button" class="small ghost" style="color:#0284c7" onclick="copyResellerHandoverMessage(\'' + esc(r.id) + '\')" title="Sao chép toàn bộ thông tin đăng nhập, link Cổng ĐL và mã PIN gửi Zalo cho thợ">📤 Gửi Zalo</button>' +
-        (isSuspended ? '<button type="button" class="small ghost" style="color:var(--accent)" onclick="toggleResellerStatus(\'' + esc(r.id) + '\', \'active\')">🔓 Mở</button>' : '<button type="button" class="small ghost" style="color:var(--err)" onclick="toggleResellerStatus(\'' + esc(r.id) + '\', \'suspended\')">🔒 Khoá</button>') +
+        '<button type="button" class="small" ' + ridAttr + ' onclick="openTopupModal(this.dataset.resellerId)" title="Nạp tiền sỉ, cộng thưởng hoặc điều chỉnh ví">💰 Ví</button>' +
+        '<button type="button" class="small ghost" style="color:#9333ea" ' + ridAttr + ' onclick="openResellerLicensesModal(this.dataset.resellerId)" title="Xem danh sách user đã đăng ký từ đại lý này & Duyệt">👥 Khách &amp; Duyệt</button>' +
+        '<button type="button" class="small ghost" ' + ridAttr + ' onclick="openEditResellerModal(this.dataset.resellerId)">✏️ Sửa</button>' +
+        '<button type="button" class="small ghost" style="color:#0284c7" ' + ridAttr + ' onclick="copyResellerHandoverMessage(this.dataset.resellerId)" title="Sao chép toàn bộ thông tin đăng nhập, link Cổng ĐL và mã PIN gửi Zalo cho thợ">📤 Gửi Zalo</button>' +
+        (isSuspended ? '<button type="button" class="small ghost" style="color:var(--accent)" ' + ridAttr + ' onclick="toggleResellerStatus(this.dataset.resellerId, \'active\')">🔓 Mở</button>' : '<button type="button" class="small ghost" style="color:var(--err)" ' + ridAttr + ' onclick="toggleResellerStatus(this.dataset.resellerId, \'suspended\')">🔒 Khoá</button>') +
       '</div></td></tr>';
   });
   tbody.innerHTML = html;

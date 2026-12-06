@@ -1626,6 +1626,8 @@ function renderCustomersTable(list) {
       : (actCount > 0 ? `<b style="color:#059669">${actCount} máy</b>` : '<span class="hint">Chưa nhập xe</span>')) + rvBadge;
 
     const canUpgrade = info.isTrial || info.expDate !== null;
+    // R09-BS1: Chỉ hiển thị nút Sao chép mã / Hướng dẫn / Zalo / Reset máy khi mã đã được Toàn duyệt (approved)
+    const isApprovedResellerKey = (rvSt === "approved");
 
     html += '<tr>' +
       '<td>' +
@@ -1638,11 +1640,12 @@ function renderCustomersTable(list) {
       '<td class="hint">' + esc(createdStr) + '</td>' +
       '<td style="text-align:right">' +
         '<div style="display:inline-flex; gap:4px; flex-wrap:wrap; justify-content:flex-end">' +
-          '<button type="button" class="small ghost btn-copy-key" data-key="' + esc(l.key) + '" title="Sao chép mã kích hoạt">📋 Mã</button>' +
-          '<button type="button" class="small ghost btn-copy-guide" data-key="' + esc(l.key) + '" data-name="' + esc(l.owner_name) + '" data-phone="' + esc(l.owner_phone) + '" data-plan="' + esc(planTextForMsg) + '" title="Sao chép tin nhắn hướng dẫn gửi khách">📝 HD</button>' +
-          '<button type="button" class="small ghost btn-zalo-cust" data-phone="' + esc(l.owner_phone) + '" style="color:#0068ff" title="Nhắn Zalo cho chủ xe">💬 Zalo</button>' +
-          (canUpgrade ? '<button type="button" class="small ghost btn-upgrade-cust" data-name="' + esc(l.owner_name) + '" data-phone="' + esc(l.owner_phone) + '" data-note="' + esc(l.note || '') + '" style="color:#059669; border-color:#a7f3d0" title="Chuyển sang Tab Cấp mã để nâng cấp lên gói chính thức">⬆️ Nâng cấp</button>' : '') +
-          (!info.isTrial ? '<button type="button" class="small ghost btn-reset-key" data-key="' + esc(l.key) + '" title="Giải phóng thiết bị cũ để khách kích hoạt lại trên màn hình mới">🔄 Reset máy</button>' : '') +
+          (isApprovedResellerKey ? '<button type="button" class="small ghost btn-copy-key" data-key="' + esc(l.key) + '" title="Sao chép mã kích hoạt">📋 Mã</button>' : '') +
+          (isApprovedResellerKey ? '<button type="button" class="small ghost btn-copy-guide" data-key="' + esc(l.key) + '" data-name="' + esc(l.owner_name) + '" data-phone="' + esc(l.owner_phone) + '" data-plan="' + esc(planTextForMsg) + '" title="Sao chép tin nhắn hướng dẫn gửi khách">📝 HD</button>' : '') +
+          (isApprovedResellerKey ? '<button type="button" class="small ghost btn-zalo-cust" data-phone="' + esc(l.owner_phone) + '" style="color:#0068ff" title="Nhắn Zalo cho chủ xe">💬 Zalo</button>' : '') +
+          (isApprovedResellerKey && canUpgrade ? '<button type="button" class="small ghost btn-upgrade-cust" data-name="' + esc(l.owner_name) + '" data-phone="' + esc(l.owner_phone) + '" data-note="' + esc(l.note || '') + '" style="color:#059669; border-color:#a7f3d0" title="Chuyển sang Tab Cấp mã để nâng cấp lên gói chính thức">⬆️ Nâng cấp</button>' : '') +
+          (!info.isTrial && isApprovedResellerKey ? '<button type="button" class="small ghost btn-reset-key" data-key="' + esc(l.key) + '" title="Giải phóng thiết bị cũ để khách kích hoạt lại trên màn hình mới">🔄 Reset máy</button>' : '') +
+          (!isApprovedResellerKey ? '<span class="hint" style="font-size:11px">Chờ Toàn duyệt</span>' : '') +
         '</div>' +
       '</td>' +
     '</tr>';

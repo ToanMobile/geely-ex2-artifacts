@@ -2953,7 +2953,7 @@ async function loadSplitHistory() {
 
     return `<tr>
       <td class="mono">${fmtT(e.ts)}</td>
-      <td class="mono muted" title="${esc(e.device_id)}">${shortId(e.device_id)}</td>
+      <td class="mono muted" title="${esc(e.device_id)}">${esc(shortId(e.device_id))}</td>
       <td>${evName}</td>
       <td>${apps}</td>
       <td>${path}</td>
@@ -3104,7 +3104,7 @@ async function loadConnHistory() {
     return `<tr>
       <td class="mono">${fmtT(e.ts)}</td>
       <td><b>${esc(appLabel(e.app))}</b></td>
-      <td class="mono muted" title="${esc(e.device_id)}">${shortId(e.device_id)}</td>
+      <td class="mono muted" title="${esc(e.device_id)}">${esc(shortId(e.device_id))}</td>
       <td><span class="badge info">${esc(p.transport || "—")}</span></td>
       <td>${EV_BADGE[e.event] || esc(e.event)}</td>
       <td class="mono">${peer}</td>
@@ -3263,7 +3263,7 @@ async function loadHardwareHistory() {
 
     return `<tr>
       <td class="mono">${fmtT(e.ts)}</td>
-      <td class="mono muted" title="${esc(e.device_id)}">${shortId(e.device_id)}</td>
+      <td class="mono muted" title="${esc(e.device_id)}">${esc(shortId(e.device_id))}</td>
       <td>${FEAT_LABEL[e.event] || esc(e.event)}</td>
       <td>${summary}</td>
       <td>${resBadge}</td>
@@ -3358,7 +3358,7 @@ function renderAggregates(o) {
           : `<i class="muted">chưa kích hoạt</i> <a href="admin-keys.html?machine_id=${encodeURIComponent(d.device_id)}" target="_blank" rel="noopener" class="jsonbtn" style="display:inline-block; margin-left:4px; text-decoration:none; color:var(--accent); font-weight:600; white-space:nowrap;" title="Mở trang cấp mã với mã máy này">⚡ Cấp mã</a>`}
             <div style="margin-top:4px"><button class="jsonbtn dev-filter-btn" data-device-id="${esc(d.device_id)}" data-device-label="${esc((d.owner ? d.owner + " · " : "") + (d.device_brand || "") + " " + (d.device_model || "") + " (xe)")}">👤 Xem riêng</button></div></td>
         <td>${esc(d.device_brand || "")} <b>${esc(d.device_model || "")}</b><br>
-            <span class="mono muted" title="${esc(d.device_id)}">${shortId(d.device_id)}</span></td>
+            <span class="mono muted" title="${esc(d.device_id)}">${esc(shortId(d.device_id))}</span></td>
         <td><b>${esc(d.app_version || "")}</b></td>
         <td>${SDK_NAME[d.android_sdk] || (d.android_sdk ? "SDK " + esc(d.android_sdk) : "—")}</td>
         <td class="num">${(+d.events).toLocaleString("vi-VN")}</td>
@@ -3385,7 +3385,7 @@ function renderAggregates(o) {
           : `<i class="muted">📱 chưa ghép đôi</i>`}
             <div style="margin-top:4px"><button class="jsonbtn dev-filter-btn" data-device-id="${esc(d.device_id)}" data-device-label="${esc((d.owner ? d.owner + " · " : "") + (d.device_brand || "") + " " + (d.device_model || "") + " (phone)")}">👤 Xem riêng</button></div></td>
         <td>${esc(d.device_brand || "")} <b>${esc(d.device_model || "")}</b><br>
-            <span class="mono muted" title="${esc(d.device_id)}">${shortId(d.device_id)}</span></td>
+            <span class="mono muted" title="${esc(d.device_id)}">${esc(shortId(d.device_id))}</span></td>
         <td><b>${esc(d.app_version || "")}</b></td>
         <td>${SDK_NAME[d.android_sdk] || (d.android_sdk ? "SDK " + esc(d.android_sdk) : "—")}</td>
         <td class="num">${(+d.events).toLocaleString("vi-VN")}</td>
@@ -3486,7 +3486,7 @@ async function loadDomainErrors() {
     return `<tr>
       <td class="mono">${fmtT(e.ts)}</td>
       <td><b>${esc(appLabel(e.app))}</b></td>
-      <td class="mono muted" title="${esc(e.device_id)}">${shortId(e.device_id)}</td>
+      <td class="mono muted" title="${esc(e.device_id)}">${esc(shortId(e.device_id))}</td>
       <td>${LEVEL_BADGE[e.level] || `<span class="badge ${e.level === 'warning' ? 'warning' : 'error'}">${esc(e.level || 'error')}</span>`}</td>
       <td title="${esc(e.event)}">${esc(evLabel(e.event))} <span class="dot" style="background:${catColor(evCat(e.event))}"></span></td>
       <td title="${esc(eventSummary(e))}">${esc(eventSummary(e)) || `<span class="muted">—</span>`}</td>
@@ -4160,7 +4160,7 @@ async function loadVoiceHistory() {
 
       return `<tr>
         <td class="mono">${fmtT(e.ts)}</td>
-        <td class="mono muted" title="${esc(e.device_id)}">${shortId(e.device_id)}</td>
+        <td class="mono muted" title="${esc(e.device_id)}">${esc(shortId(e.device_id))}</td>
         <td class="mono">${speedHtml}</td>
         <td>${noiseHtml}</td>
         <td>${cabinHtml}</td>
@@ -4297,7 +4297,7 @@ async function loadVoiceIssues() {
 
     return `<tr>
       <td class="mono">${fmtT(e.ts)}</td>
-      <td class="mono muted" title="${esc(e.device_id)}">${shortId(e.device_id)}</td>
+      <td class="mono muted" title="${esc(e.device_id)}">${esc(shortId(e.device_id))}</td>
       <td>${ISSUE_BADGE[e.event] || esc(evLabel(e.event))}</td>
       <td>${detail}</td>
       <td>${resBadge}</td>
@@ -4354,8 +4354,8 @@ function renderEvents(rows, clipIndex = new Map()) {
         : ""}</td>
       <td title="${esc(routeLabel(e.screen) || "")}">${esc(routeLabel(e.screen) || "")}</td>
       <td title="${esc(procLabel(e.process_name) || "")}">${esc(procLabel(e.process_name))}</td>
-      <td class="mono muted" title="${esc(e.session_id || "")}">${(e.session_id || "").slice(0, 8)}</td>
-      <td class="mono muted" title="${esc(e.device_id)}">${shortId(e.device_id)}</td>
+      <td class="mono muted" title="${esc(e.session_id || "")}">${esc((e.session_id || "").slice(0, 8))}</td>
+      <td class="mono muted" title="${esc(e.device_id)}">${esc(shortId(e.device_id))}</td>
       <td class="muted"><button class="jsonbtn" onclick="openEventJson(${i})">JSON</button></td>
     </tr>`;
   }).join("") || `<tr><td colspan="10" class="empty">không có event</td></tr>`;
@@ -4455,15 +4455,24 @@ function renderCrashes(rows) {
       <td class="muted">${esc((c.message || "").slice(0, 120))}</td>
     </tr>`).join("") || `<tr><td colspan="6" class="empty">chưa có crash nào 🎉</td></tr>`;
 }
-window.openCrash = function (i) {
-  const c = crashRows[i]; if (!c) return;
+// Lazy-fetch chi tiết crash (stack_trace/thread_stacks/logcat_tail) khi người dùng mở dòng cụ thể (A09-9)
+function renderCrashDetailModal(c, loading) {
   $("crashKv").innerHTML =
     `<b>Thời gian</b><span>${fmtT(c.ts)}</span>` +
-    `<b>Thiết bị</b><span>${esc(appLabel(c.app))} · v${esc(c.app_version)} (SDK ${c.android_sdk})</span>` +
-    `<b>Process</b><span class="mono">${esc(c.process_name)} (pid ${c.pid})</span>` +
-    `<b>Thread</b><span class="mono">${esc(c.thread_name)}</span>` +
+    `<b>Thiết bị</b><span>${esc(appLabel(c.app))} · v${esc(c.app_version)} (SDK ${esc(c.android_sdk ?? "…")})</span>` +
+    `<b>Process</b><span class="mono">${esc(c.process_name)} (pid ${esc(c.pid ?? "…")})</span>` +
+    `<b>Thread</b><span class="mono">${esc(c.thread_name || (loading ? "…" : ""))}</span>` +
     `<b>Exception</b><span class="mono">${esc(c.exception_class)}: ${esc(c.message || "")}</span>` +
     `<b>Thiết bị</b><span class="mono">${esc(c.device_id)} — ${esc((c.device || {}).brand || "")} ${esc((c.device || {}).model || "")} (${esc((c.device || {}).fingerprint || "")})</span>`;
+  if (loading) {
+    $("crashStack").textContent = "⏳ Đang tải stack trace...";
+    $("crashThreads").textContent = "⏳ Đang tải thread stacks...";
+    $("crashCaused").textContent = "";
+    $("crashCausedWrap").style.display = "none";
+    $("crashRecent").textContent = "⏳ Đang tải sự kiện gần đây...";
+    $("crashLogcat").textContent = "⏳ Đang tải logcat...";
+    return;
+  }
   $("crashStack").textContent = c.stack_trace || "(không có)";
   let threads = "";
   try { threads = JSON.stringify(c.thread_stacks, null, 1).slice(1, -1); } catch (e) { threads = String(c.thread_stacks || ""); }
@@ -4476,7 +4485,27 @@ window.openCrash = function (i) {
   $("crashCausedWrap").style.display = caused ? "" : "none";
   $("crashRecent").textContent = JSON.stringify(c.recent_events, null, 1) || "(không có)";
   $("crashLogcat").textContent = c.logcat_tail || "(bản user không đọc được logcat)";
+}
+window.openCrash = async function (i) {
+  const c = crashRows[i]; if (!c) return;
   $("crashModal").classList.add("open");
+  if (c._detailLoaded || c.stack_trace !== undefined || !c.id) {
+    renderCrashDetailModal(c, false);
+    return;
+  }
+  renderCrashDetailModal(c, true);
+  try {
+    const detailRows = await api("/rest/v1/crash_reports?select=*&id=eq." + encodeURIComponent(c.id) + "&limit=1");
+    if (Array.isArray(detailRows) && detailRows[0]) {
+      const merged = Object.assign({}, c, detailRows[0], { _detailLoaded: true });
+      crashRows[i] = merged;
+      renderCrashDetailModal(merged, false);
+    } else {
+      renderCrashDetailModal(c, false);
+    }
+  } catch (err) {
+    $("crashStack").textContent = "❌ Không tải được chi tiết crash: " + (err && err.message ? err.message : err);
+  }
 };
 window.copyCrashDetail = function () {
   const stack = $("crashStack")?.textContent || "";
@@ -4627,7 +4656,7 @@ window.openUserDetail = async function (deviceId, highlightedPhoneId = null) {
 
     $("userDeviceTable").querySelector("tbody").innerHTML = allDevices.map((d) => `
       <tr${d.machine_id === activeTargetId ? ' style="font-weight:600;background:rgba(59,130,246,0.08)"' : ""}>
-        <td class="mono muted" title="${esc(d.machine_id)}">${shortId(d.machine_id)}${d.machine_id === activeTargetId ? " 👈" : ""}${d.isPhone ? ' <span class="badge" style="font-size:10px">📱 Phone</span>' : ""}</td>
+        <td class="mono muted" title="${esc(d.machine_id)}">${esc(shortId(d.machine_id))}${d.machine_id === activeTargetId ? " 👈" : ""}${d.isPhone ? ' <span class="badge" style="font-size:10px">📱 Phone</span>' : ""}</td>
         <td>${esc(d.hostname || "—")}</td><td>${esc(d.os || "—")}</td><td>${esc(d.app_version || "—")}</td>
         <td class="num">${d.use_count ?? "—"}</td><td class="mono">${fmtT(d.last_seen)}</td></tr>`).join("")
       || `<tr><td colspan="6" class="empty">chưa có máy nào</td></tr>`;
@@ -4702,7 +4731,8 @@ $("tabs").addEventListener("click", async (e) => {
 
 async function loadCrashes() {
   const q = new URLSearchParams();
-  q.set("select", "*");
+  // Chỉ lấy cột tóm tắt cho danh sách, lazy-fetch stack_trace/logcat_tail khi bấm mở chi tiết (A09-9)
+  q.set("select", "id,ts,app,app_version,device_id,process_name,exception_class,message");
   q.set("order", "ts.desc"); q.set("limit", "50");
   q.set("ts", "gte." + new Date(Date.now() - hours * 3600e3).toISOString());
   if (selectedDevice) q.set("device_id", "eq." + selectedDevice);
@@ -4772,8 +4802,15 @@ $("rangeSel").onchange = (e) => {
 };
 let autoTimer = null;
 $("autoRefresh").onchange = (e) => {
-  if (e.target.checked) autoTimer = setInterval(refreshAll, 60000);
-  else clearInterval(autoTimer);
+  if (autoTimer) {
+    clearInterval(autoTimer);
+    autoTimer = null;
+  }
+  if (e.target.checked) {
+    autoTimer = setInterval(() => {
+      if (!document.hidden) refreshAll();
+    }, 60000);
+  }
 };
 
 $("inpUrl").value = supabaseUrl;
