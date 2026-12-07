@@ -30,11 +30,11 @@
   },
   "carDev": {
     "type": "update_check",
-    "latestVersionName": "1.6.1",
-    "versionCode": 1601,
+    "latestVersionName": "1.6.2",
+    "versionCode": 1602,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect-dev.apk",
-    "sha256": "bd45c7e7760ac5fef8fdf7b42a428a4c7043bce09c21ccf34224efd043a04d54",
-    "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
+    "sha256": "aed48001ab1bb16a2d88c080de9bd7126f1b021da90ea723291af272fd5df581",
+    "releaseNotes": "- ✨ Mới: Mở lại lệnh tắt nguồn bằng giọng nói và tính năng yêu thích (bắt buộc số P)\n- ✨ Mới: Chuyển Durable Object sang WebSocket Hibernation API và vá 8 hạng mục audit",
     "channel": "develop",
     "minVersionCode": 0,
     "forceRules": []
