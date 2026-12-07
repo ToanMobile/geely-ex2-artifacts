@@ -22,6 +22,10 @@ Quy ước:
 - Mục mới thêm lên **trên cùng**.
 - **Đừng xoá mục cũ**: file đã tích luỹ từ 30/08 (đính chính 14/09/2026), `publish-artifacts.sh` dò đúng mục `## <Tên app> <VERSION_NAME>`. Không đụng các mục bản trước đó.
 
+## CarConnect 1.6.3
+
+- 🐛 Sửa lỗi: Siết an toàn câu ghép, dấu hỏi và FastCommit cho lệnh tắt nguồn
+
 ## CarConnect 1.6.2
 
 - ✨ Mới: Mở lại lệnh tắt nguồn bằng giọng nói và tính năng yêu thích (bắt buộc số P)
