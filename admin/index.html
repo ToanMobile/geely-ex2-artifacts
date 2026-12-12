@@ -2022,8 +2022,14 @@ async function api(path, opts = {}) {
     throw fetchErr;
   }
   if (!res.ok) {
-    let detail = "";
-    try { detail = (await res.json()).message || ""; } catch (e) {}
+    let detail = "", code = "";
+    try { const b = await res.json(); detail = (b && b.message) || ""; code = (b && b.code) || ""; } catch (e) {}
+    // PostgREST trả 42501 dưới role anon thành 401. "permission denied for …" là CSDL thiếu GRANT (12/12: index
+    // normalize_phone làm PATCH licenses lỗi), không phải hết phiên ⇒ giữ phiên, báo lỗi thật. 42501 do RLS chặn
+    // (phiên chết, INSERT audit_logs) vẫn là hết phiên.
+    if (code === "42501" && /^permission denied for /.test(detail) && !detail.includes("admin_session_required")) {
+      throw new Error("Lỗi quyền CSDL (HTTP " + res.status + " [42501]): " + detail + ". Phiên đăng nhập vẫn giữ — báo kỹ thuật sửa GRANT trên Supabase.");
+    }
     if (res.status === 401 || res.status === 403 || detail.includes("admin_session_required")) {
       clearSession(); checkAuthUI(); showConfigMissingWarning();
       throw new Error("Phiên đăng nhập không hợp lệ hoặc đã hết hạn (HTTP 401). Vui lòng đăng nhập lại.");
