@@ -30,11 +30,11 @@
   },
   "carDev": {
     "type": "update_check",
-    "latestVersionName": "1.6.3",
-    "versionCode": 1603,
+    "latestVersionName": "1.6.4",
+    "versionCode": 1604,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect-dev.apk",
-    "sha256": "5877f2caf10ae427b6cb21c8b54c073212a6d4db4c7f6bb95b728caf6a6edf1b",
-    "releaseNotes": "- 🐛 Sửa lỗi: Siết an toàn câu ghép, dấu hỏi và FastCommit cho lệnh tắt nguồn",
+    "sha256": "e383aedc69d71500b6b44fa6c982816488df7a84d06fd4c0d2550af72f71fe80",
+    "releaseNotes": "- ✨ Mới: Không lệnh nào chạy thì \"mở X\" tìm trên YouTube, \"dẫn/tìm đường\" giữa câu thì dẫn đường\n- 🐛 Sửa lỗi: Snapshot telemetry bỏ screen_on khi trên main chưa có số đo mới\n- 🐛 Sửa lỗi: Bỏ binder khỏi luồng main ở snapshot telemetry và module Wi-Fi của :core\n- 🐛 Sửa lỗi: Giữ 'kênh' (Zipformer viết 'kính') trong chốt bộ phận xe\n- 🐛 Sửa lỗi: Chốt bộ phận xe không chặn 'mở kênh…', 'mở gương mặt…', 'mở những…'\n- 🐛 Sửa lỗi: Dự phòng im với lệnh xe nghe hỏng, chạy cả khi chờ xác nhận, ảnh đối chiếu đi đủ đường\n- 🐛 Sửa lỗi: Dự phòng chỉ nhận 'mở', giữ N-best qua chờ nối, dùng chốt #83 cho dẫn đường\n- 🐛 Sửa lỗi: Dự phòng so chữ bản đồ đúng dấu, bỏ chữ đệm, chặn lệnh cụt",
     "channel": "develop",
     "minVersionCode": 0,
     "forceRules": []

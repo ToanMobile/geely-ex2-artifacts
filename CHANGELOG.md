@@ -22,6 +22,17 @@ Quy ước:
 - Mục mới thêm lên **trên cùng**.
 - **Đừng xoá mục cũ**: file đã tích luỹ từ 30/08 (đính chính 14/09/2026), `publish-artifacts.sh` dò đúng mục `## <Tên app> <VERSION_NAME>`. Không đụng các mục bản trước đó.
 
+## CarConnect 1.6.4
+
+- ✨ Mới: Không lệnh nào chạy thì "mở X" tìm trên YouTube, "dẫn/tìm đường" giữa câu thì dẫn đường
+- 🐛 Sửa lỗi: Snapshot telemetry bỏ screen_on khi trên main chưa có số đo mới
+- 🐛 Sửa lỗi: Bỏ binder khỏi luồng main ở snapshot telemetry và module Wi-Fi của :core
+- 🐛 Sửa lỗi: Giữ 'kênh' (Zipformer viết 'kính') trong chốt bộ phận xe
+- 🐛 Sửa lỗi: Chốt bộ phận xe không chặn 'mở kênh…', 'mở gương mặt…', 'mở những…'
+- 🐛 Sửa lỗi: Dự phòng im với lệnh xe nghe hỏng, chạy cả khi chờ xác nhận, ảnh đối chiếu đi đủ đường
+- 🐛 Sửa lỗi: Dự phòng chỉ nhận 'mở', giữ N-best qua chờ nối, dùng chốt #83 cho dẫn đường
+- 🐛 Sửa lỗi: Dự phòng so chữ bản đồ đúng dấu, bỏ chữ đệm, chặn lệnh cụt
+
 ## CarConnect 1.6.3
 
 - 🐛 Sửa lỗi: Siết an toàn câu ghép, dấu hỏi và FastCommit cho lệnh tắt nguồn
