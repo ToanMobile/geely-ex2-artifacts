@@ -101,5 +101,17 @@
     "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
     "testflight": "ok",
     "builtAt": "2026-12-05T09:48:32Z"
+  },
+  "carStore": {
+    "packageName": "com.techlead.app.geely.car.store",
+    "name": "CarStore",
+    "latestVersionName": "1.0.1",
+    "versionCode": 1001,
+    "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarStore.apk",
+    "sha256": "1b49dc21ed77e1cc05d51adae3f9e758e8add7d6c8a3a483baf4f4ed57f06d26",
+    "releasePage": "https://github.com/ToanMobile/geely-ex2-artifacts/releases/tag/carstore-v1.0.1",
+    "releaseNotes": "Kho ứng dụng 1.0.1. Tải CarStore.apk và cài đè.",
+    "minVersionCode": 0,
+    "forceRules": []
   }
 }
