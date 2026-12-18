@@ -105,12 +105,12 @@
   "carStore": {
     "packageName": "com.techlead.app.geely.car.store",
     "name": "CarStore",
-    "latestVersionName": "1.0.1",
-    "versionCode": 1001,
+    "latestVersionName": "1.0.2",
+    "versionCode": 1002,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarStore.apk",
-    "sha256": "1b49dc21ed77e1cc05d51adae3f9e758e8add7d6c8a3a483baf4f4ed57f06d26",
-    "releasePage": "https://github.com/ToanMobile/geely-ex2-artifacts/releases/tag/carstore-v1.0.1",
-    "releaseNotes": "Kho ứng dụng 1.0.1. Tải CarStore.apk và cài đè.",
+    "sha256": "96530db51acbf43388881e2d84e00d1b32c2671e5e7f814591e927da595d07ac",
+    "releasePage": "https://github.com/ToanMobile/geely-ex2-artifacts/releases/tag/carstore-v1.0.2",
+    "releaseNotes": "Kho ứng dụng 1.0.2. Mở CarStore, bấm Cập nhật.",
     "minVersionCode": 0,
     "forceRules": []
   }
