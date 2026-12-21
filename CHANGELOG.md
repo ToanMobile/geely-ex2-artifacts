@@ -22,16 +22,20 @@ Quy ước:
 - Mục mới thêm lên **trên cùng**.
 - **Đừng xoá mục cũ**: file đã tích luỹ từ 30/08 (đính chính 14/09/2026), `publish-artifacts.sh` dò đúng mục `## <Tên app> <VERSION_NAME>`. Không đụng các mục bản trước đó.
 
+## CarConnect 1.6.5
+
+- ✨ Mới: Xe gui kem tep JSON canh WAV len voice-samples
+- ✨ Mới: Bucket voice-samples nhan JSON cua xe; sync va don dep giu JSON o xe-json/<may>/
+- 🐛 Sửa lỗi: Đổi _TRANSCRIPT_ASSERTIONS_DUOC_PHEP sang tuple tránh TypeError khi gặp mảng/object
+- 🐛 Sửa lỗi: Kiểm chặt flags/command rỗng, cấm trùng khoá JSON và bắt lỗi UTF-8 hỏng
+- 🐛 Sửa lỗi: No JSON khong giu hon mau moi; 401/403 cua JSON la tu choi (#250, #251)
+- 🐛 Sửa lỗi: Download new CarConnect builds from the private signer
+
 ## CarConnect 1.6.4
 
-- ✨ Mới: Không lệnh nào chạy thì "mở X" tìm trên YouTube, "dẫn/tìm đường" giữa câu thì dẫn đường
-- 🐛 Sửa lỗi: Snapshot telemetry bỏ screen_on khi trên main chưa có số đo mới
-- 🐛 Sửa lỗi: Bỏ binder khỏi luồng main ở snapshot telemetry và module Wi-Fi của :core
-- 🐛 Sửa lỗi: Giữ 'kênh' (Zipformer viết 'kính') trong chốt bộ phận xe
-- 🐛 Sửa lỗi: Chốt bộ phận xe không chặn 'mở kênh…', 'mở gương mặt…', 'mở những…'
-- 🐛 Sửa lỗi: Dự phòng im với lệnh xe nghe hỏng, chạy cả khi chờ xác nhận, ảnh đối chiếu đi đủ đường
-- 🐛 Sửa lỗi: Dự phòng chỉ nhận 'mở', giữ N-best qua chờ nối, dùng chốt #83 cho dẫn đường
-- 🐛 Sửa lỗi: Dự phòng so chữ bản đồ đúng dấu, bỏ chữ đệm, chặn lệnh cụt
+- ✨ Mới: Nói "mở <tên>" mà không khớp lệnh hay ứng dụng nào thì xe tìm trên YouTube; câu có "dẫn đường" hoặc "tìm đường" thì mở bản đồ chỉ đường
+- 🐛 Sửa lỗi: Lệnh cửa, kính, đèn, điều hoà… nghe không rõ thì xe đứng im, không mở nhầm YouTube
+- 🐛 Sửa lỗi: Dịch vụ nền của app bớt bị treo khi ghi số liệu chẩn đoán và theo dõi Wi-Fi
 
 ## CarConnect 1.6.3
 
@@ -257,6 +261,10 @@ Quy ước:
 - **⚡ Màn Trạng thái** hiện luồng năng lượng của xe; **nút Play/Pause trên cửa sổ PIP** chỉ điều khiển đúng ứng dụng đang ở PIP.
 - **💳 Gói Trọn đời 2.960.000 ₫** (giảm 25% từ 3.950.000 ₫) ở màn kích hoạt.
 - **🔬 Bản dev để thu log**: thêm số liệu ẩn để đo CPU lúc chờ gọi và mạng 4G; không đổi cách dùng.
+
+## PhoneConnect 1.6.5
+
+- 🔄 Cải tiến nhỏ và tăng độ ổn định.
 
 ## PhoneConnect 1.6.1
 

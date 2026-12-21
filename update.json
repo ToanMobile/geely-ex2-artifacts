@@ -1,18 +1,18 @@
 {
   "type": "update_check",
-  "latestVersionName": "1.6.1",
-  "versionCode": 1601,
+  "latestVersionName": "1.6.5",
+  "versionCode": 1605,
   "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect.apk",
-  "sha256": "0e90e5f628cd76a7297ff2f83bc8148cec23d69f52283c46de5c5a24ae88ed31",
-  "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
+  "sha256": "1db0c076f1797119cb312e5963430976d41ee22ded39ab0c4c61b00a3afe6830",
+  "releaseNotes": "- ✨ Mới: Xe gui kem tep JSON canh WAV len voice-samples\n- ✨ Mới: Bucket voice-samples nhan JSON cua xe; sync va don dep giu JSON o xe-json/<may>/\n- 🐛 Sửa lỗi: Đổi _TRANSCRIPT_ASSERTIONS_DUOC_PHEP sang tuple tránh TypeError khi gặp mảng/object\n- 🐛 Sửa lỗi: Kiểm chặt flags/command rỗng, cấm trùng khoá JSON và bắt lỗi UTF-8 hỏng\n- 🐛 Sửa lỗi: No JSON khong giu hon mau moi; 401/403 cua JSON la tu choi (#250, #251)\n- 🐛 Sửa lỗi: Download new CarConnect builds from the private signer",
   "channel": "stable",
   "car": {
     "type": "update_check",
-    "latestVersionName": "1.6.1",
-    "versionCode": 1601,
+    "latestVersionName": "1.6.5",
+    "versionCode": 1605,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect.apk",
-    "sha256": "0e90e5f628cd76a7297ff2f83bc8148cec23d69f52283c46de5c5a24ae88ed31",
-    "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
+    "sha256": "1db0c076f1797119cb312e5963430976d41ee22ded39ab0c4c61b00a3afe6830",
+    "releaseNotes": "- ✨ Mới: Xe gui kem tep JSON canh WAV len voice-samples\n- ✨ Mới: Bucket voice-samples nhan JSON cua xe; sync va don dep giu JSON o xe-json/<may>/\n- 🐛 Sửa lỗi: Đổi _TRANSCRIPT_ASSERTIONS_DUOC_PHEP sang tuple tránh TypeError khi gặp mảng/object\n- 🐛 Sửa lỗi: Kiểm chặt flags/command rỗng, cấm trùng khoá JSON và bắt lỗi UTF-8 hỏng\n- 🐛 Sửa lỗi: No JSON khong giu hon mau moi; 401/403 cua JSON la tu choi (#250, #251)\n- 🐛 Sửa lỗi: Download new CarConnect builds from the private signer",
     "channel": "stable",
     "minVersionCode": 1100,
     "forceRules": []
@@ -54,11 +54,11 @@
     {
       "packageName": "com.techlead.app.geely.car",
       "name": "CarConnect",
-      "latestVersionName": "1.6.1",
-      "versionCode": 1601,
+      "latestVersionName": "1.6.5",
+      "versionCode": 1605,
       "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/CarConnect.apk",
-      "sha256": "0e90e5f628cd76a7297ff2f83bc8148cec23d69f52283c46de5c5a24ae88ed31",
-      "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
+      "sha256": "1db0c076f1797119cb312e5963430976d41ee22ded39ab0c4c61b00a3afe6830",
+      "releaseNotes": "- ✨ Mới: Xe gui kem tep JSON canh WAV len voice-samples\n- ✨ Mới: Bucket voice-samples nhan JSON cua xe; sync va don dep giu JSON o xe-json/<may>/\n- 🐛 Sửa lỗi: Đổi _TRANSCRIPT_ASSERTIONS_DUOC_PHEP sang tuple tránh TypeError khi gặp mảng/object\n- 🐛 Sửa lỗi: Kiểm chặt flags/command rỗng, cấm trùng khoá JSON và bắt lỗi UTF-8 hỏng\n- 🐛 Sửa lỗi: No JSON khong giu hon mau moi; 401/403 cua JSON la tu choi (#250, #251)\n- 🐛 Sửa lỗi: Download new CarConnect builds from the private signer",
       "minVersionCode": 1100
     },
     {
