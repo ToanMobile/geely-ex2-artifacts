@@ -20,10 +20,10 @@
   "phone": {
     "packageName": "com.techlead.app.geely.phone",
     "name": "PhoneConnect",
-    "latestVersionName": "1.6.1",
-    "versionCode": 1601,
+    "latestVersionName": "1.6.5",
+    "versionCode": 1605,
     "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/PhoneConnect.apk",
-    "sha256": "b849d03c6821a67241e32d82598d8bd066ca64b5a2d56fbf8be60703dd0dcb48",
+    "sha256": "f3e59685702917c88d0513fd790fd22cb8c3995fdcc580c4b585c5a612ed9203",
     "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
     "minVersionCode": 0,
     "forceRules": []
@@ -64,10 +64,10 @@
     {
       "packageName": "com.techlead.app.geely.phone",
       "name": "PhoneConnect",
-      "latestVersionName": "1.6.1",
-      "versionCode": 1601,
+      "latestVersionName": "1.6.5",
+      "versionCode": 1605,
       "downloadUrl": "https://raw.githubusercontent.com/ToanMobile/geely-ex2-artifacts/main/PhoneConnect.apk",
-      "sha256": "b849d03c6821a67241e32d82598d8bd066ca64b5a2d56fbf8be60703dd0dcb48",
+      "sha256": "f3e59685702917c88d0513fd790fd22cb8c3995fdcc580c4b585c5a612ed9203",
       "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định."
     }
   ],
@@ -96,11 +96,11 @@
     "releaseNotes": "- Đồng bộ phiên bản 1.2.0 với xe: Đồng bộ toàn diện hệ thống điều khiển và danh mục ứng dụng cài nhanh mới nhất với màn hình xe.\n- Cải thiện kết nối và trải nghiệm người dùng: Tối ưu hóa phản hồi lệnh điều khiển từ xa và nâng cao độ mượt mà khi tương tác."
   },
   "phoneIosPending": {
-    "latestVersionName": "1.6.1",
-    "versionCode": 1601,
+    "latestVersionName": "1.6.5",
+    "versionCode": 1605,
     "releaseNotes": "- 🔄 Cải tiến nhỏ và tăng độ ổn định.",
     "testflight": "ok",
-    "builtAt": "2026-12-05T09:48:32Z"
+    "builtAt": "2026-12-21T00:50:20Z"
   },
   "carStore": {
     "packageName": "com.techlead.app.geely.car.store",
